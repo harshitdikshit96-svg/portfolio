@@ -112,7 +112,10 @@ export default function Footer({ links = { lucknow: [], india: [] } }) {
         </div>
       </div>
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "16px 6vw 28px", fontSize: 12, color: footerColors.textFaint }}>
-        © {year} harshitcreates · Lucknow, India. Every project is quoted as one fixed figure before work starts.
+        © {year} harshitcreates · Lucknow, India. Every project is quoted as one fixed figure before work starts. ·{" "}
+        <Link href="/privacy" className="footer-link" style={{ color: footerColors.textFaint }}>
+          Privacy
+        </Link>
       </div>
     </footer>
   );

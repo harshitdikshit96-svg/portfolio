@@ -2,6 +2,7 @@ import { colors } from "@/lib/colors";
 import { SOCIAL } from "@/lib/data";
 import { getGbpReviews } from "@/lib/gbpReviews";
 import ReviewAvatar from "@/components/ReviewAvatar";
+import ShuffledReviewTrack from "@/components/ShuffledReviewTrack";
 
 // Cycled by index for each card/avatar — same palette used elsewhere
 // (accent/teal/accentDeep), just enough variety that a long belt of cards
@@ -90,11 +91,11 @@ export default async function GbpSection() {
   }
 
   // One card per real review — no padding/repeats to hit some minimum
-  // count. The only duplication is the standard marquee trick (render the
-  // set twice, animate translateX 0 → -50%) so the loop has no visible
-  // seam, and that only kicks in once there's more than one review to
-  // loop through; a single review just sits still.
-  const track = reviews.length > 1 ? [...reviews, ...reviews] : reviews;
+  // count. ShuffledReviewTrack randomizes the order per visitor and does
+  // the standard marquee duplication (render the set twice, animate
+  // translateX 0 → -50%) so the loop has no visible seam — only once
+  // there's more than one review; a single review just sits still.
+  const loop = reviews.length > 1;
 
   return (
     <div>
@@ -108,12 +109,12 @@ export default async function GbpSection() {
         </div>
       )}
 
-      <div className={reviews.length > 1 ? "review-marquee" : undefined}>
-        <div className={reviews.length > 1 ? "review-marquee-track" : "review-marquee-static"}>
-          {track.map((r, i) => (
+      <div className={loop ? "review-marquee" : undefined}>
+        <ShuffledReviewTrack className={loop ? "review-marquee-track" : "review-marquee-static"} loop={loop}>
+          {reviews.map((r, i) => (
             <ReviewCard key={i} review={r} colorIndex={i} />
           ))}
-        </div>
+        </ShuffledReviewTrack>
       </div>
 
       {SOCIAL.gbpUrl && (

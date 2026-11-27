@@ -21,6 +21,7 @@ const CORE_ROUTES = [
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.9, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
+  { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 // Keyword-targeted landing pages, local and national. These are also where
