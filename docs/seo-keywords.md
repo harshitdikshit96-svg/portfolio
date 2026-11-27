@@ -18,6 +18,10 @@ signal. Landing-page copy lives in `lib/landings.js`; posts in `lib/blog/`.
 | `/ecommerce-website-development-lucknow` | ecommerce website development lucknow | ecommerce website developer lucknow |
 | `/website-redesign-lucknow` | website redesign services lucknow | website redesign lucknow |
 | `/digital-marketing-lucknow` | digital marketing agency lucknow | google ads management lucknow |
+| `/crm-software-development-lucknow` | crm software development lucknow | crm development company in lucknow, custom crm software lucknow, lead management software for small business, whatsapp crm |
+| `/erp-software-development-lucknow` | erp software development lucknow | erp software company in lucknow, custom erp for small business, inventory management software lucknow |
+| `/free-website-audit-lucknow` | free website audit lucknow | website seo audit, free seo audit, why is my website not showing on google |
+| `/get-business-online-lucknow` | take my business online lucknow | how to get my business online, new website for my business, online presence for small business |
 
 ### India / remote
 
@@ -28,6 +32,7 @@ signal. Landing-page copy lives in `lib/landings.js`; posts in `lib/blog/`.
 | `/mvp-development-startups-india` | mvp development for startups india | custom software development services india, scalable web application development india |
 | `/technical-seo-consultant-india` | technical seo consultant india | website speed optimization services india, web application performance audit india, nextjs seo expert india |
 | `/fractional-cto-india` | fractional cto for early stage startups india | fractional cto india |
+| `/website-recovery-services` | lost website recovery | recover deleted website, domain expired, developer left with logins, restore from wayback machine, hacked website recovery |
 
 ### Blog (informational)
 
