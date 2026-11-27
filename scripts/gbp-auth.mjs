@@ -5,11 +5,26 @@
 // Needs GBP_CLIENT_ID and GBP_CLIENT_SECRET (a "Desktop app" OAuth client)
 // in .env. Opens a local callback on 127.0.0.1, prints a Google sign-in
 // URL — sign in as the account that OWNS the Business Profile — then
-// prints GBP_REFRESH_TOKEN plus the account/location IDs to paste into
-// .env and Vercel. Listing accounts/locations only works once Google has
-// approved this project's Business Profile API access.
+// writes GBP_REFRESH_TOKEN plus the account/location IDs into .env (the
+// token is never printed, so it doesn't end up in terminal logs). Copy
+// them from .env into Vercel. Listing accounts/locations only works once
+// Google has approved this project's Business Profile API access.
 import http from "node:http";
+import fs from "node:fs";
 import { randomBytes } from "node:crypto";
+
+const ENV_PATH = new URL("../.env", import.meta.url);
+
+// Set or replace KEY=value lines in .env, leaving everything else as is.
+function writeEnv(vars) {
+  let text = fs.existsSync(ENV_PATH) ? fs.readFileSync(ENV_PATH, "utf8") : "";
+  for (const [key, value] of Object.entries(vars)) {
+    const line = `${key}=${value}`;
+    const re = new RegExp(`^${key}=.*$`, "m");
+    text = re.test(text) ? text.replace(re, line) : `${text.replace(/\n?$/, "\n")}${line}\n`;
+  }
+  fs.writeFileSync(ENV_PATH, text);
+}
 
 const { GBP_CLIENT_ID: clientId, GBP_CLIENT_SECRET: clientSecret } = process.env;
 if (!clientId || !clientSecret) {
@@ -59,7 +74,8 @@ if (!tokens.refresh_token) {
   process.exit(1);
 }
 
-console.log("GBP_REFRESH_TOKEN=" + tokens.refresh_token);
+writeEnv({ GBP_REFRESH_TOKEN: tokens.refresh_token });
+console.log("Saved GBP_REFRESH_TOKEN to .env");
 
 const auth = { headers: { Authorization: `Bearer ${tokens.access_token}` } };
 const accRes = await fetch("https://mybusinessaccountmanagement.googleapis.com/v1/accounts", auth);
@@ -69,6 +85,7 @@ if (!accRes.ok) {
   process.exit(0);
 }
 
+const found = [];
 for (const acc of accounts.accounts ?? []) {
   const accountId = acc.name.split("/")[1];
   const locRes = await fetch(
@@ -76,10 +93,18 @@ for (const acc of accounts.accounts ?? []) {
     auth,
   );
   const locs = await locRes.json();
-  for (const loc of locs.locations ?? []) {
-    console.log(`\n# ${loc.title} (account: ${acc.accountName ?? acc.name})`);
-    console.log("GBP_ACCOUNT_ID=" + accountId);
-    console.log("GBP_LOCATION_ID=" + loc.name.split("/")[1]);
-  }
   if (!locRes.ok) console.error(`Couldn't list locations for ${acc.name}:`, JSON.stringify(locs.error ?? locs));
+  for (const loc of locs.locations ?? []) {
+    found.push({ title: loc.title, account: acc.accountName ?? acc.name, accountId, locationId: loc.name.split("/")[1] });
+  }
+}
+
+found.forEach((f, i) => console.log(`[${i}] ${f.title} (account: ${f.account}) GBP_ACCOUNT_ID=${f.accountId} GBP_LOCATION_ID=${f.locationId}`));
+if (found.length === 1) {
+  writeEnv({ GBP_ACCOUNT_ID: found[0].accountId, GBP_LOCATION_ID: found[0].locationId });
+  console.log("Saved GBP_ACCOUNT_ID and GBP_LOCATION_ID to .env");
+} else if (found.length === 0) {
+  console.error("No locations found for this Google account. Sign in as the Business Profile owner/manager.");
+} else {
+  console.log("Several locations found: copy the right GBP_ACCOUNT_ID / GBP_LOCATION_ID into .env by hand.");
 }
