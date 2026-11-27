@@ -67,7 +67,7 @@ export default function HeroCarousel() {
             what the one <h1> should tell a search engine. Styling is
             class-based, so swapping the tags changes nothing visually. */}
         <h1 className="hero-eyebrow">Freelance website developer in Lucknow</h1>
-        <p className="hero-heading">Your customers are searching. Your website isn&apos;t showing up.</p>
+        <p className="hero-heading">Your customers are searching. Your website <span className="accent">isn&apos;t showing up.</span></p>
         <p className="hero-lede">
           I build fast, bookable websites for dentists, clinics, salons and local service businesses — with
           the local SEO that gets you found on Google. We&apos;ll agree on a direction on a 30-minute call,
@@ -157,7 +157,7 @@ export default function HeroCarousel() {
         </p>
         {/* Styled identically to the real <h1> on slide 0, but kept as
             a <p> — a page should carry exactly one <h1>. */}
-        <p className="hero-heading">Everyone else quotes a week. Yours is live in 24 hours.</p>
+        <p className="hero-heading">Everyone else quotes a week. Yours is <span className="accent">live in 24 hours.</span></p>
         <p className="hero-lede">
           Lucknow agencies start at ₹15,000 for a basic business site and take one to three weeks. Here a
           1–5 page static site is ₹{PACKAGE_TIERS[0].basePriceFrom.toLocaleString("en-IN")} and a full

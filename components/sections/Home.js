@@ -57,7 +57,7 @@ export default async function Home() {
 
       <div style={{ margin: "0 0 90px" }}>
         <span style={kickerStyle}>Why local businesses call first</span>
-        <h2 style={h2Style}>Commitments most web developers won&apos;t make.</h2>
+        <h2 style={h2Style}>Commitments most web developers <span className="accent">won&apos;t make.</span></h2>
         <div style={{ marginTop: 28 }}>
           <UspBanner />
         </div>
@@ -65,7 +65,7 @@ export default async function Home() {
 
       <div style={{ margin: "0 0 100px" }}>
         <span style={kickerStyle}>Featured work</span>
-        <h2 style={h2Style}>Real builds, not mockups.</h2>
+        <h2 style={h2Style}>Real builds, <span className="accent">not mockups.</span></h2>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: colors.textDim, maxWidth: "62ch", margin: "14px 0 40px" }}>
           A mix of live sites built for real businesses and capability demos showing the kind of work we can do for
           yours.
@@ -84,7 +84,7 @@ export default async function Home() {
 
       <div style={{ margin: "0 0 100px" }}>
         <span style={kickerStyle}>Reviews</span>
-        <h2 style={h2Style}>Real feedback, from Google.</h2>
+        <h2 style={h2Style}>Real feedback, <span className="accent">from Google.</span></h2>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: colors.textDim, maxWidth: "62ch", margin: "14px 0 32px" }}>
           No cherry-picked quotes here — real, verifiable reviews straight from Google.
         </p>
@@ -93,7 +93,7 @@ export default async function Home() {
 
       <div id="packages" style={{ margin: "0 0 100px", scrollMarginTop: 90 }}>
         <span style={kickerStyle}>Build your package</span>
-        <h2 style={h2Style}>Start with a shape. Build up from there.</h2>
+        <h2 style={h2Style}>Start with a shape. <span className="accent">Build up from there.</span></h2>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: colors.textDim, maxWidth: "62ch", margin: "14px 0 40px" }}>
           Pick the package closest to what you need, then add exactly what your business requires on top of it.
           Every add-on is also sellable on its own. Send the scope and you get one fixed quote on the call.
@@ -104,7 +104,7 @@ export default async function Home() {
 
       <div id="services" style={{ margin: "0 0 100px", scrollMarginTop: 90 }}>
         <span style={kickerStyle}>Services</span>
-        <h2 style={h2Style}>Beyond a one-time build.</h2>
+        <h2 style={h2Style}>Beyond a <span className="accent">one-time build.</span></h2>
         <p style={{ fontSize: 15.5, lineHeight: 1.6, color: colors.textDim, maxWidth: "64ch", margin: "14px 0 36px" }}>
           Audits, growth retainers and industry builds — for dentists, clinics, salons, gyms and other local service
           businesses, wherever you&apos;re based.
@@ -137,7 +137,7 @@ export default async function Home() {
           search — the footer links alone are weaker. */}
       <div style={{ margin: "0 0 100px" }}>
         <span style={kickerStyle}>Find the right service</span>
-        <h2 style={h2Style}>In Lucknow, and across India.</h2>
+        <h2 style={h2Style}>In Lucknow, <span className="accent">and across India.</span></h2>
         <div
           style={{
             display: "grid",

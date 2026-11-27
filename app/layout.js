@@ -1,4 +1,4 @@
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, Figtree } from "next/font/google";
 import "./globals.css";
 import SiteChrome from "@/components/SiteChrome";
 import Footer from "@/components/Footer";
@@ -8,22 +8,26 @@ import { personSchema, professionalServiceSchema, webSiteSchema } from "@/lib/sc
 import { GTM_ID, SITE_URL } from "@/lib/data";
 import { LOCAL_LANDINGS, NATIONAL_LANDINGS } from "@/lib/landings";
 
-// Space Grotesk (headings) + DM Sans (body). Space Grotesk carries over from
-// the previous light theme — the dark reference build happens to use it too,
-// so the headings needed no change. DM Sans replaces Public Sans for body
-// copy to match that reference: it has a slightly larger x-height and looser
-// default tracking, which is what keeps long paragraphs readable on a dark
-// ground where thin strokes tend to fill in.
-const spaceGrotesk = Space_Grotesk({
+// Instrument Sans (headings) + Figtree (body) + Instrument Serif italic
+// (accent words inside headlines, via the `.accent` class in globals.css).
+// Instrument Sans and Figtree are variable fonts, so one file each covers
+// every weight used. Instrument Serif ships a single weight; only its italic
+// is loaded, since that is the only way it's used.
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-heading",
   display: "swap",
 });
-const dmSans = DM_Sans({
+const figtree = Figtree({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-body",
+  display: "swap",
+});
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  variable: "--font-accent",
   display: "swap",
 });
 
@@ -146,7 +150,7 @@ const footerLinks = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${instrumentSans.variable} ${figtree.variable} ${instrumentSerif.variable}`}>
       <body>
         {/* Google Tag Manager — GA4 and any future tags/pixels are configured
             inside the GTM container itself (tagmanager.google.com), not

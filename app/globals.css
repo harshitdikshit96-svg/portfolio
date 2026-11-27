@@ -63,6 +63,20 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
 }
 
+/* Accent words inside headlines: Instrument Serif italic. It only comes in
+   one weight, so the bold of the surrounding heading is reset rather than
+   faked. Serif italics read smaller than a grotesk at the same size, hence
+   the slight bump; tracking is reset because headings use negative
+   letter-spacing that crowds a serif. */
+.accent {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--c-accent) 35%, transparent);
 }
@@ -1160,7 +1174,7 @@ select:focus-visible {
 /* ---------- Contact form ---------- */
 .contact-field {
   width: 100%;
-  font-family: "Times New Roman", Times, serif;
+  font-family: var(--font-body);
   font-size: 15px;
   padding: 13px 16px;
   background: var(--c-card);

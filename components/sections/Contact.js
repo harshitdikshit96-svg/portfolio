@@ -11,7 +11,7 @@ export default function Contact() {
         {"// get in touch"}
       </div>
       <h1 style={{ fontSize: "clamp(36px, 5.4vw, 60px)", margin: "0 0 24px", fontWeight: 700, letterSpacing: "-0.02em", maxWidth: 700 }}>
-        Have a web problem worth solving properly?
+        Have a web problem <span className="accent">worth solving properly?</span>
       </h1>
       <p style={{ fontSize: 17.5, lineHeight: 1.75, color: colors.textDim, maxWidth: 560, margin: "0 0 12px" }}>
         Open to freelance and consulting work — website design and development, architecture reviews, performance
