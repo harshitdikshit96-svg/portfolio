@@ -1,0 +1,520 @@
+{
+  "project": "harshit-portfolio",
+  "scannedAt": "2026-11-27T18:21:22.095Z",
+  "stack": {
+    "next": "16.2.11",
+    "nextMajor": 16,
+    "router": "app",
+    "cacheComponents": false,
+    "dbLibs": [
+      "@neondatabase/serverless"
+    ],
+    "outputExport": false
+  },
+  "dbHosts": [
+    {
+      "file": ".env",
+      "key": "DATABASE_URL",
+      "host": "ep-holy-sky-azmx4goj-pooler.c-3.ap-southeast-1.aws.neon.tech",
+      "neon": true,
+      "pooled": true,
+      "region": "ap-southeast-1"
+    }
+  ],
+  "vercelRegions": [
+    "sin1"
+  ],
+  "buildTouchesDb": [],
+  "middleware": {
+    "file": "proxy.js",
+    "matcher": "\"/admin/:path*\"",
+    "broad": false,
+    "readsDb": false,
+    "fetches": false
+  },
+  "wakes": [
+    {
+      "kind": "vercel schedule",
+      "expr": "0 3 * * *",
+      "every": 1440,
+      "where": "vercel.json → /api/refresh-screenshots",
+      "touchesDb": false,
+      "scope": "server",
+      "handler": "app/api/refresh-screenshots/route.js"
+    }
+  ],
+  "neonVerdict": "can sleep between real writes and admin use",
+  "build": {
+    "stale": false,
+    "noPrerender": false,
+    "builtAt": "2026-11-27T18:21:21.452Z",
+    "routes": [
+      {
+        "url": "/",
+        "kind": "page",
+        "class": "isr",
+        "revalidate": 86400,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/page.js"
+      },
+      {
+        "url": "/about",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/about/page.js"
+      },
+      {
+        "url": "/admin",
+        "kind": "page",
+        "class": "dynamic",
+        "revalidate": null,
+        "prerendered": 0,
+        "readsDb": true,
+        "private": true,
+        "api": false,
+        "source": "app/admin/page.js"
+      },
+      {
+        "url": "/admin/login",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": true,
+        "api": false,
+        "source": "app/admin/login/page.js"
+      },
+      {
+        "url": "/api/contact",
+        "kind": "route",
+        "class": "dynamic",
+        "revalidate": null,
+        "prerendered": 0,
+        "readsDb": true,
+        "private": false,
+        "api": true,
+        "source": "app/api/contact/route.js"
+      },
+      {
+        "url": "/api/package-requests",
+        "kind": "route",
+        "class": "dynamic",
+        "revalidate": null,
+        "prerendered": 0,
+        "readsDb": true,
+        "private": false,
+        "api": true,
+        "source": "app/api/package-requests/route.js"
+      },
+      {
+        "url": "/api/refresh-reviews",
+        "kind": "route",
+        "class": "dynamic",
+        "revalidate": null,
+        "prerendered": 0,
+        "readsDb": false,
+        "private": false,
+        "api": true,
+        "source": "app/api/refresh-reviews/route.js"
+      },
+      {
+        "url": "/api/refresh-screenshots",
+        "kind": "route",
+        "class": "dynamic",
+        "revalidate": null,
+        "prerendered": 0,
+        "readsDb": false,
+        "private": false,
+        "api": true,
+        "source": "app/api/refresh-screenshots/route.js"
+      },
+      {
+        "url": "/blog",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/blog/page.js"
+      },
+      {
+        "url": "/blog/[slug]",
+        "kind": "page",
+        "class": "static-params",
+        "revalidate": false,
+        "prerendered": 9,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/blog/[slug]/page.js"
+      },
+      {
+        "url": "/contact",
+        "kind": "page",
+        "class": "isr",
+        "revalidate": 86400,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/contact/page.js"
+      },
+      {
+        "url": "/crm-software-development-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/crm-software-development-lucknow/page.js"
+      },
+      {
+        "url": "/digital-marketing-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/digital-marketing-lucknow/page.js"
+      },
+      {
+        "url": "/ecommerce-website-development-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/ecommerce-website-development-lucknow/page.js"
+      },
+      {
+        "url": "/erp-software-development-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/erp-software-development-lucknow/page.js"
+      },
+      {
+        "url": "/fractional-cto-india",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/fractional-cto-india/page.js"
+      },
+      {
+        "url": "/free-website-audit-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/free-website-audit-lucknow/page.js"
+      },
+      {
+        "url": "/get-business-online-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/get-business-online-lucknow/page.js"
+      },
+      {
+        "url": "/hire-full-stack-developer-india",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/hire-full-stack-developer-india/page.js"
+      },
+      {
+        "url": "/icon.svg",
+        "kind": "route",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": null,
+        "private": false,
+        "api": false,
+        "source": null
+      },
+      {
+        "url": "/llms.txt",
+        "kind": "route",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/llms.txt/route.js"
+      },
+      {
+        "url": "/mvp-development-startups-india",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/mvp-development-startups-india/page.js"
+      },
+      {
+        "url": "/nextjs-development-company-india",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/nextjs-development-company-india/page.js"
+      },
+      {
+        "url": "/opengraph-image",
+        "kind": "route",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/opengraph-image.js"
+      },
+      {
+        "url": "/packages",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/packages/page.js"
+      },
+      {
+        "url": "/privacy",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/privacy/page.js"
+      },
+      {
+        "url": "/robots.txt",
+        "kind": "route",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/robots.js"
+      },
+      {
+        "url": "/seo-services-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/seo-services-lucknow/page.js"
+      },
+      {
+        "url": "/services",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/services/page.js"
+      },
+      {
+        "url": "/sitemap.xml",
+        "kind": "route",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/sitemap.js"
+      },
+      {
+        "url": "/software-development-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/software-development-lucknow/page.js"
+      },
+      {
+        "url": "/technical-seo-consultant-india",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/technical-seo-consultant-india/page.js"
+      },
+      {
+        "url": "/website-design-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/website-design-lucknow/page.js"
+      },
+      {
+        "url": "/website-recovery-services",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/website-recovery-services/page.js"
+      },
+      {
+        "url": "/website-redesign-lucknow",
+        "kind": "page",
+        "class": "static",
+        "revalidate": false,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/website-redesign-lucknow/page.js"
+      },
+      {
+        "url": "/work",
+        "kind": "page",
+        "class": "isr",
+        "revalidate": 86400,
+        "prerendered": 1,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/work/page.js"
+      },
+      {
+        "url": "/work/[slug]",
+        "kind": "page",
+        "class": "static-params",
+        "revalidate": false,
+        "prerendered": 7,
+        "readsDb": false,
+        "private": false,
+        "api": false,
+        "source": "app/work/[slug]/page.js"
+      }
+    ],
+    "middlewareMatchers": [
+      "/admin/:path*"
+    ]
+  },
+  "writers": [
+    {
+      "file": "app/admin/actions.js",
+      "entry": true,
+      "via": "lib/session.js",
+      "invalidates": false,
+      "line": 1
+    },
+    {
+      "file": "app/api/contact/route.js",
+      "entry": true,
+      "via": "lib/db.js",
+      "invalidates": false,
+      "line": 1
+    },
+    {
+      "file": "app/api/package-requests/route.js",
+      "entry": true,
+      "via": "lib/db.js",
+      "invalidates": false,
+      "line": 1
+    },
+    {
+      "file": "lib/db.js",
+      "entry": false,
+      "via": null,
+      "invalidates": false,
+      "line": 22
+    },
+    {
+      "file": "lib/session.js",
+      "entry": false,
+      "via": null,
+      "invalidates": false,
+      "line": 14
+    }
+  ],
+  "findings": [],
+  "diff": {
+    "fixed": [
+      {
+        "id": "region-mismatch",
+        "severity": "medium",
+        "file": "vercel.json",
+        "line": null,
+        "snippet": null,
+        "message": "DB is in ap-southeast-1; functions run in iad1 (Vercel default, unless set in the dashboard). Every query crosses regions, so functions stay alive longer (billed memory time) and pages are slower. Set the function region to sin1 (vercel.json \"regions\" or Project → Settings → Functions)."
+      }
+    ],
+    "introduced": [],
+    "routeChanges": [],
+    "verdict": {
+      "before": "can sleep between real writes and admin use",
+      "after": "can sleep between real writes and admin use"
+    }
+  }
+}
