@@ -1,9 +1,3 @@
 {
-  "regions": ["sin1"],
-  "crons": [
-    {
-      "path": "/api/refresh-screenshots",
-      "schedule": "0 3 * * *"
-    }
-  ]
+  "regions": ["sin1"]
 }

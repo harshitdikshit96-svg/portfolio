@@ -1,6 +1,5 @@
 import { colors } from "@/lib/colors";
 import { LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import { getScreenshotManifest, withScreenshots } from "@/lib/screenshots";
 import TileCarousel from "@/components/TileCarousel";
 import ProjectCard from "@/components/ProjectCard";
 import CalendlyLink from "@/components/CalendlyLink";
@@ -38,15 +37,12 @@ const h2Style = {
 const FEATURED_WORK = [LIVE_PROJECTS[0], LIVE_PROJECTS[1], TEMPLATE_PROJECTS[0], TEMPLATE_PROJECTS[2]];
 
 export default async function Home() {
-  // See components/sections/Work.js for the full explanation — no-op until
-  // the screenshot-refresh pipeline is set up.
-  const manifest = await getScreenshotManifest();
   // This teaser mixes live and template projects, each independently
   // numbered 01, 02... within its own category on /work — reusing that
   // number here would put two "01" badges side by side. Renumbering by
   // position in this specific curated list keeps the badges unique and
   // reads as "here are 4 highlights," which is what this list actually is.
-  const featuredWork = withScreenshots(FEATURED_WORK, manifest).map((p, i) => ({
+  const featuredWork = FEATURED_WORK.map((p, i) => ({
     ...p,
     index: String(i + 1).padStart(2, "0"),
   }));

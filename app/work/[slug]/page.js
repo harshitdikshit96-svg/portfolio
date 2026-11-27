@@ -4,7 +4,6 @@ import { colors } from "@/lib/colors";
 import { LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
 import { ALL_LANDINGS } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
-import { getScreenshotManifest, withScreenshot } from "@/lib/screenshots";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import ImageSlot from "@/components/ImageSlot";
 import CtaBand from "@/components/CtaBand";
@@ -47,11 +46,8 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { slug } = await params;
-  const rawProject = findProject(slug);
-  if (!rawProject) notFound();
-
-  const manifest = await getScreenshotManifest();
-  const project = withScreenshot(rawProject, manifest);
+  const project = findProject(slug);
+  if (!project) notFound();
 
   const isLive = LIVE_PROJECTS.some((p) => p.slug === project.slug);
   // Service pages that cite this project as proof — linked back from here,

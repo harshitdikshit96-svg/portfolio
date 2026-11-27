@@ -1,6 +1,5 @@
 import { colors } from "@/lib/colors";
 import { LIVE_PROJECTS, TEMPLATE_PROJECTS, SITE_URL } from "@/lib/data";
-import { getScreenshotManifest, withScreenshots } from "@/lib/screenshots";
 import TileCarousel from "@/components/TileCarousel";
 import ProjectCard from "@/components/ProjectCard";
 import CtaBand from "@/components/CtaBand";
@@ -32,13 +31,10 @@ function projectsJsonLd(projects) {
 }
 
 export default async function Work() {
-  // Overlays auto-refreshed live-site screenshots (see
-  // app/api/refresh-screenshots) over the static fallback images — no-op
-  // until that pipeline is set up, since getScreenshotManifest() returns {}
-  // whenever the manifest blob hasn't been uploaded yet (see lib/screenshots.js).
-  const manifest = await getScreenshotManifest();
-  const liveProjects = withScreenshots(LIVE_PROJECTS, manifest);
-  const templateProjects = withScreenshots(TEMPLATE_PROJECTS, manifest);
+  // Thumbnails are static files in public/images, refreshed by hand with
+  // `npm run thumbnails` (scripts/capture-thumbnails.mjs).
+  const liveProjects = LIVE_PROJECTS;
+  const templateProjects = TEMPLATE_PROJECTS;
   const allProjectsJsonLd = projectsJsonLd([...liveProjects, ...templateProjects]);
 
   return (

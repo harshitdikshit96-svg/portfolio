@@ -8,7 +8,9 @@
 - **Neon compute:** can sleep between real writes and admin use → unchanged (already optimal)
 - **Public pages:** 28 static / 3 ISR / 0 dynamic → 28 / 3 / 0
 - **Recurring triggers hitting the server:** one daily cron (`/api/refresh-screenshots`,
-  03:00 UTC, no DB) → unchanged
+  03:00 UTC, no DB) → none. On 2026-11-28 the cron and its headless-Chromium route were
+  removed. It spent Fluid Active CPU every day, and its runs had been silently failing since
+  16 Aug. Thumbnails are now captured locally with `npm run thumbnails`.
 - **Rough effect:**
   - A page view runs no function and no DB query: every public page is a CDN read (probe:
     29/29 `HIT`).
@@ -23,7 +25,7 @@
 | Data | Public readers | Writers (file:line) | Invalidation | Freshness needed |
 |---|---|---|---|---|
 | Google reviews (Business Profile API, Places fallback) | `/`, `/contact`, `/work` | external; refreshed by the cache window | 1-day window, tag `gbp-reviews`; on demand via `/api/refresh-reviews` (`revalidateTag` + `revalidatePath("/","layout")`) | daily |
-| Work-tile screenshots (Vercel Blob) | `/`, `/work` | `/api/refresh-screenshots` (daily cron) | 1-day ISR window | daily |
+| Work-tile screenshots | `/`, `/work`, `/work/[slug]` | `npm run thumbnails` locally, then deploy | content-hashed static imports | on deploy |
 | Contact enquiries | none (admin only) | `app/api/contact/route.js` | none needed | — |
 | Package requests | none (admin only) | `app/api/package-requests/route.js` | none needed | — |
 | Admin session | none (cookie; `/admin` is dynamic) | `app/admin/actions.js` (login/logout) | none needed | — |
@@ -36,7 +38,7 @@
 | all other public pages, `/blog/*` (9), `/work/*` (7), sitemap, robots, `llms.txt`, OG image | static | static | — |
 | `/admin` | dynamic | dynamic | per-user, reads leads from DB behind `verifySession()` |
 | `/api/contact`, `/api/package-requests` | dynamic | dynamic | form POSTs (write) |
-| `/api/refresh-reviews`, `/api/refresh-screenshots` | dynamic | dynamic | `CRON_SECRET`-protected triggers, no DB |
+| `/api/refresh-reviews` | dynamic | dynamic | `CRON_SECRET`-protected trigger, no DB |
 
 ## 4. Findings
 | # | Severity | What | Where | Class | Status |
@@ -86,6 +88,6 @@ None.
 ## 8. Not covered / later
 - The Hobby plan is for non-commercial use. A business site with ads and leads belongs on
   Pro, which also adds spend management.
-- `/api/refresh-screenshots` launches headless Chromium once a day. That is fine at this
-  frequency; don't make it more frequent without checking Active CPU usage.
+- The Vercel Blob store that held the old screenshots is no longer used. You can delete it in
+  Vercel → Storage.
 - Re-run this pass after adding anything that reads data on a public page.
