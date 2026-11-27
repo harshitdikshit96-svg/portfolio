@@ -4,7 +4,7 @@ import { colors } from "@/lib/colors";
 import { POSTS, findPost, formatPostDate } from "@/lib/blog";
 import { findLanding } from "@/lib/landings";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
-import { blogPostingSchema } from "@/lib/schema";
+import { blogPostingSchema, faqPageSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import ConsultationCta from "@/components/ConsultationCta";
 
@@ -56,6 +56,9 @@ export default async function Page({ params }) {
             { name: "Blog", path: "/blog" },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
+          // Optional per-post Q&A (meta.faqs), rendered visibly below and
+          // marked up from the same array so the two can't drift.
+          ...(post.faqs?.length ? [faqPageSchema(post.faqs)] : []),
         ]}
       />
 
@@ -84,6 +87,18 @@ export default async function Page({ params }) {
       <div className="post-body">
         <Body />
       </div>
+
+      {post.faqs?.length > 0 && (
+        <section aria-label="Questions" className="post-body" style={{ marginTop: 48 }}>
+          <h2>Common questions</h2>
+          {post.faqs.map((f) => (
+            <div key={f.question}>
+              <h3>{f.question}</h3>
+              <p>{f.answer}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       {/* Author box — who wrote this and why they're qualified to, which is
           what a reader (and a quality rater) checks on a technical post. */}
