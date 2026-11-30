@@ -85,7 +85,11 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
 - [ ] Justdial
 - [ ] Sulekha (may be paid)
 - [ ] IndiaMART
-- Optional quick win: Bing Webmaster Tools (import site from Search Console)
+- [x] Bing Webmaster Tools (2026-11-30): imported from GSC (harshitcreates.in,
+      airimation.in, qareebsalah.com, shroomly.in). Submitted
+      https://www.harshitcreates.in/sitemap.xml for harshitcreates.in.
+      AI Performance baseline: 0 Copilot citations (Sep-Nov 2026).
+      Next check: sitemap processed, Site Scan, AI Performance trend.
 - Tier 2: Clutch, GoodFirms, DesignRush, TopDevelopers, The Manifest
   (ask 2-3 clients for a Clutch/GoodFirms review)
 - Tier 3: Grotal, Hotfrog India (dofollow), Cylex India, Yellow Pages India,
