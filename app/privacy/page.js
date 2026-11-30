@@ -15,7 +15,7 @@ const UPDATED = "27 November 2026";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "What harshitcreates collects through this website, why, where it's stored, and how to have it deleted.",
+  description: "What harshitcreates collects through this website, why we collect it, where it's stored, who can see it, and how to have it deleted.",
   path: "/privacy",
 });
 
@@ -46,20 +46,20 @@ export default function Page() {
         <h2 style={h2}>What we collect</h2>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
           <li style={li}>
-            <strong>Contact form:</strong> your name, phone number, and optionally your email, the service you&apos;re
+            <strong>Contact form:</strong>{" "}your name, phone number, and optionally your email, the service you&apos;re
             interested in and your message, plus which page of the site you sent it from.
           </li>
           <li style={li}>
-            <strong>Package requests:</strong> your name, phone number and the package and add-ons you selected.
+            <strong>Package requests:</strong>{" "}your name, phone number and the package and add-ons you selected.
           </li>
           <li style={li}>
-            <strong>Usage analytics:</strong> Google Tag Manager and Google Analytics record pages visited, approximate
+            <strong>Usage analytics:</strong>{" "}Google Tag Manager and Google Analytics record pages visited, approximate
             location, device and browser, and actions such as tapping Call or WhatsApp or submitting a form. If you
             arrive from a Google ad, the ad-click identifier is used to measure whether the ad led to an enquiry.
             These tools use cookies.
           </li>
           <li style={li}>
-            <strong>Email, WhatsApp or phone:</strong> if you contact us directly, we keep that conversation to reply
+            <strong>Email, WhatsApp or phone:</strong>{" "}if you contact us directly, we keep that conversation to reply
             and to do the work.
           </li>
         </ul>

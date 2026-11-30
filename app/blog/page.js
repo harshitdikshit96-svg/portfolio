@@ -10,7 +10,7 @@ import ConsultationCta from "@/components/ConsultationCta";
 // right now (it's down, slow, invisible on Google, crashing, losing leads),
 // not for developers learning a technique. The index says so up front.
 export const metadata = pageMetadata({
-  title: "Website & App Problems, Solved: Help for Business Owners",
+  title: "Website Problems, Solved: Blog",
   description:
     "Website down, domain expired, site slow, not showing on Google, app crashing? Plain-language help for business owners, and a developer who fixes it for you.",
   path: "/blog",
