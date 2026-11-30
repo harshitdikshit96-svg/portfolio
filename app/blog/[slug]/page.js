@@ -44,7 +44,9 @@ export default async function Page({ params }) {
 
   const { Body } = post;
   const landing = post.relatedLanding ? findLanding(post.relatedLanding) : null;
-  const others = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const others = POSTS.filter((p) => p.slug !== post.slug)
+    .sort((a, b) => Number(b.relatedLanding === post.relatedLanding) - Number(a.relatedLanding === post.relatedLanding))
+    .slice(0, 3);
 
   return (
     <article data-screen-label={post.title} style={{ padding: "80px 0 40px", animation: "fadeUp 0.25s ease both" }}>
@@ -131,22 +133,19 @@ export default async function Page({ params }) {
       {others.length > 0 && (
         <nav aria-label="More posts" style={{ marginBottom: 48 }}>
           <h2 style={{ fontSize: "clamp(20px,2.2vw,24px)", fontWeight: 700, margin: "0 0 16px" }}>Keep reading</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+          <div className="blog-grid">
             {others.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/blog/${p.slug}`}
-                style={{
-                  display: "block",
-                  background: colors.bgCard,
-                  border: `1px solid ${colors.border}`,
-                  borderRadius: 10,
-                  padding: "18px 22px",
-                  textDecoration: "none",
-                  color: "inherit",
-                }}
-              >
-                <span style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.4 }}>{p.title}</span>
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="blog-tile">
+                {p.tag && <span className="blog-tile-tag">{p.tag}</span>}
+                <span className="blog-tile-title" style={{ fontSize: 17 }}>
+                  {p.title}
+                </span>
+                <span className="blog-tile-meta">
+                  <span>{p.readingMinutes} min read</span>
+                  <span className="blog-tile-read" aria-hidden="true">
+                    Read →
+                  </span>
+                </span>
               </Link>
             ))}
           </div>
