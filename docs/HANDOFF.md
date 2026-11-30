@@ -85,18 +85,20 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
 - [x] Bing Places (2026-11-30): imported from GBP, verified instantly,
       weekly sync with Google on. Publishing ETA 7-12 days.
 - [-] Apple Business Connect: SKIPPED by the owner (2026-11-30). Don't do it.
-- [~] Justdial: PARKED by the owner (2026-11-30), moving on to Sulekha and
-      IndiaMART; come back to it later. Free listing registered (Lucknow, "Harshit Creates"),
-      account = owner's 7019472655 login in the Claude Chrome (another browser
-      showed a different old profile on the same number: owner said leave it).
-      NOT LIVE YET: needs Area/Address (owner to give Gomti Nagar pincode/area).
-      Also open: catalogue (services as products, needs owner OK on text), KYC.
-      Hours Mon-Sat 9-5, Sunday closed; categories: Internet Website Designers,
-      Internet Website Developers, Ecommerce Website Development Services,
-      Digital Marketing Services, Computer Software Development Companies,
-      Search Engine Optimization Services; logo + 9 project photos (10/10); website
-      https://www.harshitcreates.in added. No email, no WhatsApp. Ignore all
-      paid-plan upsells and sales calls.
+- [x] Justdial (2026-11-30, finished after being parked): free listing
+      "Harshit Creates", Lucknow, profile score 28%. Account = owner's
+      7019472655 login in the Claude Chrome (another browser showed a different
+      old profile on the same number: owner said leave it). Address: Omaxe
+      (building, owner's choice), Gomti Nagar, Lucknow 226010; no plot/street.
+      Hours Mon-Sat 9-5, Sunday closed; 6 categories (Internet Website
+      Designers/Developers, Ecommerce Website Development, Digital Marketing,
+      Computer Software Development, SEO); logo + 9 project photos (10/10);
+      website added. Catalogue: 6 services, no prices, no auto-filled specs
+      (Justdial pre-ticks made-up prices/specs in an "Add Missing Information"
+      popup: untick them all). Justdial rejects the word "Google" and flags
+      "nearby", so the SEO service is "Local SEO & Maps Listing Setup".
+      No email, no WhatsApp. Left for the owner: KYC, employees/turnover,
+      reviews. Ignore paid-plan upsells and sales calls.
 - [ ] Sulekha (may be paid) <- NEXT
 - [ ] IndiaMART <- after Sulekha
 - [x] Bing Webmaster Tools (2026-11-30): imported from GSC (harshitcreates.in,
