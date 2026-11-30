@@ -7,18 +7,18 @@ add numbers or quotes that aren't there.
 
 | # | Status | Topic | Image | Link |
 |---|---|---|---|---|
-| 1 | [ ] | Domain expired | 02-mushroom-society.jpg | /blog/domain-expired-website-down |
-| 2 | [ ] | Shivanji ERP | 01-shivanji-group.jpg | /work/shivanji-group |
-| 3 | [ ] | Not showing on Google | 00-harshitcreates-home.jpg | /blog/get-business-on-google |
-| 4 | [ ] | Restaurant QR ordering | 08-restaurant-qr-ordering.jpg | /work/oms |
-| 5 | [ ] | Shroomly: shop + guides + admin | 03-shroomly.jpg | /work/shroomly |
-| 6 | [ ] | Website disappeared / hacked | logo.png | /blog/website-disappeared-what-to-do |
-| 7 | [ ] | Kenzmir brand site | 04-kenzmir.jpg | /work/kenzmir |
-| 8 | [ ] | Losing leads in WhatsApp/Excel | 01-shivanji-group.jpg | /blog/crm-vs-excel-small-business |
-| 9 | [ ] | Airimation show simulator | 05-airimation.jpg | /work/airimation |
-| 10 | [ ] | Free website audit | 00-harshitcreates-home.jpg | /free-website-audit-lucknow |
-| 11 | [ ] | Qareeb: built for a friend | 06-qareeb.jpg | /work/qareeb |
-| 12 | [ ] | Slow website | logo.png | /blog/fix-core-web-vitals-nextjs |
+| 1 | [x] scheduled | Domain expired | 02-mushroom-society.jpg | /blog/domain-expired-website-down |
+| 2 | [x] scheduled | Shivanji ERP | 01-shivanji-group.jpg | /work/shivanji-group |
+| 3 | [x] scheduled | Not showing on Google | 00-harshitcreates-home.jpg | /blog/get-business-on-google |
+| 4 | [x] scheduled | Restaurant QR ordering | 08-restaurant-qr-ordering.jpg | /work/oms |
+| 5 | [x] scheduled | Shroomly: shop + guides + admin | 03-shroomly.jpg | /work/shroomly |
+| 6 | [x] scheduled | Website disappeared / hacked | logo.png | /blog/website-disappeared-what-to-do |
+| 7 | [x] scheduled | Kenzmir brand site | 04-kenzmir.jpg | /work/kenzmir |
+| 8 | [x] scheduled | Losing leads in WhatsApp/Excel | 01-shivanji-group.jpg | /blog/crm-vs-excel-small-business |
+| 9 | [x] scheduled | Airimation show simulator | 05-airimation.jpg | /work/airimation |
+| 10 | [x] scheduled | Free website audit | 00-harshitcreates-home.jpg | /free-website-audit-lucknow |
+| 11 | [x] scheduled | Qareeb: built for a friend | 06-qareeb.jpg | /work/qareeb |
+| 12 | [x] scheduled | Slow website | logo.png | /blog/fix-core-web-vitals-nextjs |
 
 All links start with `https://www.harshitcreates.in`.
 

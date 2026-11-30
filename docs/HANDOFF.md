@@ -49,15 +49,12 @@ Last updated: 2026-11-30 (GBP session)
 - SEO audit snapshot (GSC Aug 29 - Nov 28): 30 clicks, 2.57K impressions,
   avg position 25.2. See the memory note / audit summary in conversation.
 
-## In progress: Google Business Profile (owner approved all of this)
+## Done: Google Business Profile (2026-11-30)
 
 Photos are in `docs/gbp-photos/` (logo.png 720x720 + 10 project JPGs,
 1200x900). Not committed on purpose; delete the folder once uploaded.
 
-- [ ] **OWNER MUST DO** Primary category -> **Website designer**; add secondary:
-      Software company, Internet marketing service, Marketing consultant.
-      Browser automation can't select from Google's category autocomplete
-      (tried 2026-11-30; typing alone is rejected). Takes the owner ~1 min.
+- [x] Categories set by the owner (2026-11-30): Website designer primary + secondaries.
 - [x] Phone +91 70194 72655 added and "Don't show" turned off (2026-11-30, pending Google review)
 - [x] Description replaced (2026-11-30, pending Google review) with:
       > Harshit Creates builds websites and software for businesses in Lucknow and across India, and fixes them when something goes wrong. Website down, domain expired, not showing on Google, or leads getting lost in WhatsApp and Excel? We step in, explain it in plain words, and get you back on track. Services: website design and development, lost website recovery, local SEO and Google Business Profile setup, e-commerce stores, custom CRM and ERP software, restaurant QR ordering and clinic booking systems. Recent work: a website and ERP for Shivanji Group, a 5-day recovery of the Mushroom Society of India's lost website, and Kenzmir's pashmina brand site. Led by Harshit Dixit (IIIT Lucknow, ex-Bigbasket, ex-Acko). The first call is free.
@@ -66,32 +63,8 @@ Photos are in `docs/gbp-photos/` (logo.png 720x720 + 10 project JPGs,
       development, Website redesign, Custom CRM software, Custom ERP software,
       Restaurant QR ordering system, Clinic booking website.
       Optional later: a one-line description on each (Edit services -> item).
-- [ ] **OWNER MUST DO** Upload logo + the 10 project photos from
-      `docs/gbp-photos/`. The upload button opens the macOS file picker,
-      which browser automation can't operate. Calling the Business Profile
-      API with the stored refresh token was blocked by the permission
-      classifier; only use it if the owner explicitly allows it.
-- [ ] Publish Post 1 (needs its image, so same blocker as photos; owner can paste the text and attach the image) (image 02-mushroom-society.jpg, button Learn more ->
-      https://www.harshitcreates.in/blog/domain-expired-website-down):
-      > Your domain expired and your website, email and Google listing disappeared overnight? It happens more often than you'd think, and in most cases it can be saved. We recently brought the Mushroom Society of India's website back online in 5 days, archive and all, after quotes of ₹80,000–1,00,000 elsewhere. Send us your web address for a free recovery check.
-- [ ] Publish Post 2 (same as Post 1) (image 01-shivanji-group.jpg, Learn more ->
-      https://www.harshitcreates.in/work/shivanji-group):
-      > Work orders in one register, workmen in another, wages in a spreadsheet? For Shivanji Group we built a website for the whole group and a custom ERP where firms, work orders, workmen, wages and bills live on one dashboard. What used to take an evening is now a click.
-- [ ] Post 3 about one week later (image 00-harshitcreates-home.jpg, ->
-      /blog/get-business-on-google):
-      > Customers search for what you sell and find your competitors instead? Usually something small is stopping Google from showing you: the wrong category, an unverified profile, or a website Google can't read. We'll check how Google sees your business, free, and fix it.
-- [ ] Post 4 about two weeks later (image 08-restaurant-qr-ordering.jpg, ->
-      /work/oms):
-      > Restaurants: guests scan a QR code at the table, order from their phone, and the kitchen sees it instantly. No app, no waiting to be noticed. Ready to set up for your restaurant in days.
-
-Noticed: GBP Advanced settings has "Post to your profile on your behalf"
-(Google AI posting) switched ON. Left as is; ask the owner whether they want
-Google writing posts in their name.
-
-How to edit: business.google.com/locations?authuser=2 -> "See your profile"
-opens Google Search with the manager panel (Edit profile, Edit services,
-Photos, Posts). The edit panel is an overlay: use screenshots, page text
-does not see it. An earlier edit was still "being reviewed" by Google.
+- [x] Logo + project photos uploaded by the owner (2026-11-30). `docs/gbp-photos/` can be deleted once no longer needed for other listings.
+- [x] All 12 posts scheduled by the owner, weekly (2026-11-30). Next batch of posts needed around mid-February 2027.
 
 Post queue (12 posts, weekly, owner schedules them in GBP): see
 `docs/gbp-posts.md`, and tick posts off there.
