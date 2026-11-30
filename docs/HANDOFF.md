@@ -85,7 +85,8 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
 - [x] Bing Places (2026-11-30): imported from GBP, verified instantly,
       weekly sync with Google on. Publishing ETA 7-12 days.
 - [-] Apple Business Connect: SKIPPED by the owner (2026-11-30). Don't do it.
-- [~] Justdial (2026-11-30): free listing registered (Lucknow, "Harshit Creates"),
+- [~] Justdial: PARKED by the owner (2026-11-30), moving on to Sulekha and
+      IndiaMART; come back to it later. Free listing registered (Lucknow, "Harshit Creates"),
       account = owner's 7019472655 login in the Claude Chrome (another browser
       showed a different old profile on the same number: owner said leave it).
       NOT LIVE YET: needs Area/Address (owner to give Gomti Nagar pincode/area).
@@ -96,8 +97,8 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
       Search Engine Optimization Services; logo + 9 project photos (10/10); website
       https://www.harshitcreates.in added. No email, no WhatsApp. Ignore all
       paid-plan upsells and sales calls.
-- [ ] Sulekha (may be paid)
-- [ ] IndiaMART
+- [ ] Sulekha (may be paid) <- NEXT
+- [ ] IndiaMART <- after Sulekha
 - [x] Bing Webmaster Tools (2026-11-30): imported from GSC (harshitcreates.in,
       airimation.in, qareebsalah.com, shroomly.in). Submitted
       https://www.harshitcreates.in/sitemap.xml for harshitcreates.in.
