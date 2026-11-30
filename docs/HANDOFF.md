@@ -72,6 +72,7 @@ Post queue (12 posts, weekly, owner schedules them in GBP): see
 ## Next: listings, Tier 1 to Tier 3 (owner does them one by one with us)
 
 Use exactly the same name, phone, address and website everywhere.
+Scope: listings are for **harshitcreates only**, not the client sites (owner, 2026-11-30).
 
 NAP to use everywhere: name **Harshit Creates**, phone **070194 72655**
 (+91 70194 72655), website **https://www.harshitcreates.in/**, service-area
@@ -80,8 +81,7 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
 
 - [x] Bing Places (2026-11-30): imported from GBP, verified instantly,
       weekly sync with Google on. Publishing ETA 7-12 days.
-- [ ] Apple Business Connect (apple.com/in/business/connect) - needs the
-      owner's Apple ID sign-in
+- [-] Apple Business Connect: SKIPPED by the owner (2026-11-30). Don't do it.
 - [ ] Justdial
 - [ ] Sulekha (may be paid)
 - [ ] IndiaMART
