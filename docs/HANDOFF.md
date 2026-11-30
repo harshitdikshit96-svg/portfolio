@@ -93,6 +93,9 @@ opens Google Search with the manager panel (Edit profile, Edit services,
 Photos, Posts). The edit panel is an overlay: use screenshots, page text
 does not see it. An earlier edit was still "being reviewed" by Google.
 
+Post queue (12 posts, weekly, owner schedules them in GBP): see
+`docs/gbp-posts.md`, and tick posts off there.
+
 ## Next: listings, Tier 1 to Tier 3 (owner does them one by one with us)
 
 Use exactly the same name, phone, address and website everywhere.
