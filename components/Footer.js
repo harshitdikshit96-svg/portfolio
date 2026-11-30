@@ -29,17 +29,13 @@ export default function Footer({ links = { lucknow: [], india: [] } }) {
     <footer style={{ position: "relative", zIndex: 1, background: footerColors.bg, color: footerColors.text }}>
       <div
         className="footer-grid"
-        style={{
-          maxWidth: 1180,
-          margin: "0 auto",
-          padding: "64px 6vw 32px",
-          display: "flex",
-          gap: 48,
-          flexWrap: "wrap",
-          justifyContent: "space-between",
-        }}
+        style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 6vw 32px" }}
       >
-        <div style={{ flex: "1 1 280px", minWidth: 240 }}>
+        {/* Layout lives in globals.css (.footer-grid): a 5-column grid on
+            desktop, brand on its own row above 4 columns on tablets, 2
+            columns on phones. A wrapping flex row with space-between left
+            orphaned columns pinned to opposite edges. */}
+        <div className="footer-brand">
           <span style={{ fontSize: 20, fontWeight: 600, color: footerColors.heading }}>harshitcreates</span>
           <p style={{ marginTop: 10, fontSize: 14, color: footerColors.textMuted, maxWidth: "34ch" }}>
             Websites, technical consulting and freelance app development for founders and small businesses —
@@ -55,7 +51,7 @@ export default function Footer({ links = { lucknow: [], india: [] } }) {
           </a>
         </div>
 
-        <div style={{ flex: "0 1 160px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div className="footer-col">
           <span style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: footerColors.textFaint, marginBottom: 4 }}>
             Explore
           </span>
@@ -75,7 +71,7 @@ export default function Footer({ links = { lucknow: [], india: [] } }) {
           ["Lucknow", links.lucknow],
           ["Across India", links.india],
         ].map(([heading, items]) => (
-          <div key={heading} style={{ flex: "0 1 200px", display: "flex", flexDirection: "column", gap: 10 }}>
+          <div key={heading} className="footer-col">
             <span style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: footerColors.textFaint, marginBottom: 4 }}>
               {heading}
             </span>
@@ -87,12 +83,14 @@ export default function Footer({ links = { lucknow: [], india: [] } }) {
           </div>
         ))}
 
-        <div style={{ flex: "0 1 220px", display: "flex", flexDirection: "column", gap: 10 }}>
+        <div className="footer-col">
           <span style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase", color: footerColors.textFaint, marginBottom: 4 }}>
             Elsewhere
           </span>
+          {/* Allow a line break only after the "@", never mid-domain. */}
           <a href={`mailto:${SOCIAL.email}`} className="footer-link" style={linkStyle}>
-            {SOCIAL.email}
+            {SOCIAL.email.split("@")[0]}@<wbr />
+            {SOCIAL.email.split("@")[1]}
           </a>
           <a href={SOCIAL.resumeHref} target="_blank" rel="noopener noreferrer" className="footer-link" style={linkStyle}>
             resume
