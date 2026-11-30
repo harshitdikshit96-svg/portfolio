@@ -73,6 +73,9 @@ Post queue (12 posts, weekly, owner schedules them in GBP): see
 
 Use exactly the same name, phone, address and website everywhere.
 Scope: listings are for **harshitcreates only**, not the client sites (owner, 2026-11-30).
+**No WhatsApp number on listings** (owner, 2026-11-30): only the call number.
+Photo uploads via the Chrome tool only accept files in the session scratchpad,
+not `docs/gbp-photos/` (copy them there first).
 
 NAP to use everywhere: name **Harshit Creates**, phone **070194 72655**
 (+91 70194 72655), website **https://www.harshitcreates.in/**, service-area
@@ -82,7 +85,13 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
 - [x] Bing Places (2026-11-30): imported from GBP, verified instantly,
       weekly sync with Google on. Publishing ETA 7-12 days.
 - [-] Apple Business Connect: SKIPPED by the owner (2026-11-30). Don't do it.
-- [ ] Justdial
+- [x] Justdial (2026-11-30): free listing registered (Lucknow, "Harshit Creates").
+      Hours Mon-Sat 9-5, Sunday closed; categories: Internet Website Designers,
+      Internet Website Developers, Ecommerce Website Development Services,
+      Digital Marketing Services, Computer Software Development Companies,
+      Search Engine Optimization Services; logo + 4 project photos; website
+      https://www.harshitcreates.in added. No email, no WhatsApp. Ignore all
+      paid-plan upsells and sales calls.
 - [ ] Sulekha (may be paid)
 - [ ] IndiaMART
 - [x] Bing Webmaster Tools (2026-11-30): imported from GSC (harshitcreates.in,
