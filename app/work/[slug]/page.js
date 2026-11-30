@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { colors } from "@/lib/colors";
-import { LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
+import { LIVE_PROJECTS, TEMPLATE_PROJECTS, SITE_URL } from "@/lib/data";
 import { ALL_LANDINGS } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
@@ -12,15 +12,48 @@ import JsonLd from "@/components/JsonLd";
 
 const ALL_PROJECTS = [...LIVE_PROJECTS, ...TEMPLATE_PROJECTS];
 
-// Case-study sections, in reading order. Projects with a `story` in
-// lib/data.js render these; the rest fall back to the one-paragraph detail.
-const STORY_SECTIONS = [
-  ["brief", "The brief"],
-  ["challenge", "What made it hard"],
-  ["approach", "How it was built"],
-  ["timeline", "Timeline"],
-  ["outcome", "The outcome"],
-];
+// Case-study sections, in reading order: a person's problem, what we did,
+// how it was delivered, and where they are now. Products and demos are
+// framed as why we built them and what they achieve.
+const STORY_SECTIONS = {
+  live: [
+    ["problem", "The problem"],
+    ["solution", "What we did about it"],
+    ["delivery", "How it was delivered"],
+    ["feeling", "Where they are now"],
+  ],
+  template: [
+    ["problem", "The problem"],
+    ["solution", "Why we built it"],
+    ["delivery", "Getting it running"],
+    ["feeling", "What it achieves"],
+  ],
+};
+
+// The case study as a structured article: answer engines can lift "what
+// problem did this solve, and what happened" straight from it.
+function caseStudyJsonLd(p, isLive) {
+  const url = `${SITE_URL}/work/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#case-study`,
+    headline: `${p.name}: ${p.outcome || p.tagline}`,
+    description: p.metaDescription || p.tagline,
+    url,
+    image: `${SITE_URL}${p.imageLg}`,
+    author: { "@id": `${SITE_URL}/#business` },
+    publisher: { "@id": `${SITE_URL}/#business` },
+    articleSection: isLive ? "Client stories" : "Products and demos",
+    about: {
+      "@type": isLive ? "CreativeWork" : "SoftwareApplication",
+      name: p.name,
+      ...(p.url ? { url: p.url } : {}),
+      ...(isLive ? {} : { applicationCategory: "BusinessApplication" }),
+    },
+    articleBody: p.story ? [p.story.problem, p.story.solution, p.story.delivery, p.story.feeling].filter(Boolean).join("\n\n") : p.detail,
+  };
+}
 
 function findProject(slug) {
   return ALL_PROJECTS.find((p) => p.slug === slug);
@@ -64,7 +97,7 @@ export default async function Page({ params }) {
 
   return (
     <section data-screen-label={project.name} style={{ padding: "80px 0 40px", animation: "fadeUp 0.25s ease both" }}>
-      <JsonLd schema={breadcrumbs} />
+      <JsonLd schema={[breadcrumbs, caseStudyJsonLd(project, isLive)]} />
       <TrackContentView contentType="case_study" itemId={project.slug} />
 
       <Link href="/work" className="dashed-link" style={{ fontSize: 13, color: colors.accent, marginBottom: 20, display: "inline-block" }}>
@@ -72,7 +105,7 @@ export default async function Page({ params }) {
       </Link>
 
       <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.accentDeep, marginBottom: 10 }}>
-        {isLive ? "Live project" : "Template project"} · {project.status}
+        {isLive ? "Client story" : "Product & demo"} · {project.role}
       </div>
       <h1 style={{ fontSize: "clamp(30px, 4vw, 46px)", margin: "0 0 14px", fontWeight: 700, letterSpacing: "-0.02em", maxWidth: 760 }}>
         {project.name}
@@ -80,18 +113,6 @@ export default async function Page({ params }) {
       <p style={{ fontSize: 17, lineHeight: 1.65, color: colors.textDim, maxWidth: 660, margin: "0 0 28px" }}>
         {project.tagline}
       </p>
-
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 32 }}>
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="tag-chip"
-            style={{ fontSize: 12, padding: "6px 12px", borderRadius: 6, border: `1px solid ${colors.borderFaint}`, color: colors.textDim }}
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
 
       <div
         style={{
@@ -114,7 +135,7 @@ export default async function Page({ params }) {
       </div>
 
       {project.story ? (
-        STORY_SECTIONS.filter(([key]) => project.story[key]).map(([key, heading]) => (
+        STORY_SECTIONS[isLive ? "live" : "template"].filter(([key]) => project.story[key]).map(([key, heading]) => (
           <div key={key} style={{ maxWidth: 700, marginBottom: 28 }}>
             <h2 style={{ fontSize: 20, fontWeight: 700, margin: "0 0 10px" }}>{heading}</h2>
             <p style={{ fontSize: 15.5, lineHeight: 1.75, color: colors.textDimmer, margin: 0 }}>{project.story[key]}</p>
@@ -140,7 +161,7 @@ export default async function Page({ params }) {
       >
         <dt style={{ color: colors.textFaint }}>Role</dt>
         <dd style={{ margin: 0, color: colors.textDimmer }}>{project.role}</dd>
-        <dt style={{ color: colors.textFaint }}>Stack</dt>
+        <dt style={{ color: colors.textFaint }}>Built with</dt>
         <dd style={{ margin: 0, color: colors.textDimmer }}>{project.tags.join(", ")}</dd>
         <dt style={{ color: colors.textFaint }}>Status</dt>
         <dd style={{ margin: 0, color: colors.textDimmer }}>{project.status}</dd>
@@ -168,17 +189,17 @@ export default async function Page({ params }) {
 
       {project.url ? (
         <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ display: "inline-block" }}>
-          Visit the live site →
+          {isLive ? "Visit the live site →" : "Try the demo →"}
         </a>
       ) : (
         <p style={{ fontSize: 13.5, color: colors.textFaintest, fontStyle: "italic" }}>
-          {isLive ? "No public production URL yet." : "A concept build, not deployed as a live client site."}
+          {isLive ? "No public production URL yet." : "Not public yet. Ask us for a walkthrough."}
         </p>
       )}
 
       <CtaBand
-        heading="Want something like this?"
-        subtext="I take on a small number of freelance projects at a time — reach out if the timing works."
+        heading="Facing a problem like this?"
+        subtext="Tell us what's getting in your way. We'll tell you honestly how we can help, and what it would take."
       />
     </section>
   );

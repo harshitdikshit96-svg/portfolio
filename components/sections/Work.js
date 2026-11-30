@@ -42,25 +42,26 @@ export default async function Work() {
       <JsonLd schema={allProjectsJsonLd} />
 
       <div style={{ fontSize: 13, color: colors.accent, marginBottom: 12 }}>
-        {"// things I've built"}
+        {"// people we've helped"}
       </div>
       <h1 style={{ fontSize: "clamp(34px, 4.4vw, 50px)", margin: "0 0 16px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-        Website &amp; Software Projects
+        Real problems, solved
       </h1>
       <p style={{ fontSize: 17, color: colors.textDimmer, maxWidth: 640, margin: "0 0 60px", lineHeight: 1.65 }}>
-        Real, live websites built for real businesses — plus capability demos that show what a Next.js and React
-        developer based in Lucknow can build for yours. Click through any project for the full case study.
+        A group of companies drowning in registers, a society whose website vanished overnight, a new brand that
+        needed to be trusted from day one. Every project here started with someone stuck on a problem. Read how we
+        helped, how it was delivered, and where they are now.
       </p>
 
       <div style={{ marginBottom: 80 }}>
         <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.accentDeep, marginBottom: 8 }}>
-          Live projects
+          Client stories
         </div>
         <h2 style={{ fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 700, margin: "0 0 8px", letterSpacing: "-0.01em" }}>
-          Built and shipped for real businesses.
+          Businesses and people we&apos;ve helped.
         </h2>
         <p style={{ fontSize: 15, color: colors.textDim, maxWidth: 640, margin: "0 0 28px" }}>
-          Production sites, currently live for paying clients — never a template mockup passed off as client work.
+          Live websites, apps and business software, each one built around a real person&apos;s problem.
         </p>
         <TileCarousel label="live projects">
           {liveProjects.map((p) => (
@@ -71,14 +72,14 @@ export default async function Work() {
 
       <div style={{ marginBottom: 40 }}>
         <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: colors.accentDeep, marginBottom: 8 }}>
-          Template projects
+          Products, packages &amp; demos
         </div>
         <h2 style={{ fontSize: "clamp(22px,2.6vw,30px)", fontWeight: 700, margin: "0 0 8px", letterSpacing: "-0.01em" }}>
-          Capability demos — a sense of what we can build for you.
+          Ready-made fixes for everyday problems.
         </h2>
         <p style={{ fontSize: 15, color: colors.textDim, maxWidth: 640, margin: "0 0 28px" }}>
-          Real, working builds — not paid client work — made to show a pattern (booking, ordering, a directory) that
-          generalizes to your business.
+          Things we built because we saw the same problem again and again: restaurant ordering, clinic bookings,
+          quick enquiries. Most can be set up for your business in days.
         </p>
         <TileCarousel label="template projects">
           {templateProjects.map((p) => (
@@ -102,8 +103,8 @@ export default async function Work() {
       </div>
 
       <CtaBand
-        heading="Like what you see?"
-        subtext="I take on a small number of freelance projects at a time — reach out if the timing works."
+        heading="Stuck on something similar?"
+        subtext="Tell us what's going wrong. We'll tell you honestly how we can help."
       />
     </section>
   );

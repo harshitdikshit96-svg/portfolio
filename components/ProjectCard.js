@@ -8,6 +8,9 @@ import ImageSlot from "@/components/ImageSlot";
 const STATUS_META = {
   Live: { dot: colors.teal, pulse: true },
   "Live demo": { dot: colors.accent, pulse: false },
+  Demo: { dot: colors.accent, pulse: false },
+  "Ready to set up": { dot: colors.accent, pulse: false },
+  "iPhone app": { dot: colors.accent, pulse: false },
   "Not deployed": { dot: colors.textFaint, pulse: false },
 };
 
@@ -68,17 +71,11 @@ export default function ProjectCard({ p }) {
         <p className="work-tile-tagline" style={{ fontSize: 14.5, lineHeight: 1.6, color: colors.textDimmer, margin: "0 0 18px" }}>
           {p.tagline}
         </p>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-          {p.tags.map((tag) => (
-            <span
-              key={tag}
-              className="tag-chip"
-              style={{ fontSize: 11, padding: "5px 10px", borderRadius: 6, border: `1px solid ${colors.borderFaint}`, color: colors.textDim }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        {/* What it achieved, not what it was built with: the reader is a
+            business owner deciding whether we can help them. */}
+        {p.outcome && (
+          <p style={{ fontSize: 14, lineHeight: 1.55, color: colors.accent, margin: 0, fontWeight: 600 }}>{p.outcome}</p>
+        )}
       </Link>
     </div>
   );

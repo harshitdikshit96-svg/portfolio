@@ -1,7 +1,6 @@
 import { colors } from "@/lib/colors";
 import { LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import TileCarousel from "@/components/TileCarousel";
-import ProjectCard from "@/components/ProjectCard";
+import OrbitCarousel from "@/components/OrbitCarousel";
 import CalendlyLink from "@/components/CalendlyLink";
 import UspBanner from "@/components/UspBanner";
 import HeroCarousel from "@/components/HeroCarousel";
@@ -31,22 +30,26 @@ const h2Style = {
   letterSpacing: "-0.01em",
 };
 
-// Featured Work highlights: two real live builds, two capability demos —
-// pulled straight from the same data /work uses, no separate copy to keep
-// in sync.
-const FEATURED_WORK = [LIVE_PROJECTS[0], LIVE_PROJECTS[1], TEMPLATE_PROJECTS[0], TEMPLATE_PROJECTS[2]];
+// Featured work on the 3D orbit, client stories first. Only the
+// fields the card draws are passed to the client component, so the full
+// case-study stories stay on the server.
+// Eight cards keep the ring readable: every client story, plus two of our
+// own products.
+const FEATURED_TEMPLATES = ["oms", "handyrecorder"];
+const FEATURED_WORK = [...LIVE_PROJECTS, ...TEMPLATE_PROJECTS.filter((p) => FEATURED_TEMPLATES.includes(p.slug))].map((p, i) => ({
+  slug: p.slug,
+  name: p.name,
+  role: p.role,
+  status: p.status,
+  tint: p.tint,
+  image: p.imageLg,
+  outcome: p.outcome ?? p.tagline,
+  // Live and template projects are each numbered from 01 on /work; number
+  // by position here so the ring never shows two "01" badges.
+  index: String(i + 1).padStart(2, "0"),
+}));
 
 export default async function Home() {
-  // This teaser mixes live and template projects, each independently
-  // numbered 01, 02... within its own category on /work — reusing that
-  // number here would put two "01" badges side by side. Renumbering by
-  // position in this specific curated list keeps the badges unique and
-  // reads as "here are 4 highlights," which is what this list actually is.
-  const featuredWork = FEATURED_WORK.map((p, i) => ({
-    ...p,
-    index: String(i + 1).padStart(2, "0"),
-  }));
-
   return (
     <section data-screen-label="Home" style={{ animation: "fadeUp 0.25s ease both" }}>
       <HeroCarousel />
@@ -66,11 +69,7 @@ export default async function Home() {
           A mix of live sites built for real businesses and capability demos showing the kind of work we can do for
           yours.
         </p>
-        <TileCarousel label="featured work">
-          {featuredWork.map((p) => (
-            <ProjectCard key={p.slug} p={p} />
-          ))}
-        </TileCarousel>
+        <OrbitCarousel items={FEATURED_WORK} label="featured work" />
         <div style={{ marginTop: 24 }}>
           <Link href="/work" className="btn-secondary" style={{ display: "inline-block" }}>
             See all work →

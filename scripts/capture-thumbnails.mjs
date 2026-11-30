@@ -24,6 +24,9 @@ const SITES = [
   ["mushroom-dmr", "https://www.themushroomsociety.in", ["proj-mushroom-dmr-lg.webp", 600, 360]],
   ["careasy", "https://careasy-tau.vercel.app/", ["proj-careasy-lg.webp", 600, 360]],
   ["chaal-tracker", "https://chaal-tracker.vercel.app/", ["proj-chaal-lg.webp", 600, 360]],
+  ["shivanji-group", "https://www.shivanjigroup.in", ["proj-shivanji-lg.webp", 600, 360]],
+  ["kenzmir", "https://www.kenzmir.com", ["proj-kenzmir-lg.webp", 600, 360]],
+  ["qareeb", "https://www.qareebsalah.com", ["proj-qareeb-lg.webp", 600, 360]],
 ];
 
 const only = process.argv.slice(2);
