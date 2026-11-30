@@ -54,10 +54,12 @@ Last updated: 2026-11-30
 Photos are in `docs/gbp-photos/` (logo.png 720x720 + 10 project JPGs,
 1200x900). Not committed on purpose; delete the folder once uploaded.
 
-- [ ] Primary category -> **Website designer**; add secondary: Software
-      company, Internet marketing service, Marketing consultant
-- [ ] Make phone **+91 70194 72655** publicly visible
-- [ ] Replace description with:
+- [ ] **OWNER MUST DO** Primary category -> **Website designer**; add secondary:
+      Software company, Internet marketing service, Marketing consultant.
+      Browser automation can't select from Google's category autocomplete
+      (tried 2026-11-30; typing alone is rejected). Takes the owner ~1 min.
+- [x] Phone +91 70194 72655 added and "Don't show" turned off (2026-11-30, pending Google review)
+- [x] Description replaced (2026-11-30, pending Google review) with:
       > Harshit Creates builds websites and software for businesses in Lucknow and across India, and fixes them when something goes wrong. Website down, domain expired, not showing on Google, or leads getting lost in WhatsApp and Excel? We step in, explain it in plain words, and get you back on track. Services: website design and development, lost website recovery, local SEO and Google Business Profile setup, e-commerce stores, custom CRM and ERP software, restaurant QR ordering and clinic booking systems. Recent work: a website and ERP for Shivanji Group, a 5-day recovery of the Mushroom Society of India's lost website, and Kenzmir's pashmina brand site. Led by Harshit Dixit (IIIT Lucknow, ex-Bigbasket, ex-Acko). The first call is free.
 - [ ] Add services (one-line description each): Website development, Lost
       website recovery, E-commerce website development, Website redesign,
