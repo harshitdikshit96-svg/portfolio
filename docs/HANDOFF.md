@@ -73,9 +73,19 @@ Post queue (12 posts, weekly, owner schedules them in GBP): see
 
 Use exactly the same name, phone, address and website everywhere.
 
-- Tier 1: Bing Places (bing.com/forbusiness, can import from GBP), Apple
-  Business Connect (apple.com/in/business/connect), Justdial, Sulekha
-  (may be paid), IndiaMART
+NAP to use everywhere: name **Harshit Creates**, phone **070194 72655**
+(+91 70194 72655), website **https://www.harshitcreates.in/**, service-area
+business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
+9am-5pm.
+
+- [x] Bing Places (2026-11-30): imported from GBP, verified instantly,
+      weekly sync with Google on. Publishing ETA 7-12 days.
+- [ ] Apple Business Connect (apple.com/in/business/connect) - needs the
+      owner's Apple ID sign-in
+- [ ] Justdial
+- [ ] Sulekha (may be paid)
+- [ ] IndiaMART
+- Optional quick win: Bing Webmaster Tools (import site from Search Console)
 - Tier 2: Clutch, GoodFirms, DesignRush, TopDevelopers, The Manifest
   (ask 2-3 clients for a Clutch/GoodFirms review)
 - Tier 3: Grotal, Hotfrog India (dofollow), Cylex India, Yellow Pages India,
