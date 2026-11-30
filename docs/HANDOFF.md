@@ -5,7 +5,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-11-30
+Last updated: 2026-11-30 (GBP session)
 
 ## Accounts and access
 
@@ -61,15 +61,20 @@ Photos are in `docs/gbp-photos/` (logo.png 720x720 + 10 project JPGs,
 - [x] Phone +91 70194 72655 added and "Don't show" turned off (2026-11-30, pending Google review)
 - [x] Description replaced (2026-11-30, pending Google review) with:
       > Harshit Creates builds websites and software for businesses in Lucknow and across India, and fixes them when something goes wrong. Website down, domain expired, not showing on Google, or leads getting lost in WhatsApp and Excel? We step in, explain it in plain words, and get you back on track. Services: website design and development, lost website recovery, local SEO and Google Business Profile setup, e-commerce stores, custom CRM and ERP software, restaurant QR ordering and clinic booking systems. Recent work: a website and ERP for Shivanji Group, a 5-day recovery of the Mushroom Society of India's lost website, and Kenzmir's pashmina brand site. Led by Harshit Dixit (IIIT Lucknow, ex-Bigbasket, ex-Acko). The first call is free.
-- [ ] Add services (one-line description each): Website development, Lost
-      website recovery, E-commerce website development, Website redesign,
-      Custom CRM software, Custom ERP software, Restaurant QR ordering system,
-      Clinic booking website. Keep the existing marketing services.
-- [ ] Upload logo + the 10 project photos
-- [ ] Publish Post 1 now (image 02-mushroom-society.jpg, button Learn more ->
+- [x] Added 8 custom services (2026-11-30, pending review up to a day):
+      Website development, Lost website recovery, E-commerce website
+      development, Website redesign, Custom CRM software, Custom ERP software,
+      Restaurant QR ordering system, Clinic booking website.
+      Optional later: a one-line description on each (Edit services -> item).
+- [ ] **OWNER MUST DO** Upload logo + the 10 project photos from
+      `docs/gbp-photos/`. The upload button opens the macOS file picker,
+      which browser automation can't operate. Calling the Business Profile
+      API with the stored refresh token was blocked by the permission
+      classifier; only use it if the owner explicitly allows it.
+- [ ] Publish Post 1 (needs its image, so same blocker as photos; owner can paste the text and attach the image) (image 02-mushroom-society.jpg, button Learn more ->
       https://www.harshitcreates.in/blog/domain-expired-website-down):
       > Your domain expired and your website, email and Google listing disappeared overnight? It happens more often than you'd think, and in most cases it can be saved. We recently brought the Mushroom Society of India's website back online in 5 days, archive and all, after quotes of ₹80,000–1,00,000 elsewhere. Send us your web address for a free recovery check.
-- [ ] Publish Post 2 now (image 01-shivanji-group.jpg, Learn more ->
+- [ ] Publish Post 2 (same as Post 1) (image 01-shivanji-group.jpg, Learn more ->
       https://www.harshitcreates.in/work/shivanji-group):
       > Work orders in one register, workmen in another, wages in a spreadsheet? For Shivanji Group we built a website for the whole group and a custom ERP where firms, work orders, workmen, wages and bills live on one dashboard. What used to take an evening is now a click.
 - [ ] Post 3 about one week later (image 00-harshitcreates-home.jpg, ->
@@ -78,6 +83,10 @@ Photos are in `docs/gbp-photos/` (logo.png 720x720 + 10 project JPGs,
 - [ ] Post 4 about two weeks later (image 08-restaurant-qr-ordering.jpg, ->
       /work/oms):
       > Restaurants: guests scan a QR code at the table, order from their phone, and the kitchen sees it instantly. No app, no waiting to be noticed. Ready to set up for your restaurant in days.
+
+Noticed: GBP Advanced settings has "Post to your profile on your behalf"
+(Google AI posting) switched ON. Left as is; ask the owner whether they want
+Google writing posts in their name.
 
 How to edit: business.google.com/locations?authuser=2 -> "See your profile"
 opens Google Search with the manager panel (Edit profile, Edit services,
