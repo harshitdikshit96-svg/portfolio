@@ -99,8 +99,17 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
       "nearby", so the SEO service is "Local SEO & Maps Listing Setup".
       No email, no WhatsApp. Left for the owner: KYC, employees/turnover,
       reviews. Ignore paid-plan upsells and sales calls.
-- [ ] Sulekha (may be paid) <- NEXT
-- [ ] IndiaMART <- after Sulekha
+- [~] Sulekha (2026-12-01): free listing REGISTERED ("Harshit Creates",
+      Lucknow, Gomti Nagar), login = owner's 7019472655 (captcha + OTP each
+      time, owner does it). Category Web Design and Development; services
+      ticked: web design & dev, digital marketing (SEO/SEM + CMS only),
+      website security + audit, Android apps only; project types: design,
+      development, redesign, maintenance (no mail setup); website types:
+      business, personal, e-commerce, blogging. Sulekha said it will text the
+      profile link. Business profile editing (website, hours, description,
+      photos, Omaxe address) seems to be app-only (Sulekha Business app) -
+      not done yet. No paid plan.
+- [ ] IndiaMART <- NEXT
 - [x] Bing Webmaster Tools (2026-11-30): imported from GSC (harshitcreates.in,
       airimation.in, qareebsalah.com, shroomly.in). Submitted
       https://www.harshitcreates.in/sitemap.xml for harshitcreates.in.
