@@ -3,6 +3,7 @@ import { LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
 import OrbitCarousel from "@/components/OrbitCarousel";
 import CalendlyLink from "@/components/CalendlyLink";
 import UspBanner from "@/components/UspBanner";
+import ClientStrip from "@/components/ClientStrip";
 import HeroCarousel from "@/components/HeroCarousel";
 import GuaranteeBlock from "@/components/GuaranteeBlock";
 import PackageBuilder from "@/components/PackageBuilder";
@@ -53,6 +54,8 @@ export default async function Home() {
   return (
     <section data-screen-label="Home" style={{ animation: "fadeUp 0.25s ease both" }}>
       <HeroCarousel />
+
+      <ClientStrip />
 
       <div style={{ margin: "0 0 90px" }}>
         <span style={kickerStyle}>Why local businesses call first</span>

@@ -2582,3 +2582,62 @@ select:focus-visible {
     transform: none;
   }
 }
+
+/* ---------- Client strip (home, under the hero) ---------- */
+.client-strip {
+  margin: 0 0 90px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 18px 40px;
+  flex-wrap: wrap;
+}
+.client-strip-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-dim);
+  flex: 0 0 auto;
+}
+.client-strip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 36px;
+  flex: 1 1 auto;
+}
+.client-strip-name {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--c-ink);
+  opacity: 0.72;
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.client-strip-name:hover,
+.client-strip-name:focus-visible {
+  opacity: 1;
+  color: var(--c-accent);
+}
+@media (max-width: 640px) {
+  .client-strip {
+    margin-bottom: 64px;
+    padding: 20px 0;
+  }
+  .client-strip-list {
+    gap: 10px 24px;
+  }
+  .client-strip-name {
+    font-size: 16px;
+  }
+}

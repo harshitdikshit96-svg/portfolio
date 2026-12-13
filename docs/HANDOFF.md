@@ -5,7 +5,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-11-30 (GBP session)
+Last updated: 2026-12-13 (client strip)
 
 ## Accounts and access
 
@@ -48,6 +48,14 @@ Last updated: 2026-11-30 (GBP session)
 - OMS restaurant redesign done on branch `restaurant-redesign`.
 - SEO audit snapshot (GSC Aug 29 - Nov 28): 30 clicks, 2.57K impressions,
   avg position 25.2. See the memory note / audit summary in conversation.
+
+## Done (2026-12-13)
+
+- Home page client strip under the hero (`components/ClientStrip.js`,
+  `.client-strip` in globals.css): Airimation, Shroomly, Shivanji Group,
+  Mushroom Society of India, Kenzmir, as text wordmarks linking to their
+  case studies. Logos not used: only Kenzmir and Shroomly have logo files
+  (in their repos); swap to logos if the owner supplies all five.
 
 ## Done: Google Business Profile (2026-11-30)
 
