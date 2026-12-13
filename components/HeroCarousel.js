@@ -101,7 +101,7 @@ export default function HeroCarousel() {
                 eyebrow names what the page is actually about, which is
                 what the one <h1> should tell a search engine. */}
             <h1 className="hero-eyebrow">Website &amp; software developer for small businesses</h1>
-            <p className="hero-heading">Your customers are searching. Your website <span className="accent">isn&apos;t showing up.</span></p>
+            <p className="hero-heading">Your customers are searching. Your website isn&apos;t showing up.</p>
             <p className="hero-lede">
               We build fast websites that people can book from, with the local SEO that gets you found on
               Google. One 30-minute call, a free working draft in about 3 hours, and your site live within 24
@@ -195,7 +195,7 @@ export default function HeroCarousel() {
         <>
           <div className="hero-anim">
             <p className="hero-eyebrow">Lost website &amp; domain recovery</p>
-            <p className="hero-heading">Is your website or domain lost? <span className="accent">We&apos;ll get it back.</span></p>
+            <p className="hero-heading">Is your website or domain lost? We&apos;ll get it back.</p>
             <p className="hero-lede">
               A domain that wasn&apos;t renewed, hosting that lapsed, a hack, or a developer who stopped
               answering with all the logins. In most cases the content can still be recovered and the site
@@ -267,7 +267,7 @@ export default function HeroCarousel() {
         <>
           <div className="hero-anim">
             <p className="hero-eyebrow">Mobile app development</p>
-            <p className="hero-heading">Your customers live on their phones. <span className="accent">Your business should too.</span></p>
+            <p className="hero-heading">Your customers live on their phones. Your business should too.</p>
             <p className="hero-lede">
               We build Android and iPhone apps for businesses: booking, ordering, loyalty and apps for your
               own team in the field. You try a working build on your own phone early, and change it before
@@ -355,7 +355,7 @@ export default function HeroCarousel() {
         <>
           <div className="hero-anim">
             <p className="hero-eyebrow">Custom software, CRM &amp; ERP</p>
-            <p className="hero-heading">Leads in WhatsApp, orders in Excel? <span className="accent">Put it all in one place.</span></p>
+            <p className="hero-heading">Leads in WhatsApp, orders in Excel? Put it all in one place.</p>
             <p className="hero-lede">
               We build software around the way your business already works: a CRM so every lead gets a
               follow-up, an ERP for orders, stock and staff, billing and the reports you check every day.

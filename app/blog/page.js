@@ -42,7 +42,7 @@ export default function Page() {
       <JsonLd schema={[breadcrumbs, postList]} />
       <div style={{ fontSize: 13, color: colors.accent, marginBottom: 12 }}>{"// when something breaks"}</div>
       <h1 style={{ fontSize: "clamp(32px, 4.4vw, 48px)", margin: "0 0 18px", fontWeight: 700, letterSpacing: "-0.02em", maxWidth: 780, lineHeight: 1.1 }}>
-        Website or app in trouble? <span className="accent">Start here.</span>
+        Website or app in trouble? Start here.
       </h1>
       <p style={{ fontSize: 17, lineHeight: 1.75, color: colors.textDim, maxWidth: 660, margin: "0 0 44px" }}>
         Your site has vanished, your domain expired, Google can&apos;t find you, or your app keeps falling over.

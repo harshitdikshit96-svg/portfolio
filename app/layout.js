@@ -9,7 +9,8 @@ import { GTM_ID, SITE_URL } from "@/lib/data";
 import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
 
 // Instrument Sans (headings) + Figtree (body) + Instrument Serif italic
-// (accent words inside headlines, via the `.accent` class in globals.css).
+// (only for the client-name strip under the hero; headings stay one face,
+// see the h1-h6 rule in globals.css).
 // Instrument Sans and Figtree are variable fonts, so one file each covers
 // every weight used. Instrument Serif ships a single weight; only its italic
 // is loaded, since that is the only way it's used.
