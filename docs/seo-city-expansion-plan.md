@@ -53,9 +53,9 @@ Rules for every city page (this is what keeps them from reading as doorway pages
   D2C brands; Gurgaon: corporates, startups, Cyber City/Golf Course Road
   businesses), its search habits and its questions. No find-and-replace of
   the Lucknow copy.
-- Honest about location: we're based in Lucknow and work with NCR
-  businesses remotely (calls, WhatsApp, live draft links). No office, no
-  NCR address and no "visit us" anywhere.
+- Location (owner, 2026-12-13): the owner works in person in both Lucknow
+  and Delhi NCR, so pages say we meet clients in person. Still no NCR
+  office or street address claimed.
 - No invented local clients, testimonials or numbers. Proof means the real
   case studies, described as they are.
 - No prices (same rule as every landing page).
@@ -83,3 +83,20 @@ Code:
 - Pull Keyword Planner volumes for the 16 head terms and fill in `volume`.
 - GSC check ~4-8 weeks after launch: impressions per city page. Add more
   services only where a city shows demand.
+
+## Update 2026-12-13: Keyword Planner research (India, Dec 2025 - Nov 2026)
+
+Avg monthly searches (ranges; no active campaign, so no exact figures):
+- mobile app development company in noida / delhi: 1K-10K; gurgaon 100-1K;
+  app development company in noida 1K-10K
+- digital marketing company in noida, agency in delhi / gurgaon: 1K-10K
+- software company / it company in noida, delhi, gurgaon: 1K-10K (greater noida 100-1K)
+- web / website development company in noida, delhi: 1K-10K
+- seo company in noida, delhi, gurgaon: 1K-10K
+- crm / erp / billing software <city>: 10-100 (no pages); ai development
+  company <city>: no data
+
+Added 6 pages: mobile-app-development-{noida,delhi,gurgaon} and
+digital-marketing-{noida,delhi,gurgaon} (22 NCR pages in total). The
+"software company", "website development company" and "seo company" terms
+were added to the existing pages' `keywords`.

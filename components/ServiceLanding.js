@@ -24,22 +24,23 @@ const REGIONS = {
       containedInPlace: { "@type": "State", name: "Uttar Pradesh" },
     },
   },
-  // Delhi NCR (docs/seo-city-expansion-plan.md). Kickers say "remote" on
-  // purpose: the business is in Lucknow and must never imply an NCR office.
+  // Delhi NCR (docs/seo-city-expansion-plan.md). The owner works in person
+  // in NCR as well as Lucknow, but there is no NCR office: never claim an NCR
+  // street address or office.
   noida: {
-    kicker: "// noida · remote, from lucknow",
+    kicker: "// noida · delhi ncr",
     areaServed: { "@type": "City", name: "Noida", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
   },
   "greater-noida": {
-    kicker: "// greater noida · remote, from lucknow",
+    kicker: "// greater noida · delhi ncr",
     areaServed: { "@type": "City", name: "Greater Noida", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
   },
   delhi: {
-    kicker: "// delhi · remote, from lucknow",
+    kicker: "// new delhi · delhi ncr",
     areaServed: { "@type": "City", name: "New Delhi", containedInPlace: { "@type": "State", name: "Delhi" } },
   },
   gurgaon: {
-    kicker: "// gurugram · remote, from lucknow",
+    kicker: "// gurugram · delhi ncr",
     areaServed: { "@type": "City", name: "Gurugram", containedInPlace: { "@type": "State", name: "Haryana" } },
   },
   india: {

@@ -72,6 +72,13 @@ Plan: `docs/seo-city-expansion-plan.md` (read it first).
 - [x] 16 city pages written (lib/cityLandings/*.js), plus "<service> in
       other cities" links on the 4 Lucknow + 16 NCR pages; built and pushed.
       docs/seo-keywords.md has the NCR map.
+- [x] Remote framing removed from NCR pages (owner works in person in NCR too).
+- [x] Keyword Planner research done (see plan doc); 6 more pages: mobile app
+      development + digital marketing for Noida, Delhi, Gurgaon (22 NCR pages).
+- [ ] Owner to confirm: app pages promise cross-platform Android+iOS and
+      store submission on the client's accounts; digital marketing pages say we
+      don't do social calendars / influencers / bulk SMS (Gurgaon FAQ also says
+      no LinkedIn/Instagram).
 - [ ] Owner to confirm capabilities the copy offers but no case study shows:
       dealer/wholesale login pricing (Greater Noida + Delhi e-commerce),
       Hindi page versions (Delhi), CRM integrations (Gurgaon), Shopify
