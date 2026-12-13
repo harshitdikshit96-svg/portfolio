@@ -59,10 +59,10 @@ Last updated: 2026-12-13 (hero A/B, home cleanup)
   to its case study) and Rituqalaa (no case study yet, plain text).
   Owner: brand names only, never logos.
 
-## In progress: hero A/B + home cleanup (2026-12-13) — NOT DEPLOYED
+## Done: hero A/B + home cleanup (2026-12-13), deployed
 
 Owner rule (2026-12-13): **don't push/deploy until the owner asks.**
-Committed locally on main, not pushed.
+Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the same day.
 - [x] Homepage "Find the right service" list removed; the same list lives
       on /services (anchor `#by-city`), linked from the footer
       ("All services by city", under "Across India").
@@ -78,10 +78,9 @@ Committed locally on main, not pushed.
       slide), website recovery 10-100. The old "24-hour" slide was merged
       into the website slide (chips, price note, "See packages").
 - [x] GA4 tracking: see docs/analytics-setup.md "Homepage hero A/B".
-      GTM workspace 5 has 10 unpublished changes: publish them in the same
-      step as the site deploy. GA4 custom dimensions Hero Slide / Hero
+      GTM version 5 (hero tracking) published 2026-12-13. GA4 custom dimensions Hero Slide / Hero
       Variant / Hero CTA created.
-- [ ] Owner: review on localhost, then say "deploy" -> push main + publish GTM.
+- [ ] Check GA4 in ~3-4 weeks (mid-Jan 2027): hero_impression by Hero Slide, leads by Hero Variant.
 - [ ] Owner to confirm app slide copy (Android + iPhone apps for clients).
 - Keyword Planner saved one more draft plan (Dec 13, 2 PM); harmless.
 

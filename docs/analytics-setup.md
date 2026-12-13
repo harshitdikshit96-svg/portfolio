@@ -98,8 +98,7 @@ dataLayer pushes:
 - `hero_cta_click` {hero_slide, cta: primary|secondary}: any link/button
   inside a slide. `book_call_click` still fires for the Calendly button.
 
-GTM (workspace 5, built 2026-12-13, **NOT published yet**: publish together
-with the site deploy): `DLV - hero_slide / hero_variant / hero_order /
+GTM (version 5, published 2026-12-13): `DLV - hero_slide / hero_variant / hero_order /
 hero_position / cta / method`; trigger `CE - hero events` (Custom Event,
 regex `^hero_(impression|slide_view|cta_click)$`); tag `GA4 - hero events`
 (event name `{{Event}}`, params hero_slide, hero_order, cta, hero_position,
