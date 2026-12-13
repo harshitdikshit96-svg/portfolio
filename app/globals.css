@@ -2787,3 +2787,57 @@ a.client-strip-name:focus-visible {
     display: none;
   }
 }
+
+/* ---- Hindi pages (/hi, app/hi/layout.js) ----
+   Noto Sans Devanagari joins the end of each font stack: Latin words keep
+   the site's faces, Devanagari falls through to Noto. Devanagari needs
+   more line-height (vowel signs sit above and below the line) and no
+   letter-spacing (tracking breaks the headline bar that joins letters).
+   Uppercase does nothing to Devanagari, so the eyebrow drops it and gets
+   bigger instead. */
+.hi-page {
+  font-family: var(--font-body), var(--font-hindi), sans-serif;
+}
+.hi-page :is(h1, h2, h3, h4, .hero-heading, .btn-primary, .btn-secondary, .btn-ghost, .lead-bar-item, .faq-item summary) {
+  font-family: var(--font-heading), var(--font-hindi), sans-serif;
+  letter-spacing: 0;
+}
+.hi-page .hero-heading {
+  font-size: clamp(30px, 3.8vw, 46px);
+  line-height: 1.3;
+}
+/* The mock cards' small labels are tracked-out caps in English. */
+.hi-page .hero-graphic * {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hi-page .hero-eyebrow {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hi-page .hero-lede {
+  font-size: 17.5px;
+  line-height: 1.85;
+}
+.hi-page .hero-price-note,
+.hi-page .hero-reassure {
+  line-height: 1.7;
+}
+.hi-page .tag {
+  font-size: 13.5px;
+}
+.hi-page .faq-item summary {
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.hi-hero-more {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-accent);
+}
+.hi-hero-more:hover {
+  color: var(--c-accent-hover);
+}

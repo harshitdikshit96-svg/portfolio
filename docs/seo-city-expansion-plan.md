@@ -117,3 +117,20 @@ Keyword Planner, India, all languages, Dec 2025 - Nov 2026, avg monthly searches
   (Hinglish), not Devanagari. A full Hindi copy of the site isn't justified;
   a 3-4 page Hindi pilot with hreflang (hi-IN <-> en-IN) is the proposal.
   Google AI Overviews (2024) and AI Mode (Sep 2025) work in Hindi.
+
+## Hindi pilot (built 2026-12-14, local, awaiting owner review)
+
+- `/hi`: Hindi homepage. Hindi hero (same 4 topics and graphics as the
+  English hero, call + WhatsApp first), Hindi promises / FAQ / contact
+  block; work carousel and Google reviews are the English components.
+- `/hi/website-banwana-lucknow` (twin: /website-design-lucknow)
+- `/hi/website-band-ya-hack` (twin: /website-recovery-services)
+- `/hi/google-par-business` (twin: /get-business-online-lucknow)
+- `/hi/website-banwane-se-pehle`: 7-point guide (Article schema), no twin.
+- Copy: lib/hindi.js. Pairs/hreflang: lib/hindiPairs.js (en-IN, hi-IN,
+  x-default = English), in page metadata and sitemap. Nav "हिंदी"/"English"
+  switch, footer link, llms.txt section. Noto Sans Devanagari loaded only
+  under /hi (app/hi/layout.js).
+- Measure: GSC impressions/clicks for /hi pages ~8 weeks after launch; GA4
+  hero_impression for Hero Slide values starting `hi_`; generate_lead
+  with source `hi_home_hero` / `hi_home` / `/hi/...`.

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { colors } from "@/lib/colors";
 import Nav from "@/components/Nav";
+import { isHindiPath } from "@/lib/hindiPairs";
 import dynamic from "next/dynamic";
 
 // Floating "book a call" bubble. Loaded as its own chunk after hydration
@@ -22,6 +23,11 @@ export default function SiteChrome({ children, footer }) {
   const firstPath = useRef(pathname);
   useLayoutEffect(() => {
     if (pathname !== firstPath.current) document.documentElement.dataset.navigated = "1";
+  }, [pathname]);
+  // <html lang> follows the page: "hi" under /hi (set before first paint by
+  // app/hi/layout.js on a direct visit), "en" everywhere else.
+  useLayoutEffect(() => {
+    document.documentElement.lang = isHindiPath(pathname) ? "hi" : "en";
   }, [pathname]);
   // The admin panel is an internal tool, not a marketing page — it gets no
   // nav links, footer, or "book a free call" bubble, and renders its own

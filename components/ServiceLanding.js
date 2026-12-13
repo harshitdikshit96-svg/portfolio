@@ -11,6 +11,7 @@ import MobileLeadBar from "@/components/MobileLeadBar";
 import JsonLd from "@/components/JsonLd";
 import { serviceSchema, faqPageSchema } from "@/lib/schema";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { languageAlternates } from "@/lib/hindiPairs";
 
 // Per-region framing. `areaServed` feeds the page's Service node, so a
 // national page doesn't claim to serve only Lucknow and a local one doesn't
@@ -429,6 +430,7 @@ export function landingMetadata(slug) {
     title: landing.metaTitle,
     description: landing.metaDescription,
     path: `/${landing.slug}`,
+    languages: languageAlternates(`/${landing.slug}`),
   });
 }
 

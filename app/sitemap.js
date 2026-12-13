@@ -1,6 +1,8 @@
 import { SITE_URL, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
 import { ALL_LANDINGS } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
+import { HI_PAGES } from "@/lib/hindi";
+import { languageAlternates } from "@/lib/hindiPairs";
 
 /**
  * Sitemap. Every entry is derived from the same data the routes render
@@ -54,6 +56,17 @@ const postRoutes = POSTS.map((post) => ({
   lastModified: post.dateModified || post.datePublished,
 }));
 
+// Hindi pages (lib/hindi.js). The homepage and service pages sit just
+// under their English twins; the guide is ranked like a post.
+const hindiRoutes = [
+  { path: "/hi", priority: 0.8, changeFrequency: "monthly" },
+  ...HI_PAGES.map((p) => ({
+    path: `/hi/${p.slug}`,
+    priority: p.kind === "guide" ? 0.6 : 0.8,
+    changeFrequency: "monthly",
+  })),
+];
+
 /**
  * No `lastModified` on anything but posts. Stamping every route with
  * `new Date()` on each build claims the content changed on every deploy;
@@ -61,12 +74,26 @@ const postRoutes = POSTS.map((post) => ({
  * none, because the crawler stops believing the signal.
  */
 export default function sitemap() {
-  return [...CORE_ROUTES, ...landingRoutes, ...caseStudyRoutes, ...postRoutes].map(
-    ({ path, priority, changeFrequency, lastModified }) => ({
-      url: `${SITE_URL}${path}`,
-      changeFrequency,
-      priority,
-      ...(lastModified ? { lastModified } : {}),
-    })
+  return [...CORE_ROUTES, ...landingRoutes, ...caseStudyRoutes, ...postRoutes, ...hindiRoutes].map(
+    ({ path, priority, changeFrequency, lastModified }) => {
+      // hreflang alternates for pages with a Hindi/English twin, listed on
+      // both sides as Google asks (lib/hindiPairs.js). "/" is stored as "".
+      const languages = languageAlternates(path || "/");
+      return {
+        url: `${SITE_URL}${path}`,
+        changeFrequency,
+        priority,
+        ...(lastModified ? { lastModified } : {}),
+        ...(languages
+          ? {
+              alternates: {
+                languages: Object.fromEntries(
+                  Object.entries(languages).map(([lang, p]) => [lang, `${SITE_URL}${p === "/" ? "" : p}`])
+                ),
+              },
+            }
+          : {}),
+      };
+    }
   );
 }

@@ -49,12 +49,12 @@ function pickOrder(n, key, el) {
   return o;
 }
 
-const orderScript = (count) =>
-  `(${pickOrder.toString()})(${count},"${STORAGE_KEY}",document.currentScript&&document.currentScript.parentElement)`;
+const orderScript = (count, key) =>
+  `(${pickOrder.toString()})(${count},"${key}",document.currentScript&&document.currentScript.parentElement)`;
 
-function readOrder(el, count) {
+function readOrder(el, count, key) {
   const set = el?.getAttribute("data-order");
-  const o = set && set.length === count ? set : pickOrder(count, STORAGE_KEY, el);
+  const o = set && set.length === count ? set : pickOrder(count, key, el);
   return o.split("").map(Number);
 }
 
@@ -92,7 +92,21 @@ function InlineScript({ html }) {
  * (lib/gtmLoader.js keeps GTM off the first paint); it is sent when GTM
  * loads.
  */
-export default function HeroSlider({ slides }) {
+// Screen-reader labels for the controls; the Hindi hero passes its own.
+// Plain strings with {n} / {total} placeholders, because a server component
+// can't pass functions to this client component.
+const EN_LABELS = {
+  slide: "{n} of {total}",
+  slides: "Hero slides",
+  show: "Show slide {n}",
+  prev: "Previous slide",
+  next: "Next slide",
+};
+
+const fill = (tpl, vals) => tpl.replace(/\{(\w+)\}/g, (_, k) => vals[k]);
+
+// `storageKey` keeps the Hindi hero's order separate from the English one.
+export default function HeroSlider({ slides, labels = EN_LABELS, storageKey = STORAGE_KEY }) {
   const count = slides.length;
   const rootRef = useRef(null);
   const [order, setOrder] = useState(() => slides.map((_, i) => i));
@@ -106,7 +120,7 @@ export default function HeroSlider({ slides }) {
   // Layout effect: on a client-side navigation it applies the order
   // before the browser paints, so there is no flash there either.
   useLayoutEffect(() => {
-    const o = readOrder(rootRef.current, count);
+    const o = readOrder(rootRef.current, count, storageKey);
     setOrder(o);
     setReady(true);
     const first = slides[o[0]].id;
@@ -155,7 +169,7 @@ export default function HeroSlider({ slides }) {
       onBlur={() => setPaused(false)}
       onClick={onClick}
     >
-      <InlineScript html={orderScript(count)} />
+      <InlineScript html={orderScript(count, storageKey)} />
       <div className="hero-bg-dots" aria-hidden="true" />
       <div className="hero-bg-wash" aria-hidden="true" />
 
@@ -171,7 +185,7 @@ export default function HeroSlider({ slides }) {
             inert={ready && i !== active ? true : undefined}
             role="group"
             aria-roledescription="slide"
-            aria-label={ready ? `${order.indexOf(i) + 1} of ${count}` : undefined}
+            aria-label={ready ? fill(labels.slide, { n: order.indexOf(i) + 1, total: count }) : undefined}
           >
             {s.content}
           </div>
@@ -179,14 +193,14 @@ export default function HeroSlider({ slides }) {
       </div>
 
       <div className="hero-controls">
-        <div className="hero-dotsnav" role="tablist" aria-label="Hero slides">
+        <div className="hero-dotsnav" role="tablist" aria-label={labels.slides}>
           {order.map((slideIndex, p) => (
             <button
               key={slides[slideIndex].id}
               type="button"
               role="tab"
               aria-selected={pos === p}
-              aria-label={`Show slide ${p + 1}`}
+              aria-label={fill(labels.show, { n: p + 1 })}
               className="hero-dotbtn"
               data-active={pos === p}
               onClick={() => goTo(p, "dot")}
@@ -194,10 +208,10 @@ export default function HeroSlider({ slides }) {
           ))}
         </div>
         <div className="hero-arrows">
-          <button type="button" className="hero-arrow" aria-label="Previous slide" onClick={() => goTo(pos - 1, "arrow")}>
+          <button type="button" className="hero-arrow" aria-label={labels.prev} onClick={() => goTo(pos - 1, "arrow")}>
             <ChevronLeftIcon />
           </button>
-          <button type="button" className="hero-arrow" aria-label="Next slide" onClick={() => goTo(pos + 1, "arrow")}>
+          <button type="button" className="hero-arrow" aria-label={labels.next} onClick={() => goTo(pos + 1, "arrow")}>
             <ChevronRightIcon />
           </button>
         </div>

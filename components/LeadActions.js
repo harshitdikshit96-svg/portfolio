@@ -21,8 +21,10 @@ import { trackEvent } from "@/lib/analytics";
  * conversation, so read these numbers as intent-to-call, not as answered
  * calls.
  */
-export default function LeadActions({ source }) {
-  if (!PHONE_URL && !WHATSAPP_URL) return null;
+// `labels` and `whatsappUrl` let the Hindi pages reuse this with their own
+// wording and a Hindi WhatsApp greeting.
+export default function LeadActions({ source, labels = {}, whatsappUrl = WHATSAPP_URL }) {
+  if (!PHONE_URL && !whatsappUrl) return null;
 
   return (
     <>
@@ -30,20 +32,22 @@ export default function LeadActions({ source }) {
         <a
           href={PHONE_URL}
           className="btn-primary"
+          data-hero-cta="call"
           onClick={() => trackEvent("generate_lead", { lead_type: "call", source })}
         >
-          Call {PHONE_DISPLAY}
+          {labels.call ?? `Call ${PHONE_DISPLAY}`}
         </a>
       )}
-      {WHATSAPP_URL && (
+      {whatsappUrl && (
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-secondary"
+          data-hero-cta="whatsapp"
           onClick={() => trackEvent("generate_lead", { lead_type: "whatsapp", source })}
         >
-          WhatsApp →
+          {labels.whatsapp ?? "WhatsApp →"}
         </a>
       )}
     </>

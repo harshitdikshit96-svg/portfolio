@@ -18,13 +18,16 @@ import { trackEvent } from "@/lib/analytics";
  * otherwise sit on top of this bar, and the CSS that moves it lives beside
  * the rest of the sticky-CTA rules in globals.css.
  */
-export default function MobileLeadBar() {
+// `labels`, `whatsappUrl` and `formHref` let the Hindi pages reuse the bar
+// with Hindi wording; their third button opens the booking link, since
+// those pages have no enquiry form.
+export default function MobileLeadBar({ labels = {}, whatsappUrl = WHATSAPP_URL, formHref = "#enquire", formExternal = false }) {
   useEffect(() => {
     document.body.classList.add("has-lead-bar");
     return () => document.body.classList.remove("has-lead-bar");
   }, []);
 
-  if (!PHONE_URL && !WHATSAPP_URL) return null;
+  if (!PHONE_URL && !whatsappUrl) return null;
 
   return (
     <div className="lead-bar" role="group" aria-label="Contact options">
@@ -34,22 +37,26 @@ export default function MobileLeadBar() {
           className="lead-bar-item lead-bar-call"
           onClick={() => trackEvent("generate_lead", { lead_type: "call", source: "mobile_bar" })}
         >
-          Call
+          {labels.call ?? "Call"}
         </a>
       )}
-      {WHATSAPP_URL && (
+      {whatsappUrl && (
         <a
-          href={WHATSAPP_URL}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="lead-bar-item lead-bar-whatsapp"
           onClick={() => trackEvent("generate_lead", { lead_type: "whatsapp", source: "mobile_bar" })}
         >
-          WhatsApp
+          {labels.whatsapp ?? "WhatsApp"}
         </a>
       )}
-      <a href="#enquire" className="lead-bar-item lead-bar-form">
-        Send details
+      <a
+        href={formHref}
+        className="lead-bar-item lead-bar-form"
+        {...(formExternal ? { target: "_blank", rel: "noopener noreferrer", onClick: () => trackEvent("book_call_click") } : {})}
+      >
+        {labels.form ?? "Send details"}
       </a>
     </div>
   );

@@ -89,9 +89,14 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
 - [x] Headings unified: Instrument Sans 700 everywhere, serif-italic
       `.accent` phrases removed (owner saw "two fonts"). Instrument Serif now
       only styles the client strip. Commit 531e4e1, LOCAL ONLY (not pushed).
-- [ ] Hindi pages + AEO: research done (keyword data in
-      docs/seo-city-expansion-plan.md, last section). Proposed a 3-4 page
-      Hindi pilot; waiting for the owner's go-ahead. Nothing built yet.
+- [x] Hindi pages + AEO research (docs/seo-city-expansion-plan.md).
+- [x] Hindi pilot BUILT, LOCAL ONLY: /hi (Hindi homepage, Hindi hero) + 4
+      pages. Details in the plan doc, "Hindi pilot". Build clean, hreflang
+      both ways, sitemap 72 URLs, mobile checked, no console errors.
+- [ ] Owner to review all Hindi copy (lib/hindi.js, components/HindiHeroCarousel.js,
+      HindiHome.js, HindiParts.js) before deploy.
+- [ ] After deploy: request GSC indexing for /hi and the 4 /hi pages;
+      GA4 hero reports will show `hi_*` slide values (no GTM change needed).
 
 ## In progress: SEO city expansion (2026-12-13)
 

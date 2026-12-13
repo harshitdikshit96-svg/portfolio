@@ -112,3 +112,12 @@ Reading it: Explore > Free form, rows = Hero Slide, values = event count,
 filter event name = hero_impression (exposure); then rows = Hero Variant
 with event name = generate_lead or book_call_click (which first slide
 leads to enquiries). Give it a few weeks: traffic is small.
+
+### Hindi homepage hero (2026-12-14)
+
+`/hi` uses the same HeroSlider and events. Slide ids are `hi_website`,
+`hi_recovery`, `hi_app`, `hi_software`, so they show up in the same Hero
+Slide / Hero Variant dimensions; filter on the `hi_` prefix to compare the
+two heroes. Its CTAs are call/WhatsApp: `hero_cta_click` with cta `call` /
+`whatsapp`, plus `generate_lead` with source `hi_home_hero`. No GTM change
+needed.
