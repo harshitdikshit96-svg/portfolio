@@ -80,3 +80,36 @@ they don't affect the live site until the workspace is reviewed and
 **Submitted** as a new container version. Always confirm with whoever
 owns the site before submitting, since that's the one step that changes
 real tracking behavior in production.
+
+## Homepage hero A/B (added 2026-12-13)
+
+The hero has four slides, one per topic (`website`, `recovery`, `app`,
+`software`; ids in `components/HeroCarousel.js`, keep them stable). Each
+visit gets a random order (kept in sessionStorage for the visit), so the
+first slide is a random variant. Code: `components/HeroSlider.js`.
+
+dataLayer pushes:
+- `{hero_variant: "<first slide>"}`: a plain variable, no event. Queued
+  with `queueEvent` (lib/analytics.js), which does NOT trigger the GTM
+  load, so the first paint stays GTM-free.
+- `hero_impression` {hero_slide, hero_order}: once per homepage view, queued.
+- `hero_slide_view` {hero_slide, hero_position, method: dot|arrow}: when
+  the visitor changes slide (autoplay changes are not sent).
+- `hero_cta_click` {hero_slide, cta: primary|secondary}: any link/button
+  inside a slide. `book_call_click` still fires for the Calendly button.
+
+GTM (workspace 5, built 2026-12-13, **NOT published yet**: publish together
+with the site deploy): `DLV - hero_slide / hero_variant / hero_order /
+hero_position / cta / method`; trigger `CE - hero events` (Custom Event,
+regex `^hero_(impression|slide_view|cta_click)$`); tag `GA4 - hero events`
+(event name `{{Event}}`, params hero_slide, hero_order, cta, hero_position,
+method); `hero_variant` param added to `GA4 - generate_lead` and
+`GA4 - book_call_click`.
+
+GA4 custom dimensions (event scope, created 2026-12-13): Hero Slide
+(`hero_slide`), Hero Variant (`hero_variant`), Hero CTA (`cta`).
+
+Reading it: Explore > Free form, rows = Hero Slide, values = event count,
+filter event name = hero_impression (exposure); then rows = Hero Variant
+with event name = generate_lead or book_call_click (which first slide
+leads to enquiries). Give it a few weeks: traffic is small.

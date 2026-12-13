@@ -81,6 +81,11 @@ export default function Footer({ links = { lucknow: [], ncr: [], india: [] } }) 
                 {l.label}
               </Link>
             ))}
+            {heading === "Across India" && (
+              <Link href="/services#by-city" className="footer-link" style={{ ...linkStyle, color: footerColors.accentHover }}>
+                All services by city
+              </Link>
+            )}
           </div>
         ))}
 

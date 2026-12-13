@@ -1492,9 +1492,31 @@ select:focus-visible {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 45%, transparent), transparent);
 }
 
-.hero-slide-grid {
+/* All slides are in the HTML, stacked in one grid cell, so the hero is as
+   tall as its tallest slide and autoplay never moves the page below it.
+   Only one is visible: before hydration the one HeroSlider's inline script
+   picked (data-first on .hero-carousel), slide 0 without JavaScript, and
+   after hydration the active one. Hidden slides use visibility, which also
+   removes them from the tab order and from screen readers. */
+.hero-stage {
   position: relative;
   z-index: 1;
+  display: grid;
+}
+.hero-slide-grid {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.hero-carousel:not([data-first]):not([data-ready]) .hero-slide-grid[data-slide="0"],
+.hero-carousel[data-first="0"]:not([data-ready]) .hero-slide-grid[data-slide="0"],
+.hero-carousel[data-first="1"]:not([data-ready]) .hero-slide-grid[data-slide="1"],
+.hero-carousel[data-first="2"]:not([data-ready]) .hero-slide-grid[data-slide="2"],
+.hero-carousel[data-first="3"]:not([data-ready]) .hero-slide-grid[data-slide="3"],
+.hero-carousel[data-ready] .hero-slide-grid[data-active] {
+  visibility: visible;
+}
+.hero-slide-grid {
+  position: relative;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   gap: 48px;
@@ -1524,6 +1546,7 @@ select:focus-visible {
 [data-animate] .hero-anim > *:nth-child(3) { animation-delay: 0.14s; }
 [data-animate] .hero-anim > *:nth-child(4) { animation-delay: 0.2s; }
 [data-animate] .hero-anim > *:nth-child(5) { animation-delay: 0.26s; }
+[data-animate] .hero-anim > *:nth-child(6) { animation-delay: 0.32s; }
 @keyframes heroRise {
   to { transform: none; }
 }
@@ -1808,94 +1831,6 @@ select:focus-visible {
   color: var(--c-teal);
 }
 
-/* ----- slide 2 graphic ----- */
-.hero-compare-card {
-  position: relative;
-  z-index: 10;
-  padding: 24px 24px 56px;
-}
-.hero-compare-row {
-  margin-top: 20px;
-}
-.hero-row-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 15px;
-}
-.hero-row-highlight {
-  color: var(--c-teal);
-}
-.hero-meter {
-  margin-top: 10px;
-  height: 8px;
-  border-radius: 9999px;
-  background: var(--c-accent-tint);
-  overflow: hidden;
-}
-.hero-meter span {
-  display: block;
-  height: 100%;
-  border-radius: 9999px;
-  background: var(--c-accent);
-}
-.hero-hr {
-  margin: 20px 0 0;
-  border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--c-line) 20%, transparent);
-}
-.hero-checks {
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  font-size: 15px;
-  color: color-mix(in srgb, var(--c-ink) 66%, transparent);
-}
-@media (min-width: 560px) {
-  .hero-checks {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.hero-check {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-}
-.hero-check svg {
-  color: var(--c-teal);
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-.hero-price-card {
-  position: absolute;
-  left: -8px;
-  bottom: -36px;
-  z-index: 20;
-  padding: 16px 20px;
-  border-radius: 16px;
-}
-@media (min-width: 640px) {
-  .hero-price-card {
-    left: -32px;
-    bottom: -28px;
-  }
-}
-.hero-price-value {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 28px;
-  font-weight: 700;
-}
-.hero-pill-top {
-  top: -24px;
-  right: -4px;
-}
-@media (min-width: 640px) {
-  .hero-pill-top {
-    right: -12px;
-  }
-}
 .hero-pill-top-label {
   margin: 0;
   display: flex;
@@ -1903,6 +1838,193 @@ select:focus-visible {
   gap: 8px;
   font-size: 15px;
   font-weight: 600;
+}
+
+/* ----- recovery slide: the browser error a lost domain shows ----- */
+.hero-error-body {
+  justify-items: start;
+  gap: 10px;
+  /* Room at the bottom for the recovery card that overlaps this one. */
+  padding: 28px 24px 72px;
+}
+.hero-error-icon {
+  color: color-mix(in srgb, var(--c-ink) 55%, transparent);
+}
+.hero-error-title {
+  margin: 4px 0 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+.hero-error-text {
+  margin: 0;
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--c-ink) 66%, transparent);
+}
+.hero-error-code {
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--c-ink) 50%, transparent);
+  margin-bottom: 8px;
+}
+.hero-error-body .hero-site-lines {
+  width: 100%;
+}
+.hero-steps {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.hero-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-steps svg {
+  color: var(--c-teal);
+  flex-shrink: 0;
+}
+.hero-steps-card {
+  width: max-content;
+  max-width: 84%;
+}
+
+/* ----- app slide: a phone with a booking app ----- */
+.hero-phone {
+  position: relative;
+  z-index: 10;
+  width: min(250px, 62%);
+  margin: 0 auto;
+  transform: rotate(3deg);
+  border-radius: 34px;
+  padding: 12px;
+  background: var(--c-card);
+}
+.hero-phone-notch {
+  display: block;
+  width: 72px;
+  height: 18px;
+  margin: 0 auto 10px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--c-line) 30%, transparent);
+}
+.hero-phone-screen {
+  display: grid;
+  gap: 10px;
+  padding: 14px 12px 10px;
+  border-radius: 24px;
+  background: var(--c-surface);
+}
+.hero-phone-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--c-accent) 40%, transparent);
+}
+.hero-phone-hero {
+  display: grid;
+  gap: 2px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--c-accent-tint);
+}
+.hero-phone-time {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+}
+.hero-phone-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  padding: 6px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-line) 14%, transparent);
+}
+.hero-phone-row-time {
+  color: color-mix(in srgb, var(--c-ink) 55%, transparent);
+}
+.hero-phone-row-name {
+  font-weight: 600;
+}
+.hero-phone-chip {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  color: color-mix(in srgb, var(--c-ink) 60%, transparent);
+  background: color-mix(in srgb, var(--c-line) 16%, transparent);
+}
+.hero-phone-chip[data-next] {
+  color: var(--c-bg);
+  background: var(--c-teal);
+}
+.hero-phone-btn {
+  width: 100%;
+  justify-content: center;
+}
+.hero-phone-tabs {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 4px;
+}
+.hero-phone-tabs span {
+  width: 18px;
+  height: 4px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--c-line) 30%, transparent);
+}
+.hero-phone-tabs span[data-on] {
+  background: var(--c-accent);
+}
+.hero-platform-card {
+  width: max-content;
+  bottom: -24px;
+}
+@media (min-width: 640px) {
+  .hero-platform-card {
+    bottom: -40px;
+  }
+}
+
+/* ----- software slide: a lead pipeline ----- */
+.hero-crm-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-bottom: 36px;
+}
+.hero-crm-col {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--c-card);
+  border: 1px solid color-mix(in srgb, var(--c-line) 14%, transparent);
+}
+.hero-crm-head {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c-ink) 55%, transparent);
+}
+.hero-crm-lead {
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 8px 6px;
+  border-radius: 6px;
+  background: var(--c-surface);
+  border: 1px solid color-mix(in srgb, var(--c-line) 16%, transparent);
+}
+.hero-crm-lead[data-won] {
+  border-color: color-mix(in srgb, var(--c-accent) 55%, transparent);
+  background: var(--c-accent-tint);
 }
 
 /* ----- controls ----- */
@@ -2367,12 +2489,6 @@ select:focus-visible {
   font-size: 13px;
   line-height: 1.6;
   color: var(--c-dim);
-}
-.hero-price-star {
-  margin-left: 2px;
-  font-size: 0.6em;
-  vertical-align: super;
-  color: var(--c-accent);
 }
 @media (max-width: 640px) {
   .hero-price-note {

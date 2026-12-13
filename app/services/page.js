@@ -40,6 +40,10 @@ export default function Page() {
       {/* Entry points to the keyword-targeted service pages. /services
           explains what each thing is; those pages sell one thing each to
           someone who already searched for it by name. */}
+      {/* The full city-by-city list (moved here from the homepage,
+          2026-12-13). The footer's "All services by city" link points at
+          this anchor. */}
+      <div id="by-city" style={{ scrollMarginTop: 90 }} />
       {[
         {
           heading: "Businesses in Lucknow",

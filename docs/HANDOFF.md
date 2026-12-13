@@ -5,7 +5,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-13 (SEO: city expansion)
+Last updated: 2026-12-13 (hero A/B, home cleanup)
 
 ## Accounts and access
 
@@ -58,6 +58,32 @@ Last updated: 2026-12-13 (SEO: city expansion)
   Shroomly, Shivanji Group, Mushroom Society of India, Kenzmir (each links
   to its case study) and Rituqalaa (no case study yet, plain text).
   Owner: brand names only, never logos.
+
+## In progress: hero A/B + home cleanup (2026-12-13) — NOT DEPLOYED
+
+Owner rule (2026-12-13): **don't push/deploy until the owner asks.**
+Committed locally on main, not pushed.
+- [x] Homepage "Find the right service" list removed; the same list lives
+      on /services (anchor `#by-city`), linked from the footer
+      ("All services by city", under "Across India").
+- [x] Hero: 4 slides, random order per visit (sessionStorage), no flash
+      (inline script + CSS `data-first`), stacked so autoplay causes no
+      layout shift. Slides: website (keeps the page's <h1>), recovery
+      ("Is your website or domain lost?", owner's must-have), app, software.
+      Topics from Keyword Planner (India, Dec 2025-Nov 2026): website
+      developer 10K-100K, website hacked 10K-100K, website down 1K-10K,
+      app development company / mobile app development company 10K-100K,
+      custom software development 1K-10K, crm/erp software development
+      100-1K, digital marketing agency 10K-100K (folded into the website
+      slide), website recovery 10-100. The old "24-hour" slide was merged
+      into the website slide (chips, price note, "See packages").
+- [x] GA4 tracking: see docs/analytics-setup.md "Homepage hero A/B".
+      GTM workspace 5 has 10 unpublished changes: publish them in the same
+      step as the site deploy. GA4 custom dimensions Hero Slide / Hero
+      Variant / Hero CTA created.
+- [ ] Owner: review on localhost, then say "deploy" -> push main + publish GTM.
+- [ ] Owner to confirm app slide copy (Android + iPhone apps for clients).
+- Keyword Planner saved one more draft plan (Dec 13, 2 PM); harmless.
 
 ## In progress: SEO city expansion (2026-12-13)
 
