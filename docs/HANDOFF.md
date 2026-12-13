@@ -83,7 +83,16 @@ Plan: `docs/seo-city-expansion-plan.md` (read it first).
       dealer/wholesale login pricing (Greater Noida + Delhi e-commerce),
       Hindi page versions (Delhi), CRM integrations (Gurgaon), Shopify
       migration (Gurgaon e-commerce), COD (Noida e-commerce).
-- [ ] Request indexing in GSC for the 16 new URLs (sitemap already lists them).
+- [~] GSC indexing (2026-12-13): sitemap resubmitted (67 URLs). Indexing
+      requested for: homepage, mobile-app-development-{noida,delhi,gurgaon},
+      digital-marketing-{noida,delhi,gurgaon}, software-development-noida,
+      website-design-{noida,delhi} (both were already indexed), seo-services-delhi.
+      Daily quota hit (~10-12/day). STILL TO REQUEST (one batch per day):
+      seo-services-{noida,gurgaon,greater-noida}, software-development-{delhi,gurgaon,greater-noida},
+      website-design-{gurgaon,greater-noida}, ecommerce-website-development-{noida,delhi,gurgaon,greater-noida}.
+      GSC tip: the inspect?id= URL 404s; use the top search bar. Wait for the
+      "Indexing requested" dialog before clicking Dismiss.
+- Keyword Planner saved a draft plan (Dec 13) in the Ads account; harmless.
 - [ ] Phase 3 (owner): Keyword Planner volumes, GSC check ~late Jan 2027 (Phase 1 risk: homepage vs "website developer in lucknow"). Don't add NCR cities to GBP service areas.
 
 ## Done: Google Business Profile (2026-11-30)
