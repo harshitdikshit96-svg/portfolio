@@ -100,3 +100,20 @@ Added 6 pages: mobile-app-development-{noida,delhi,gurgaon} and
 digital-marketing-{noida,delhi,gurgaon} (22 NCR pages in total). The
 "software company", "website development company" and "seo company" terms
 were added to the existing pages' `keywords`.
+
+## Research 2026-12-14: Hindi pages + AEO (not built, awaiting owner)
+
+Keyword Planner, India, all languages, Dec 2025 - Nov 2026, avg monthly searches:
+- Buying intent, Hindi/Hinglish: website banane wala 100-1K (YoY +900%),
+  app banane wala 100-1K, website banwani hai 10-100, वेबसाइट डेवलपर 10-100,
+  वेबसाइट डिजाइन 10-100, सॉफ्टवेयर कंपनी 10-100, बिलिंग सॉफ्टवेयर 10-100,
+  वेबसाइट हैक 10-100, website banane ka kharcha 10-100. No data: वेबसाइट
+  बनाने वाला, ऐप बनाने वाली कंपनी, website hack ho gayi, website band ho gayi,
+  domain expire ho gaya, google par business kaise dale (both scripts),
+  lucknow website banane wala, dukan ki website.
+- DIY/informational: website kaise banaye 1K-10K, वेबसाइट कैसे बनाएं 100-1K.
+- Comparison: "website developer lucknow" alone is 100-1K; English heads are 1K-100K.
+- Takeaway: Hindi buying demand is small and mostly typed in Roman script
+  (Hinglish), not Devanagari. A full Hindi copy of the site isn't justified;
+  a 3-4 page Hindi pilot with hreflang (hi-IN <-> en-IN) is the proposal.
+  Google AI Overviews (2024) and AI Mode (Sep 2025) work in Hindi.

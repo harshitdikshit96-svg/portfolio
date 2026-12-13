@@ -5,7 +5,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-13 (hero A/B, home cleanup)
+Last updated: 2026-12-14 (heading fonts, Hindi research)
 
 ## Accounts and access
 
@@ -83,6 +83,15 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
 - [ ] Check GA4 in ~3-4 weeks (mid-Jan 2027): hero_impression by Hero Slide, leads by Hero Variant.
 - [ ] Owner to confirm app slide copy (Android + iPhone apps for clients).
 - Keyword Planner saved one more draft plan (Dec 13, 2 PM); harmless.
+
+## 2026-12-14
+
+- [x] Headings unified: Instrument Sans 700 everywhere, serif-italic
+      `.accent` phrases removed (owner saw "two fonts"). Instrument Serif now
+      only styles the client strip. Commit 531e4e1, LOCAL ONLY (not pushed).
+- [ ] Hindi pages + AEO: research done (keyword data in
+      docs/seo-city-expansion-plan.md, last section). Proposed a 3-4 page
+      Hindi pilot; waiting for the owner's go-ahead. Nothing built yet.
 
 ## In progress: SEO city expansion (2026-12-13)
 
