@@ -5,7 +5,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-13 (client strip)
+Last updated: 2026-12-13 (SEO: city expansion)
 
 ## Accounts and access
 
@@ -58,6 +58,26 @@ Last updated: 2026-12-13 (client strip)
   Shroomly, Shivanji Group, Mushroom Society of India, Kenzmir (each links
   to its case study) and Rituqalaa (no case study yet, plain text).
   Owner: brand names only, never logos.
+
+## In progress: SEO city expansion (2026-12-13)
+
+Plan: `docs/seo-city-expansion-plan.md` (read it first).
+- [x] Phase 1 code: "Lucknow" out of homepage title/description/keywords,
+      hero H1, about description, site FAQ, packages/schema areaServed
+      (NCR cities added), llms.txt. Lucknow landing pages keep "Lucknow".
+- [x] Wiring: `NCR_CITIES`/`NCR_LANDINGS` in lib/landings.js (imports
+      `lib/cityLandings/*.js`), REGIONS in ServiceLanding, 16 route files,
+      footer "Delhi NCR" column, homepage + /services city blocks, sitemap
+      uses ALL_LANDINGS.
+- [x] 16 city pages written (lib/cityLandings/*.js), plus "<service> in
+      other cities" links on the 4 Lucknow + 16 NCR pages; built and pushed.
+      docs/seo-keywords.md has the NCR map.
+- [ ] Owner to confirm capabilities the copy offers but no case study shows:
+      dealer/wholesale login pricing (Greater Noida + Delhi e-commerce),
+      Hindi page versions (Delhi), CRM integrations (Gurgaon), Shopify
+      migration (Gurgaon e-commerce), COD (Noida e-commerce).
+- [ ] Request indexing in GSC for the 16 new URLs (sitemap already lists them).
+- [ ] Phase 3 (owner): Keyword Planner volumes, GSC check ~late Jan 2027 (Phase 1 risk: homepage vs "website developer in lucknow"). Don't add NCR cities to GBP service areas.
 
 ## Done: Google Business Profile (2026-11-30)
 

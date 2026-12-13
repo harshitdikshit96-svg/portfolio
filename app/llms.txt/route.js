@@ -1,5 +1,5 @@
 import { SITE_URL, SOCIAL, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS } from "@/lib/landings";
+import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
 
 /**
@@ -19,13 +19,18 @@ export function GET() {
   const body = [
     "# harshitcreates — Harshit Dixit",
     "",
-    "> Freelance website and software developer based in Lucknow, India. Five years of production engineering at Bigbasket and Acko. Builds websites, e-commerce stores and custom software for Lucknow businesses, and works remotely with startups and teams across India on full-stack development (React, Next.js, Node.js, PostgreSQL), MVPs, technical SEO and fractional CTO work.",
+    "> Website and software developer based in Lucknow, India. Five years of production engineering at Bigbasket and Acko. Builds websites, e-commerce stores and custom software for businesses in Lucknow, Delhi NCR (Noida, Greater Noida, Delhi, Gurgaon) and across India, and works remotely with startups and teams on full-stack development (React, Next.js, Node.js, PostgreSQL), MVPs, technical SEO and fractional CTO work.",
     "",
     `Contact: ${SOCIAL.email} · [Contact page](${SITE_URL}/contact)`,
     "",
     "## Services in Lucknow",
     ...LOCAL_LANDINGS.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
     "",
+    ...NCR_CITIES.flatMap((c) => [
+      `## Services in ${c.name}`,
+      ...c.landings.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
+      "",
+    ]),
     "## Services across India",
     ...NATIONAL_LANDINGS.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
     "",

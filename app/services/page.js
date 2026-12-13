@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { colors } from "@/lib/colors";
 import { SERVICE_CATALOG } from "@/lib/data";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS } from "@/lib/landings";
+import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import ConsultationCta from "@/components/ConsultationCta";
 import CalendlyLink from "@/components/CalendlyLink";
@@ -42,9 +42,10 @@ export default function Page() {
           someone who already searched for it by name. */}
       {[
         {
-          heading: "Looking for something specific in Lucknow?",
+          heading: "Businesses in Lucknow",
           items: LOCAL_LANDINGS,
         },
+        ...NCR_CITIES.map((c) => ({ heading: `Businesses in ${c.name}`, items: c.landings })),
         {
           heading: "Startups and teams across India",
           items: NATIONAL_LANDINGS,

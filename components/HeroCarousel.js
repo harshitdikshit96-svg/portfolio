@@ -66,7 +66,7 @@ export default function HeroCarousel() {
             eyebrow names what the page is actually about, which is
             what the one <h1> should tell a search engine. Styling is
             class-based, so swapping the tags changes nothing visually. */}
-        <h1 className="hero-eyebrow">Freelance website developer in Lucknow</h1>
+        <h1 className="hero-eyebrow">Website &amp; software developer for small businesses</h1>
         <p className="hero-heading">Your customers are searching. Your website <span className="accent">isn&apos;t showing up.</span></p>
         <p className="hero-lede">
           I build fast, bookable websites for dentists, clinics, salons and local service businesses — with
@@ -159,7 +159,7 @@ export default function HeroCarousel() {
             a <p> — a page should carry exactly one <h1>. */}
         <p className="hero-heading">Everyone else quotes a week. Yours is <span className="accent">live in 24 hours.</span></p>
         <p className="hero-lede">
-          Lucknow agencies start at ₹15,000 for a basic business site and take one to three weeks. Here a
+          Most agencies start at ₹15,000 for a basic business site and take one to three weeks. Here a
           1–5 page static site is ₹{PACKAGE_TIERS[0].basePriceFrom.toLocaleString("en-IN")} and a full
           CMS-driven business site you can edit yourself is ₹
           {PACKAGE_TIERS[1].basePriceFrom.toLocaleString("en-IN")} — one 30-minute call, a free working

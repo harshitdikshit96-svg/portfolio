@@ -12,7 +12,7 @@ import ConsultationCta from "@/components/ConsultationCta";
 import FaqSection from "@/components/FaqSection";
 import GbpSection from "@/components/GbpSection";
 import Link from "next/link";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS } from "@/lib/landings";
+import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
 
 const kickerStyle = {
   display: "inline-block",
@@ -135,7 +135,7 @@ export default async function Home() {
           search — the footer links alone are weaker. */}
       <div style={{ margin: "0 0 100px" }}>
         <span style={kickerStyle}>Find the right service</span>
-        <h2 style={h2Style}>In Lucknow, <span className="accent">and across India.</span></h2>
+        <h2 style={h2Style}>Lucknow, Delhi NCR <span className="accent">and across India.</span></h2>
         <div
           style={{
             display: "grid",
@@ -146,6 +146,7 @@ export default async function Home() {
         >
           {[
             ["For businesses in Lucknow", LOCAL_LANDINGS],
+            ...NCR_CITIES.map((c) => [`For businesses in ${c.name}`, c.landings]),
             ["For startups and teams across India", NATIONAL_LANDINGS],
           ].map(([heading, items]) => (
             <div key={heading}>

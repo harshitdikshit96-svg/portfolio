@@ -22,7 +22,7 @@ const footerColors = {
 
 const linkStyle = { color: footerColors.text, fontSize: 14, textDecoration: "none" };
 
-export default function Footer({ links = { lucknow: [], india: [] } }) {
+export default function Footer({ links = { lucknow: [], ncr: [], india: [] } }) {
   const year = new Date().getFullYear();
 
   return (
@@ -69,6 +69,7 @@ export default function Footer({ links = { lucknow: [], india: [] } }) {
             there on why they aren't imported here. */}
         {[
           ["Lucknow", links.lucknow],
+          ["Delhi NCR", links.ncr],
           ["Across India", links.india],
         ].map(([heading, items]) => (
           <div key={heading} className="footer-col">

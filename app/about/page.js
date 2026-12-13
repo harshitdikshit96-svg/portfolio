@@ -5,7 +5,7 @@ import JsonLd from "@/components/JsonLd";
 export const metadata = pageMetadata({
   title: "About Harshit Dixit",
   description:
-    "Harshit Dixit — full-stack engineer from IIIT Lucknow, five years at Bigbasket and Acko, now a freelance web and software developer based in Lucknow.",
+    "Harshit Dixit — full-stack engineer from IIIT Lucknow, five years at Bigbasket and Acko, now building websites and software for businesses across India.",
   path: "/about",
 });
 

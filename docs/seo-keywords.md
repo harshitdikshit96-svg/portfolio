@@ -11,7 +11,7 @@ signal. Landing-page copy lives in `lib/landings.js`; posts in `lib/blog/`.
 
 | Page | Head term | Also written for |
 |---|---|---|
-| `/` (homepage) | freelance website developer in Lucknow | website developer near me (mostly won by the Google Business Profile, which links here) |
+| `/` (homepage) | website & software developer (no city since 2026-12-13) | freelance website developer, small business website developer |
 | `/website-design-lucknow` | website design lucknow | website developer in lucknow, best website developer in lucknow, website developer near me |
 | `/seo-services-lucknow` | seo services lucknow | seo expert in lucknow, best seo company in lucknow, local seo services in lucknow |
 | `/software-development-lucknow` | custom software development lucknow | custom software developer in lucknow, software development company in lucknow near me |
@@ -22,6 +22,29 @@ signal. Landing-page copy lives in `lib/landings.js`; posts in `lib/blog/`.
 | `/erp-software-development-lucknow` | erp software development lucknow | erp software company in lucknow, custom erp for small business, inventory management software lucknow |
 | `/free-website-audit-lucknow` | free website audit lucknow | website seo audit, free seo audit, why is my website not showing on google |
 | `/get-business-online-lucknow` | take my business online lucknow | how to get my business online, new website for my business, online presence for small business |
+
+### Delhi NCR (added 2026-12-13, see docs/seo-city-expansion-plan.md)
+
+Copy in `lib/cityLandings/<city>.js`. No Keyword Planner volumes yet.
+
+| Page | Head term | Also written for |
+|---|---|---|
+| `/website-design-noida` | website design noida | website developer in noida, website designer in noida, web design company noida, business website noida |
+| `/seo-services-noida` | seo services noida | seo company in noida, seo expert in noida, local seo noida, seo agency noida |
+| `/ecommerce-website-development-noida` | ecommerce website development noida | ecommerce website developer noida, online store development noida, ecommerce company in noida |
+| `/software-development-noida` | custom software development noida | software development company in noida, custom software developer noida, crm software noida, software company noida |
+| `/website-design-greater-noida` | website design greater noida | website developer in greater noida, website designer greater noida, web design company greater noida, manufacturer website greater noida |
+| `/seo-services-greater-noida` | seo services greater noida | seo company in greater noida, seo expert greater noida, local seo greater noida, seo for manufacturers |
+| `/ecommerce-website-development-greater-noida` | ecommerce website development greater noida | ecommerce website developer greater noida, b2b ecommerce website, online store greater noida |
+| `/software-development-greater-noida` | custom software development greater noida | software development company greater noida, erp for manufacturers, school management software greater noida, custom software developer greater noida |
+| `/website-design-delhi` | website design delhi | website developer in delhi, website designer in delhi, web design company in delhi, affordable website design delhi |
+| `/seo-services-delhi` | seo services delhi | seo company in delhi, seo expert in delhi, local seo services delhi, seo agency delhi |
+| `/ecommerce-website-development-delhi` | ecommerce website development delhi | ecommerce website developer delhi, ecommerce company in delhi, d2c website development delhi, online store delhi |
+| `/software-development-delhi` | custom software development delhi | software development company in delhi, custom software developer delhi, billing and inventory software delhi, clinic software delhi |
+| `/website-design-gurgaon` | website design gurgaon | website developer in gurgaon, website designer gurugram, web design company gurgaon, website development gurugram |
+| `/seo-services-gurgaon` | seo services gurgaon | seo company in gurgaon, seo agency gurugram, seo expert gurgaon, b2b seo gurugram |
+| `/ecommerce-website-development-gurgaon` | ecommerce website development gurgaon | ecommerce website developer gurgaon, d2c website development gurugram, shopify alternative gurgaon, online store gurugram |
+| `/software-development-gurgaon` | custom software development gurgaon | software development company in gurgaon, custom software developer gurugram, mvp development gurgaon, internal tools development gurugram |
 
 ### India / remote
 

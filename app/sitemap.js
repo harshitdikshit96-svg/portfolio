@@ -1,5 +1,5 @@
 import { SITE_URL, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS } from "@/lib/landings";
+import { ALL_LANDINGS } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
 
 /**
@@ -29,7 +29,7 @@ const CORE_ROUTES = [
 // — a paid landing page that only exists for ad traffic throws away the
 // organic half of the same search demand. Priority sits just under the
 // homepage for that reason.
-const landingRoutes = [...LOCAL_LANDINGS, ...NATIONAL_LANDINGS].map((landing) => ({
+const landingRoutes = ALL_LANDINGS.map((landing) => ({
   path: `/${landing.slug}`,
   priority: 0.9,
   changeFrequency: "monthly",

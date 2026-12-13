@@ -36,9 +36,7 @@ const servicesJsonLd = PACKAGE_TIERS.map((tier) => ({
   description: tier.tagline,
   provider: { "@id": `${SITE_URL}/#business` },
   areaServed: [
-    { "@type": "City", name: "Lucknow" },
-    { "@type": "State", name: "Uttar Pradesh" },
-    { "@type": "Place", name: "Remote (India-wide)" },
+    { "@type": "Country", name: "India" },
   ],
 }));
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { colors } from "@/lib/colors";
 import { USPS, RETAINERS, PACKAGE_TIERS, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import { findLanding } from "@/lib/landings";
+import { findLanding, NCR_CITIES } from "@/lib/landings";
 import { findPost } from "@/lib/blog";
 import ContactForm from "@/components/ContactForm";
 import ConsultationCta from "@/components/ConsultationCta";
@@ -23,6 +23,24 @@ const REGIONS = {
       name: "Lucknow",
       containedInPlace: { "@type": "State", name: "Uttar Pradesh" },
     },
+  },
+  // Delhi NCR (docs/seo-city-expansion-plan.md). Kickers say "remote" on
+  // purpose: the business is in Lucknow and must never imply an NCR office.
+  noida: {
+    kicker: "// noida · remote, from lucknow",
+    areaServed: { "@type": "City", name: "Noida", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
+  },
+  "greater-noida": {
+    kicker: "// greater noida · remote, from lucknow",
+    areaServed: { "@type": "City", name: "Greater Noida", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
+  },
+  delhi: {
+    kicker: "// delhi · remote, from lucknow",
+    areaServed: { "@type": "City", name: "New Delhi", containedInPlace: { "@type": "State", name: "Delhi" } },
+  },
+  gurgaon: {
+    kicker: "// gurugram · remote, from lucknow",
+    areaServed: { "@type": "City", name: "Gurugram", containedInPlace: { "@type": "State", name: "Haryana" } },
   },
   india: {
     kicker: "// remote · across india",
@@ -59,6 +77,18 @@ export default function ServiceLanding({ landing }) {
   const allProjects = [...LIVE_PROJECTS, ...TEMPLATE_PROJECTS];
   const proof = landing.proofSlugs.map((s) => allProjects.find((p) => p.slug === s)).filter(Boolean);
   const related = (landing.related || []).map(findLanding).filter(Boolean);
+  // The same service in the other cities. Every city page is
+  // "<service>-<city>", and Lucknow's four matching pages follow the same
+  // pattern, so the links come from the slug with no extra data.
+  const cities = [{ id: "lucknow", name: "Lucknow" }, ...NCR_CITIES];
+  const city = cities.find((c) => landing.slug.endsWith(`-${c.id}`) && landing.region === c.id);
+  const serviceKey = city ? landing.slug.slice(0, -(city.id.length + 1)) : null;
+  const otherCities = serviceKey
+    ? cities
+        .filter((c) => c.id !== city.id)
+        .map((c) => ({ name: c.name, page: findLanding(`${serviceKey}-${c.id}`) }))
+        .filter((c) => c.page)
+    : [];
   const posts = (landing.posts || []).map(findPost).filter(Boolean);
   // Inline offers (national pages) and RETAINERS share one shape, so they
   // render through the same card.
@@ -343,6 +373,22 @@ export default function ServiceLanding({ landing }) {
             {related.map((r) => (
               <Link key={r.slug} href={`/${r.slug}`} className="btn-ghost">
                 {r.h1} →
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      {/* ---- other cities ---- the same service elsewhere */}
+      {otherCities.length > 0 && (
+        <nav aria-label="Other cities" style={{ marginBottom: 56 }}>
+          <h2 style={{ fontSize: "clamp(20px,2.2vw,24px)", fontWeight: 700, margin: "0 0 16px", letterSpacing: "-0.01em" }}>
+            {landing.navLabel} in other cities
+          </h2>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            {otherCities.map((c) => (
+              <Link key={c.page.slug} href={`/${c.page.slug}`} className="btn-ghost">
+                {c.name} →
               </Link>
             ))}
           </div>

@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { gtmBootstrap } from "@/lib/gtmLoader";
 import { personSchema, professionalServiceSchema, webSiteSchema } from "@/lib/schema";
 import { GTM_ID, SITE_URL } from "@/lib/data";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS } from "@/lib/landings";
+import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
 
 // Instrument Sans (headings) + Figtree (body) + Instrument Serif italic
 // (accent words inside headlines, via the `.accent` class in globals.css).
@@ -45,13 +45,13 @@ const siteUrl = SITE_URL;
 // Leads with the head term the homepage is meant to rank for. ROLE_TAGLINE
 // stays as-is for the OG image and the Person node, where the broader
 // "web developer & tech consultant" framing still fits.
-const defaultTitle = "Harshit Dixit — Freelance Website Developer in Lucknow";
-// Names the city once, because the homepage is the page the Google Business
-// Profile links to and the one most likely to rank for "website developer
-// in Lucknow"; then "across India", because most of the national work is
-// remote and the India landing pages hang off this one.
+const defaultTitle = "Harshit Creates — Website & Software Developer";
+// No city in the homepage title or description (owner, 2026-12-13): the
+// site serves Lucknow, Delhi NCR and the rest of India, and each city has
+// its own landing pages to rank for "... in <city>" searches. See
+// docs/seo-city-expansion-plan.md.
 const defaultDescription =
-  "Freelance website and software developer in Lucknow, ex-Acko and ex-Bigbasket. Websites, custom software and SEO for businesses across India.";
+  "Websites, custom software and SEO for businesses across India, by an ex-Acko, ex-Bigbasket engineer. See a free working draft before you pay.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -72,25 +72,20 @@ export const metadata = {
   keywords: [
     "website developer near me",
     "web developer near me",
-    "website developer in Lucknow",
-    "web developer in Lucknow",
     "freelance website developer",
     "freelance web developer",
-    "freelance website developer in Lucknow",
-    "portfolio website developer",
-    "portfolio website developer in Lucknow",
-    "website design Lucknow",
-    "website development Lucknow",
-    "website development company Lucknow",
-    "hire web developer Lucknow",
-    "best web developer in Lucknow",
-    "affordable website design Lucknow",
+    "website developer for small business",
     "small business website developer",
-    "custom website development Lucknow",
-    "ecommerce website developer Lucknow",
+    "website design and development",
+    "custom software development",
+    "ecommerce website development",
+    "website developer in Lucknow",
+    "website developer in Noida",
+    "website developer in Delhi",
+    "website developer in Gurgaon",
+    "website developer in Greater Noida",
     "website audit service",
     "technical SEO audit",
-    "SEO audit Lucknow",
     "Core Web Vitals audit",
     "SEO management services",
     "Google Business Profile optimization",
@@ -145,6 +140,9 @@ const siteGraph = [
 const toLink = (l) => ({ href: `/${l.slug}`, label: l.navLabel });
 const footerLinks = {
   lucknow: LOCAL_LANDINGS.map(toLink),
+  // One link per NCR city (its website-design page); each city page links
+  // its own siblings, so the footer doesn't need all sixteen.
+  ncr: NCR_CITIES.map((c) => ({ href: `/website-design-${c.id}`, label: c.name })),
   india: NATIONAL_LANDINGS.map(toLink),
 };
 
