@@ -2583,61 +2583,102 @@ select:focus-visible {
   }
 }
 
-/* ---------- Client strip (home, under the hero) ---------- */
+/* ---------- Client strip (home, under the hero) ----------
+   Full-bleed band: breaks out of the page container to the viewport edges
+   (body has overflow-x: hidden, so 100vw can't cause a sideways scroll). */
 .client-strip {
-  margin: 0 0 90px;
-  padding: 26px 0;
+  position: relative;
+  width: 100vw;
+  margin: 0 0 90px calc(50% - 50vw);
+  padding: 30px 0;
+  background: color-mix(in srgb, #A8D832 4%, #0D0E12);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.client-strip-track {
   display: flex;
-  align-items: center;
-  gap: 18px 40px;
-  flex-wrap: wrap;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
 }
-.client-strip-label {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--c-dim);
-  flex: 0 0 auto;
-}
-.client-strip-list {
+.client-strip-row {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 56px 0 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-shrink: 0;
   align-items: center;
-  gap: 14px 36px;
-  flex: 1 1 auto;
+  gap: 56px;
+  animation: clientDrift 50s linear infinite;
+}
+.client-strip-track:hover .client-strip-row,
+.client-strip-track:focus-within .client-strip-row {
+  animation-play-state: paused;
+}
+.client-strip-item {
+  display: flex;
+  align-items: center;
+  gap: 56px;
 }
 .client-strip-name {
-  font-family: var(--font-heading);
-  font-size: 19px;
-  font-weight: 600;
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.2;
   letter-spacing: -0.01em;
-  color: var(--c-ink);
-  opacity: 0.72;
-  text-decoration: none;
-  transition: opacity 0.15s ease, color 0.15s ease;
   white-space: nowrap;
+  color: var(--c-ink);
+  opacity: 0.7;
+  text-decoration: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
-.client-strip-name:hover,
-.client-strip-name:focus-visible {
+a.client-strip-name:hover,
+a.client-strip-name:focus-visible {
   opacity: 1;
   color: var(--c-accent);
+}
+.client-strip-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--c-accent);
+  transform: rotate(45deg);
+}
+@keyframes clientDrift {
+  to {
+    transform: translateX(-100%);
+  }
 }
 @media (max-width: 640px) {
   .client-strip {
     margin-bottom: 64px;
-    padding: 20px 0;
+    padding: 22px 0;
   }
-  .client-strip-list {
-    gap: 10px 24px;
+  .client-strip-row,
+  .client-strip-item {
+    gap: 36px;
   }
-  .client-strip-name {
-    font-size: 16px;
+  .client-strip-row {
+    padding-right: 36px;
+    animation-duration: 36s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .client-strip-track {
+    -webkit-mask-image: none;
+    mask-image: none;
+    justify-content: center;
+  }
+  .client-strip-row {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-shrink: 1;
+    row-gap: 14px;
+    padding: 0 16px;
+  }
+  .client-strip-row[aria-hidden],
+  .client-strip-item[aria-hidden] {
+    display: none;
   }
 }

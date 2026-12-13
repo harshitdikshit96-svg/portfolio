@@ -52,10 +52,12 @@ Last updated: 2026-12-13 (client strip)
 ## Done (2026-12-13)
 
 - Home page client strip under the hero (`components/ClientStrip.js`,
-  `.client-strip` in globals.css): Airimation, Shroomly, Shivanji Group,
-  Mushroom Society of India, Kenzmir, as text wordmarks linking to their
-  case studies. Logos not used: only Kenzmir and Shroomly have logo files
-  (in their repos); swap to logos if the owner supplies all five.
+  `.client-strip` in globals.css): full-bleed, auto-scrolling band of brand
+  names (modelled on the Rituqalaa site's strip), lime diamond separators,
+  pauses on hover, static row with reduced motion. Clients: Airimation,
+  Shroomly, Shivanji Group, Mushroom Society of India, Kenzmir (each links
+  to its case study) and Rituqalaa (no case study yet, plain text).
+  Owner: brand names only, never logos.
 
 ## Done: Google Business Profile (2026-11-30)
 
