@@ -93,6 +93,11 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
 - [x] Hindi pilot BUILT, LOCAL ONLY: /hi (Hindi homepage, Hindi hero) + 4
       pages. Details in the plan doc, "Hindi pilot". Build clean, hreflang
       both ways, sitemap 72 URLs, mobile checked, no console errors.
+- [x] Hindi line spacing increased (body ~2, headings ~1.55) and the
+      हिंदी/English switch removed from the navbar (owner: the two are separate
+      pages that rank separately). hreflang tags kept; footer "हिंदी में
+      जानकारी" link and the "Read this page in English" line on Hindi pages kept.
+      LOCAL ONLY.
 - [ ] Owner to review all Hindi copy (lib/hindi.js, components/HindiHeroCarousel.js,
       HindiHome.js, HindiParts.js) before deploy.
 - [ ] After deploy: request GSC indexing for /hi and the 4 /hi pages;

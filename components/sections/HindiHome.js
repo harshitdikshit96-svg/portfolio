@@ -65,8 +65,8 @@ export default function HindiHome() {
               key={title}
               style={{ padding: "20px 22px", borderRadius: 10, background: colors.bgCard, border: `1px solid ${colors.border}` }}
             >
-              <span style={{ display: "block", fontSize: 17, fontWeight: 700, lineHeight: 1.45 }}>{title}</span>
-              <span style={{ display: "block", fontSize: 14.5, lineHeight: 1.7, color: colors.textDimmer, marginTop: 6 }}>{detail}</span>
+              <span style={{ display: "block", fontSize: 17, fontWeight: 700, lineHeight: 1.65 }}>{title}</span>
+              <span style={{ display: "block", fontSize: 14.5, lineHeight: 1.9, color: colors.textDimmer, marginTop: 6 }}>{detail}</span>
             </li>
           ))}
         </ul>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { colors } from "@/lib/colors";
 import { NAV_DEFS } from "@/lib/site";
-import { isHindiPath, otherLanguagePath } from "@/lib/hindiPairs";
 
 const navLinkStyle = (active) => ({
   fontSize: 14,
@@ -56,16 +55,6 @@ function Nav() {
   // in the top bar (desktop + mobile) — everything else lives in the
   // footer's "Explore" column instead.
   const navItems = NAV_DEFS.filter((item) => item.header).map((item) => ({ ...item, active: pathname === item.href }));
-
-  // Language switch: to the page's Hindi/English twin if it has one, else
-  // to the other language's homepage (lib/hindiPairs.js). Labelled in the
-  // language it switches TO, which is how people scan for it.
-  const onHindi = isHindiPath(pathname);
-  const langLink = {
-    href: otherLanguagePath(pathname),
-    label: onHindi ? "English" : "हिंदी",
-    lang: onHindi ? "en" : "hi",
-  };
 
   const tabs = (
     <div className="nav-tabs" ref={tabsRef}>
@@ -144,15 +133,6 @@ function Nav() {
         <div className="nav-desktop-row">
           {tabs}
 
-          <Link
-            href={langLink.href}
-            hrefLang={langLink.lang}
-            lang={langLink.lang}
-            className="nav-link"
-            style={{ ...navLinkStyle(false), marginRight: 18 }}
-          >
-            {langLink.label}
-          </Link>
           <Link href="/contact" className="btn-primary" style={{ padding: "10px 20px", fontSize: 13.5 }}>
             Free consultation →
           </Link>
@@ -203,15 +183,6 @@ function Nav() {
               )}
             </Link>
           ))}
-          <Link
-            href={langLink.href}
-            hrefLang={langLink.lang}
-            lang={langLink.lang}
-            className="nav-mobile-link"
-            style={{ ...navLinkStyle(false), padding: "12px 10px", fontSize: 16 }}
-          >
-            {langLink.label}
-          </Link>
           <Link href="/contact" className="btn-primary" style={{ margin: "8px 10px 8px", textAlign: "center" }}>
             Free consultation →
           </Link>

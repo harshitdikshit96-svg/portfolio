@@ -11,9 +11,9 @@ import LeadActions from "@/components/LeadActions";
 // No letter-spacing on any Hindi text: tracking pulls apart the headline
 // bar (shirorekha) that joins Devanagari letters.
 
-export const hiH2 = { fontSize: "clamp(24px, 2.8vw, 34px)", lineHeight: 1.35, margin: "0 0 14px", fontWeight: 700 };
+export const hiH2 = { fontSize: "clamp(24px, 2.8vw, 34px)", lineHeight: 1.55, margin: "0 0 16px", fontWeight: 700 };
 export const hiKicker = { display: "inline-block", fontSize: 14, fontWeight: 700, color: colors.accentDeep, marginBottom: 8 };
-export const hiBody = { fontSize: 16.5, lineHeight: 1.85, color: colors.textDimmer, margin: "0 0 16px", maxWidth: "62ch" };
+export const hiBody = { fontSize: 16.5, lineHeight: 2.05, color: colors.textDimmer, margin: "0 0 16px", maxWidth: "62ch" };
 
 export const HI_LEAD_LABELS = { call: "अभी कॉल करें", whatsapp: "WhatsApp पर बात करें" };
 export const HI_BAR_LABELS = { call: "कॉल", whatsapp: "WhatsApp", form: "कॉल बुक करें" };
@@ -44,7 +44,7 @@ export function HindiFaq({ items, heading = "लोग अक्सर पूछ
         {items.map((item) => (
           <details key={item.question} className="faq-item">
             <summary>{item.question}</summary>
-            <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: 1.85, color: colors.textDimmer }}>{item.answer}</p>
+            <p style={{ margin: "10px 0 0", fontSize: 16, lineHeight: 2, color: colors.textDimmer }}>{item.answer}</p>
           </details>
         ))}
       </div>
@@ -104,7 +104,7 @@ export function HindiPageLinks({ slugs, heading }) {
             }}
           >
             <span style={{ fontSize: 13.5, color: colors.accentDeep, fontWeight: 600 }}>{p.kicker}</span>
-            <span style={{ fontSize: 17.5, fontWeight: 700, lineHeight: 1.45 }}>{p.h1}</span>
+            <span style={{ fontSize: 17.5, fontWeight: 700, lineHeight: 1.65 }}>{p.h1}</span>
             <span style={{ fontSize: 14.5, color: colors.accent, marginTop: "auto" }}>पढ़ें →</span>
           </Link>
         ))}

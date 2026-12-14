@@ -64,7 +64,7 @@ export default function HindiPage({ page }) {
       <JsonLd schema={graph} />
 
       <div style={{ fontSize: 14, fontWeight: 600, color: colors.accent, marginBottom: 12 }}>{page.kicker}</div>
-      <h1 style={{ fontSize: "clamp(30px, 4.4vw, 48px)", lineHeight: 1.3, margin: "0 0 20px", maxWidth: 780 }}>{page.h1}</h1>
+      <h1 style={{ fontSize: "clamp(30px, 4.4vw, 48px)", lineHeight: 1.5, margin: "0 0 20px", maxWidth: 780 }}>{page.h1}</h1>
       <p style={{ ...hiBody, fontSize: 18, color: colors.textDim, maxWidth: 680, marginBottom: 28 }}>{page.lede}</p>
 
       <div style={{ marginBottom: 56 }}>
@@ -91,7 +91,7 @@ export default function HindiPage({ page }) {
                   border: `1px solid ${colors.border}`,
                   borderRadius: 10,
                   fontSize: 16.5,
-                  lineHeight: 1.75,
+                  lineHeight: 1.95,
                 }}
               >
                 {line}
@@ -109,7 +109,7 @@ export default function HindiPage({ page }) {
             {section.bullets && (
               <List style={{ margin: "0 0 16px", paddingLeft: 22, display: "flex", flexDirection: "column", gap: 10 }}>
                 {section.bullets.map((b) => (
-                  <li key={b} style={{ fontSize: 16.5, lineHeight: 1.8, color: colors.textDimmer }}>
+                  <li key={b} style={{ fontSize: 16.5, lineHeight: 2, color: colors.textDimmer }}>
                     {b}
                   </li>
                 ))}
