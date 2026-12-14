@@ -5,7 +5,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-14 (heading fonts, Hindi research)
+Last updated: 2026-12-14 (Hindi pilot deployed)
 
 ## Accounts and access
 
@@ -88,19 +88,18 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
 
 - [x] Headings unified: Instrument Sans 700 everywhere, serif-italic
       `.accent` phrases removed (owner saw "two fonts"). Instrument Serif now
-      only styles the client strip. Commit 531e4e1, LOCAL ONLY (not pushed).
+      only styles the client strip. Commit 531e4e1, deployed.
 - [x] Hindi pages + AEO research (docs/seo-city-expansion-plan.md).
-- [x] Hindi pilot BUILT, LOCAL ONLY: /hi (Hindi homepage, Hindi hero) + 4
+- [x] Hindi pilot DEPLOYED (pushed b865777 on owner's go-ahead, 2026-12-14; /hi live, sitemap 72 URLs): /hi (Hindi homepage, Hindi hero) + 4
       pages. Details in the plan doc, "Hindi pilot". Build clean, hreflang
       both ways, sitemap 72 URLs, mobile checked, no console errors.
 - [x] Hindi line spacing increased (body ~2, headings ~1.55) and the
       हिंदी/English switch removed from the navbar (owner: the two are separate
       pages that rank separately). hreflang tags kept; footer "हिंदी में
       जानकारी" link and the "Read this page in English" line on Hindi pages kept.
-      LOCAL ONLY.
-- [ ] Owner to review all Hindi copy (lib/hindi.js, components/HindiHeroCarousel.js,
-      HindiHome.js, HindiParts.js) before deploy.
-- [ ] After deploy: request GSC indexing for /hi and the 4 /hi pages;
+      Deployed.
+- [x] Owner reviewed the Hindi pages and approved the push (2026-12-14).
+- [ ] NEXT: request GSC indexing for /hi and the 4 /hi pages;
       GA4 hero reports will show `hi_*` slide values (no GTM change needed).
 
 ## In progress: SEO city expansion (2026-12-13)
