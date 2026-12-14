@@ -99,6 +99,13 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
       जानकारी" link and the "Read this page in English" line on Hindi pages kept.
       Deployed.
 - [x] Owner reviewed the Hindi pages and approved the push (2026-12-14).
+- [x] Sitemap resubmitted in GSC after deploy (2026-12-14): Success, 72 pages.
+- [x] GA4 checked live on /hi (2026-12-14): page_view, hero_impression
+      (hero_slide=hi_*, hero_order) and SPA page_view reach G-VVGYEZSR2F
+      (204); hero_cta_click/select_content fire in dataLayer. This Chrome is
+      flagged internal (tt=internal), so its hits are filtered out of
+      Realtime/reports by design. Reports lag ~24-48h: hero_impression not yet
+      in the Events report (data through Dec 13) - check it from Dec 16.
 - [ ] NEXT: request GSC indexing for /hi and the 4 /hi pages;
       GA4 hero reports will show `hi_*` slide values (no GTM change needed).
 
