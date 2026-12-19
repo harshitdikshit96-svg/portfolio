@@ -1,5 +1,6 @@
 # Handoff: work in progress
 
+
 Read this first in any new session (any Claude account). It is the single
 source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
@@ -15,7 +16,8 @@ Last updated: 2026-12-14 (Hindi pilot deployed)
 - GA4 property: `a404683186p549933038`, measurement ID `G-VVGYEZSR2F`
 - GTM container: `GTM-W97LNZG3` (account 6371549820, container 261323302)
 - Business Profile: "Harshit Creates", Gomti Nagar, Lucknow (verified)
-- Call number on site and GBP: **+91 70194 72655**; WhatsApp: +91 93357 85136
+- Contact number on site and GBP: **+91 70194 72655** (Call and WhatsApp
+  both use it; the old WhatsApp number +91 93357 85136 is retired)
 - Other repos: OMS at `~/Desktop/OMS` (branch `restaurant-redesign`, pushed,
   not merged); project sources in `~/Desktop/{Qareeb,Kenzmir,client-shivam,handyrecorder}`
 
@@ -108,6 +110,15 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
       in the Events report (data through Dec 13) - check it from Dec 16.
 - [ ] NEXT: request GSC indexing for /hi and the 4 /hi pages;
       GA4 hero reports will show `hi_*` slide values (no GTM change needed).
+
+## Done: contact number unified (Call = WhatsApp)
+
+- [x] WhatsApp now uses the same number as Call: **+91 70194 72655**.
+      `WHATSAPP_NUMBER` in `lib/site.js` changed from `+91 93357 85136`;
+      `CALL_NUMBER` was already the new number. The two constants stay
+      separate so either can diverge later. Affects every WhatsApp button
+      (LeadActions, MobileLeadBar, Footer) and the wa.me links, EN and Hindi.
+      Not deployed yet — awaiting the owner's go-ahead.
 
 ## In progress: SEO city expansion (2026-12-13)
 

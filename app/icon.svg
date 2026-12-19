@@ -1,14 +1,8 @@
 <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <rect width="64" height="64" rx="14" fill="#3D52A0" />
-  <text
-    x="50%"
-    y="54%"
-    text-anchor="middle"
-    dominant-baseline="middle"
-    font-family="'Space Grotesk', Georgia, sans-serif"
-    font-size="36"
-    font-weight="700"
-    fill="#EDE8F5"
-  >H</text>
+  <!-- The "H" is a path, not text: a favicon renders in isolation and can't
+       load a webfont, so a font-family here would silently fall back to a
+       system serif. A path draws the same mark on every platform. -->
+  <path d="M20 16h6v13h12V16h6v32h-6V35H26v13h-6z" fill="#EDE8F5" />
   <circle cx="46" cy="44" r="4" fill="#7091E6" />
 </svg>

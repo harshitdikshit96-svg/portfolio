@@ -1,11 +1,11 @@
 {
-  "name": "Harshit Dixit — Freelance Website Developer & Technical Consultant",
+  "name": "Harshit Creates — Website & Software Developer",
   "short_name": "harshitcreates",
-  "description": "Freelance website design and development, technical consulting, and architecture audits based in Lucknow.",
+  "description": "Websites, custom software and SEO for businesses across India, by an ex-Acko, ex-Bigbasket engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#EDE8F5",
-  "theme_color": "#EDE8F5",
+  "background_color": "#06070A",
+  "theme_color": "#06070A",
   "icons": [
     {
       "src": "/icon.svg",
