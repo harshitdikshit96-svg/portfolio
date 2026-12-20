@@ -12,31 +12,36 @@ export default function About() {
         {"// who I am"}
       </div>
       <h1 style={{ fontSize: "clamp(34px, 4.4vw, 50px)", margin: "0 0 22px", fontWeight: 700, letterSpacing: "-0.02em" }}>
-        Harshit Dixit — freelance full-stack developer in Lucknow
+        Harshit Dixit — freelance full-stack developer
       </h1>
 
       <div className="about-bio-grid" style={{ marginBottom: 20 }}>
         <div>
           <p style={{ fontSize: 17.5, lineHeight: 1.8, color: colors.textMuted, maxWidth: 700, margin: "0 0 20px" }}>
-            I&apos;m Harshit — a frontend-leaning software engineer out of IIIT Lucknow, five-plus years into building
-            consumer-facing web products on platforms serving more than ten million users. I&apos;ve spent that time on both sides of the
-            stack: React and Next.js up front, Node.js and infra underneath, with a habit of caring more than average
-            about how fast a page actually feels.
+            I spent five years building consumer products at Bigbasket and Acko — a checkout doing five million
+            orders a month, an insurance engine issuing fifty thousand policies a month. The work I actually
+            remember is smaller than that: a content tool I extended so an operations team could publish a change
+            themselves. Two working days of waiting became under ten minutes.
           </p>
           <p style={{ fontSize: 17.5, lineHeight: 1.8, color: colors.textMuted, maxWidth: 700, margin: 0 }}>
-            Right now I consult independently on web architecture and frontend performance, co-run{" "}
-            <a href="https://airimation.in" target="_blank" rel="noopener noreferrer">
-              Airimation
-            </a>{" "}
-            — a drone-swarm light-show startup — as Director, and contribute to a government-affiliated research
-            initiative I keep off the public record for now.
+            It changed what I thought my job was. The problems I was paid to solve at that scale — a site too slow
+            to trust, an enquiry form that had quietly stopped reaching anyone, a process eating two days of
+            somebody’s week — were never really <em>big-company</em> problems. Most businesses have the same ones,
+            and nobody whose job it is to notice. No test team, no one on call when it breaks, no product manager
+            watching the numbers. When you’re the owner, a broken thing isn’t an incident ticket. It’s the month.
           </p>
           <p style={{ fontSize: 17.5, lineHeight: 1.8, color: colors.textMuted, maxWidth: 700, margin: "20px 0 0" }}>
-            Through harshitcreates I work with two kinds of clients. Local businesses in Lucknow come for{" "}
-            <Link href="/website-design-lucknow">websites</Link>, <Link href="/seo-services-lucknow">local SEO</Link>{" "}
-            and <Link href="/software-development-lucknow">custom software</Link> like booking and ordering systems.
-            Startups and teams across India come for{" "}
-            <Link href="/hire-full-stack-developer-india">senior full-stack help</Link>,{" "}
+            So that&rsquo;s the work now: the same standard I was held to at big-company scale, brought to
+            businesses that will never have an engineering department of their own. Harder in some ways — no spec,
+            no design system, no handover at 6pm, and the person asking is the person paying. I&rsquo;ve found I
+            prefer that.
+          </p>
+          <p style={{ fontSize: 17.5, lineHeight: 1.8, color: colors.textMuted, maxWidth: 700, margin: "20px 0 0" }}>
+            Two kinds of people come here. Businesses that need a{" "}
+            <Link href="/services">website or software that actually works</Link> — including the unglamorous
+            business of <Link href="/website-recovery-services">fixing one that has already broken</Link>. And
+            startups and teams that need senior hands on a deadline:{" "}
+            <Link href="/hire-full-stack-developer-india">full-stack work</Link>,{" "}
             <Link href="/mvp-development-startups-india">MVP builds</Link> and{" "}
             <Link href="/fractional-cto-india">technical leadership</Link>. Either way, the person on the first call
             is the person who does the work.
