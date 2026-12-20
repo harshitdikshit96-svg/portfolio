@@ -22,7 +22,7 @@ const footerColors = {
 
 const linkStyle = { color: footerColors.text, fontSize: 14, textDecoration: "none" };
 
-export default function Footer({ links = { lucknow: [], ncr: [], india: [] } }) {
+export default function Footer({ links = { lucknow: [], ncr: [], kanpur: [], india: [] } }) {
   const year = new Date().getFullYear();
 
   return (
@@ -70,6 +70,7 @@ export default function Footer({ links = { lucknow: [], ncr: [], india: [] } }) 
         {[
           ["Lucknow", links.lucknow],
           ["Delhi NCR", links.ncr],
+          ["Kanpur", links.kanpur],
           ["Across India", links.india],
         ].map(([heading, items]) => (
           <div key={heading} className="footer-col">

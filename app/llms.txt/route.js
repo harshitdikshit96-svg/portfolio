@@ -1,5 +1,5 @@
 import { SITE_URL, SOCIAL, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
+import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES, KANPUR_CITIES } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
 import { HI_HOME, HI_PAGES } from "@/lib/hindi";
 
@@ -28,6 +28,11 @@ export function GET() {
     ...LOCAL_LANDINGS.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
     "",
     ...NCR_CITIES.flatMap((c) => [
+      `## Services in ${c.name}`,
+      ...c.landings.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
+      "",
+    ]),
+    ...KANPUR_CITIES.flatMap((c) => [
       `## Services in ${c.name}`,
       ...c.landings.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
       "",

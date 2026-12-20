@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { colors } from "@/lib/colors";
 import { USPS, RETAINERS, PACKAGE_TIERS, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
-import { findLanding, NCR_CITIES } from "@/lib/landings";
+import { findLanding, NCR_CITIES, KANPUR_CITIES } from "@/lib/landings";
 import { findPost } from "@/lib/blog";
 import ContactForm from "@/components/ContactForm";
 import ConsultationCta from "@/components/ConsultationCta";
@@ -44,6 +44,13 @@ const REGIONS = {
     kicker: "// gurugram · delhi ncr",
     areaServed: { "@type": "City", name: "Gurugram", containedInPlace: { "@type": "State", name: "Haryana" } },
   },
+  // Kanpur (2026-12-21). Its own region, not NCR. The owner works in person
+  // in Kanpur, but as with NCR there is no office there — never claim a
+  // Kanpur street address.
+  kanpur: {
+    kicker: "// kanpur · uttar pradesh",
+    areaServed: { "@type": "City", name: "Kanpur", containedInPlace: { "@type": "State", name: "Uttar Pradesh" } },
+  },
   india: {
     kicker: "// remote · across india",
     areaServed: { "@type": "Country", name: "India" },
@@ -82,7 +89,7 @@ export default function ServiceLanding({ landing }) {
   // The same service in the other cities. Every city page is
   // "<service>-<city>", and Lucknow's four matching pages follow the same
   // pattern, so the links come from the slug with no extra data.
-  const cities = [{ id: "lucknow", name: "Lucknow" }, ...NCR_CITIES];
+  const cities = [{ id: "lucknow", name: "Lucknow" }, ...NCR_CITIES, ...KANPUR_CITIES];
   const city = cities.find((c) => landing.slug.endsWith(`-${c.id}`) && landing.region === c.id);
   const serviceKey = city ? landing.slug.slice(0, -(city.id.length + 1)) : null;
   const otherCities = serviceKey

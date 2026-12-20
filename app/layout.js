@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { gtmBootstrap } from "@/lib/gtmLoader";
 import { personSchema, professionalServiceSchema, webSiteSchema } from "@/lib/schema";
 import { GTM_ID, SITE_URL } from "@/lib/data";
-import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES } from "@/lib/landings";
+import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES, KANPUR_CITIES } from "@/lib/landings";
 
 // Instrument Sans (headings) + Figtree (body) + Instrument Serif italic
 // (only for the client-name strip under the hero; headings stay one face,
@@ -144,6 +144,7 @@ const footerLinks = {
   // One link per NCR city (its website-design page); each city page links
   // its own siblings, so the footer doesn't need all sixteen.
   ncr: NCR_CITIES.map((c) => ({ href: `/website-design-${c.id}`, label: c.name })),
+  kanpur: KANPUR_CITIES.map((c) => ({ href: `/website-design-${c.id}`, label: c.name })),
   india: NATIONAL_LANDINGS.map(toLink),
 };
 
