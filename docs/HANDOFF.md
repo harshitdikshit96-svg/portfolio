@@ -6,7 +6,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-14 (Hindi pilot deployed)
+Last updated: 2026-12-20 (technical re-check after the NCR + Hindi additions; see the audit section below)
 
 ## Accounts and access
 
@@ -229,6 +229,211 @@ business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
 - Later (owner's own work): Tier 4 LinkedIn/Contra/Upwork/Wellfound/Product
   Hunt (Qareeb, HandyRecorder)/GitHub/Behance; Tier 5 Reddit/Quora answers,
   local press, CII/IIA Lucknow.
+
+## Audit 2026-12-20 (technical re-check after the NCR + Hindi additions)
+
+Re-ran the kind of checks the Aug audits and `docs/compute-sanity.md` did, because
+~25 pages have been added since (22 NCR landings, 5 Hindi pages, hero A/B, the
+client strip). Everything below was measured against the production build served
+on :3000, not read from source.
+
+**Verified clean — no action:**
+
+- All 72 sitemap URLs return 200; every public route is in the sitemap and every
+  sitemap URL resolves to a route. No orphan pages, no phantom URLs.
+- `og:image`, `twitter:image` and `canonical` present on all 72 pages (the Aug
+  round-2 finding #1 has not regressed on the newer pages).
+- hreflang is correct: exactly the 4 pairs in `lib/hindiPairs.js`, 3 alternates
+  each, on both sides — and **no page advertises a twin that doesn't exist**
+  (the `hi/website-banwane-se-pehle` guide correctly carries none, as does every
+  page without a pair). Sitemap carries the matching 24 `xhtml:link` alternates.
+- Structured data uses one `@id` per entity (`#business`, `#harshit`, `#website`),
+  identical on every page, with `provider` / `author` / `publisher` / `founder`
+  as `@id` references rather than repeated nodes.
+- **Compute posture holds:** 76 static / 4 ISR / 0 dynamic. `/hi` is the one
+  addition to the ISR group (1-day, same as `/`). The only `dynamicRoutes` are
+  the on-demand fallbacks for `/blog/[slug]` and `/work/[slug]`. No public page
+  runs a function per view — the Nov 27 conclusion still stands.
+- Zero broken internal links: all 74 unique internal hrefs the site emits resolve
+  200, with no unexpected redirects.
+- No orphaned references from the churn: the retired WhatsApp number, the removed
+  `/api/refresh-screenshots` cron, the removed nav language switch and
+  `BLOB_MANIFEST_URL` all return no hits.
+- Images: `public/` is 440 KB in total, the largest single file is 41 KB, all
+  WebP, no raw `<img>` tags.
+- No duplicate `<title>` and no duplicate meta description anywhere on the site.
+
+**Small findings — 1 and 2 fixed 2026-12-20 (uncommitted, awaiting the owner's go-ahead):**
+
+1. **FIXED — 11 pages broke the project's own length rule** (titles <= 60,
+   descriptions 110-160, set in the 2026-11-30 pass). Every one was a page added
+   *after* that pass, so the rule was simply never applied to them: 9 titles
+   (worst `hi/google-par-business` at 69) and 2 descriptions, both `/hi` and
+   `hi/website-band-ya-hack` at 162.
+   Fixed **centrally in `lib/seo.js`**, not page by page, so it cannot drift
+   again: `pageMetadata` now drops the ` — harshitcreates` suffix when a title
+   only exceeds 60 *because* of it (via `title.absolute`, the Next-idiomatic
+   opt-out of the layout template) instead of letting Google truncate it, and
+   `fitDescription()` trims a too-long description. The cut prefers a completed
+   sentence, but only when that sentence ends within the last 20% — an earlier
+   sentence end throws away more copy than the limit requires, and these
+   descriptions are written to earn a click. Cuts otherwise land on a word
+   boundary with an ellipsis. Verified over a full build: **0 of 74 pages out of
+   range**, and the Hindi descriptions keep their proof lines.
+   Note for next time: measure lengths *after* decoding HTML entities. Counting
+   the escaped markup over-reports by 4-5 characters per `&amp;`/`&#x27;`.
+2. **FIXED — `public/images/_to_delete/`** (2 unused WebP files, ~32 KB) removed;
+   nothing referenced them.
+3. **Deliberately left alone — JSON-LD is ~7-10 KB per page**, of which the
+   `OfferCatalog` is 3.7 KB (it rides on all 55 pages via `app/layout.js`).
+   It is valid markup on a deliberately site-wide, self-contained entity graph,
+   and the saving is ~1 KB gzipped per page. Not worth touching working schema
+   for that.
+
+**Considered and deliberately left alone:** `sharp` sits in `dependencies` while
+its only importer is `scripts/capture-thumbnails.mjs`. Next bundles its own nested
+copy for the image optimiser, so the top-level one is redundant — but moving it to
+`devDependencies` risks the tracer dropping it from the function bundle and
+breaking `next/image`. Not worth the risk for the size saved.
+
+**The bottleneck is not technical.** GSC snapshot (Aug 29 - Nov 28): 30 clicks,
+2.57K impressions, avg position 25.2, with the Lucknow targets sitting at #8.9,
+#10.8 and #9.4. Those are page-1/page-2 positions producing almost no clicks, and
+the city pages *are* indexed (checked 2026-12-20 for Noida, Greater Noida and
+Gurgaon). So the open work is authority, reviews, CTR and the listings/reviews
+tracks already listed below — not further on-site technical fixes.
+
+## In progress: Kanpur + About rewrite (2026-12-21, uncommitted)
+
+Owner decisions this session: **Kanpur is served in person** (like NCR and
+Lucknow — but as with NCR, never claim a Kanpur office or street address), and
+the Kanpur batch is the **full 12 pages**, with **one page shown for approval
+before the rest are written**.
+
+### About page rewritten (`components/sections/About.js`)
+
+The story is the arc the owner asked for — IIIT Lucknow → Bigbasket and Acko at
+consumer scale → bringing that standard to businesses with no engineering
+department — built only on facts already in `lib/profile.js`, no invented
+numbers.
+
+**Cut to four short paragraphs (owner, 2026-12-21).** The first draft ran long
+on the career detail; the owner's point was that the reader's content is the
+*pivot*, not the résumé. So the Bigbasket/Acko years are now one sentence with
+one number each, and the emotional hinge — the CMS work that took an ops team's
+turnaround from two working days to under ten minutes — carries the pivot: most
+businesses have the same problems and nobody whose job is it to notice. When
+you're the owner, a broken thing isn't an incident ticket, it's the month.
+
+Kept in first person (the "use we" ground rule is about blog posts and case
+studies, not About). Airimation mention dropped for length — it has a case study
+on /work. The links now point at intent pages, not city pages, so nothing here
+breaks if a city is added or removed.
+
+### City names on non-city pages — the rule (owner, 2026-12-21)
+
+The owner's call: city-specific framing outside the city landing pages (and the
+blog) *curtails growth* — it frames a multi-region and potentially international
+practice as a local shop, and every new city meant editing the About and other
+pages again.
+
+This finishes a decision already made on 2026-12-13, when Lucknow came out of the
+homepage title and description for the same reason. **The rule to apply:**
+
+> A city name may appear if it is a **fact about the business** (where he studied,
+> where he is registered, where he is based) or **navigation** (a link to a city
+> page). It must not appear in a sentence describing what he *offers*, because
+> that sentence then contains a boundary.
+
+Applied across the site: About prose and its H1 (was "…developer in Lucknow" —
+the city was not a documented target phrase there), and the closing
+"local businesses in Lucknow, Delhi NCR and Kanpur" list. Deliberately **kept**:
+"IIIT Lucknow" as education credibility, the /privacy trading line, the
+footer/schema NAP, the footer city columns, `/services#by-city`, and the
+llms.txt city index — all facts or navigation.
+
+Nothing is lost in ranking terms: city queries are won by the city landing pages
+and the GBP, and every city page is still linked from the footer, /services and
+llms.txt. **Adding a city is now a landing page plus a nav entry, nothing else.**
+
+Watch-out for the next session: this rule must not turn into removing
+*specificity*. The About works because of concrete detail ("five million orders",
+"two working days to ten minutes"). Generic is the enemy, not local.
+
+### Kanpur region — built and wired, 1 of 12 pages written
+
+- `lib/cityLandings/kanpur.js` — **new**, written for Kanpur's own business mix
+  (leather, textiles, chemicals, wholesale and trading, coaching institutes).
+- `app/website-design-kanpur/page.js` — **new** route (static).
+- Wired as a **third region**, not bolted onto NCR: `KANPUR_CITIES` /
+  `KANPUR_LANDING_PAGES` in `lib/landings.js`, a `kanpur` entry in
+  `ServiceLanding.js` `REGIONS` (areaServed Kanpur) and in its `cities`
+  cross-link array, a **new Kanpur footer column** (`components/Footer.js` now
+  takes `links.kanpur`), a Kanpur block on `/services`, and a Kanpur section in
+  `llms.txt`.
+- Verified over a full build: title 55 chars, description 155, canonical
+  correct, Service schema `areaServed` = Kanpur with `provider` as the `@id`
+  reference, **no hreflang** (no Hindi twin — correct), sitemap now 73 URLs.
+
+**All 12 Kanpur pages written (2026-12-21)** — each ~900-1,150 words of data, six
+FAQs, written for Kanpur's business mix and following the rules above:
+`website-design-kanpur`, `seo-services-kanpur`, `software-development-kanpur`,
+`ecommerce-website-development-kanpur`, `erp-software-development-kanpur`,
+`crm-software-development-kanpur`, `website-redesign-kanpur`,
+`digital-marketing-kanpur`, `free-website-audit-kanpur`,
+`get-business-online-kanpur`, `gst-billing-inventory-software-kanpur`,
+`coaching-institute-software-kanpur`.
+
+The last two are the researched angles, and both were deliberately made **software**
+pages rather than two more website pages: `website-design-kanpur` already covers
+manufacturers and coaching institutes, and `docs/seo-keywords.md`'s rule is one
+page per intent. So the manufacturer angle became billing/inventory/Tally
+integration — the exact phrases research showed Kanpur buyers use — and the
+coaching angle became admissions/batches/fees management.
+
+### Delhi NCR gap-fill — 5 pages written (2026-12-21)
+
+CRM, ERP, website-redesign, free-website-audit and get-business-online existed
+**only** as Lucknow pages, so an NCR buyer searching for them hit nothing. Added,
+each written for its own city's mix:
+`erp-software-development-greater-noida` (manufacturers, exporters),
+`crm-software-development-gurgaon` (B2B/SaaS sales teams),
+`website-redesign-noida`, `get-business-online-noida`, `free-website-audit-delhi`.
+Deliberately **not** 10 pages per NCR city — thin city-swapped pages are the
+doorway pattern Google penalises.
+
+### Verified over a full build (2026-12-21)
+
+- **89 sitemap URLs** (was 73), all routes prerendered static.
+- **91 pages checked:** no title over 60 or description outside 110-160, **no
+  duplicate titles**, no duplicate descriptions (the one apparent duplicate was
+  the homepage against Next's built-in `_not-found`, which is `noindex` — a
+  false positive).
+- og:image, twitter:image and canonical on every page.
+- **Every cross-reference resolves:** all 55 landing slugs, 46 distinct `related`
+  refs, and every `proofSlugs` / `packageIds` / `retainerIds` entry checked
+  against the project and package data. No 404s introduced.
+- Lint clean. Built to a temporary dist dir so the running `:3000` server was
+  never disturbed.
+
+Research behind this (2026-12-21, web search — no Semrush access, so ranked on
+evidence of local competition, which is a proxy for money in the market):
+Kanpur buyers use manufacturing/trading language — **GST billing, Tally
+integration, inventory, multi-branch** — not generic "custom software". Local
+competitors: Webcure, Kanpur Website Company, Vaslix, LogixCode (web);
+Unique Digit at ₹25,000/month + GST, AdLift, PK Solutions (SEO);
+Raksa, Dataman, Onistech, Verelios (software/ERP).
+**The map pack is not winnable in Kanpur** — the GBP is in Gomti Nagar,
+Lucknow, and the local pack runs on proximity. Organic "<service> in Kanpur"
+pages can rank; the map pack will not follow without a Kanpur presence.
+
+Also planned (approved but not started): **5 Delhi NCR gap-fill pages** — CRM,
+ERP and website-redesign for the strongest NCR city, plus free-website-audit
+and get-business-online. Today CRM/ERP/redesign/audit exist **only** as Lucknow
+pages, so a Noida manufacturer searching "ERP software in Noida" hits nothing.
+Deliberately **not** doing 10 pages per NCR city: `docs/seo-keywords.md`'s own
+rule is one page per search intent, and thin city-swapped pages are the doorway
+pattern Google penalises.
 
 ## Open issues / ideas
 
