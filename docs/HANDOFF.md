@@ -410,9 +410,10 @@ and paywalls bulk analysis. The 7-day trial is the owner's decision.
       merge + push (2026-12-25): merged `tools-phase1` into `main` and pushed.
 - [ ] After deploy: resubmit the sitemap in GSC (101 URLs) and request indexing for
       /tools and the 4 document pages first.
-- [ ] After deploy: check GA4 Realtime/DebugView for `tool_use` / `tool_download`
-      / `tool_cta_click` on the live site (GTM v6 is published). Check the 5 Tool
-      custom dimensions populate after 24-48h.
+- [x] Deployed (62d7b19, 2026-12-25): /tools pages 200 on the live site, sitemap 101
+      URLs. Live check: `tool_use` with tool/tool_action/variant reaches GA4
+      (collect 204) through GTM v6.
+- [ ] Check the 5 Tool custom dimensions populate in GA4 after 24-48h.
 - [ ] Owner: scan a printed UPI QR with a real UPI app and pay yourself once.
 - Keyword Planner saved several draft plans on Dec 25; harmless.
 
