@@ -408,13 +408,17 @@ and paywalls bulk analysis. The 7-day trial is the owner's decision.
 - [x] **Phase 1 built and tested (2026-12-25)**. Owner reviewed it and asked for
       amount in words to show all three versions at once (done), then approved
       merge + push (2026-12-25): merged `tools-phase1` into `main` and pushed.
-- [ ] After deploy: resubmit the sitemap in GSC (101 URLs) and request indexing for
-      /tools and the 4 document pages first.
+- [x] Sitemap resubmitted in GSC (2026-12-25): Success, 101 pages discovered.
+      Indexing requested the same day for /tools, invoice-format, gst-bill-format,
+      bill-format, quotation-format, amount-in-words and upi-qr-code-generator
+      (daily quota reached). Still to request, a day later: the 4
+      resize-image-to-*kb pages and signature-resize (Google will crawl them from
+      the sitemap anyway). Re-check indexing in about a week.
 - [x] Deployed (62d7b19, 2026-12-25): /tools pages 200 on the live site, sitemap 101
       URLs. Live check: `tool_use` with tool/tool_action/variant reaches GA4
       (collect 204) through GTM v6.
 - [ ] Check the 5 Tool custom dimensions populate in GA4 after 24-48h.
-- [ ] Owner: scan a printed UPI QR with a real UPI app and pay yourself once.
+- [x] Owner tested a printed UPI QR with a real UPI app (2026-12-25): works.
 - Keyword Planner saved several draft plans on Dec 25; harmless.
 
 ### Free tools Phase 1: what was built
@@ -497,8 +501,8 @@ function per view (`docs/compute-sanity.md` holds).
     Practices 100, Accessibility 100 (after labelling the logo upload input).
     Pages weigh 296-334 KB (home 473 KB). All static, edge-cached a year, no
     function or image optimisation per view.
-  - Not tested: scanning a printed QR with a real UPI app and paying (the owner
-    should do this once with their own UPI ID), and Excel/Word on Windows.
+  - Owner paid through a printed UPI QR with a real app (2026-12-25): works.
+  - Not tested: Excel/Word downloads in Microsoft Office on Windows.
 - Canva was not used: everything is drawn in code so the outputs stay editable
   and local. Possible later use: poster/standee templates.
 
