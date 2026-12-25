@@ -6,7 +6,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-20 (technical re-check after the NCR + Hindi additions; see the audit section below)
+Last updated: 2026-12-25 (free tools Phase 1 live under /tools; GTM v6 + GA4 dimensions for tool events)
 
 ## Accounts and access
 
@@ -83,7 +83,7 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
       GTM version 5 (hero tracking) published 2026-12-13. GA4 custom dimensions Hero Slide / Hero
       Variant / Hero CTA created.
 - [ ] Check GA4 in ~3-4 weeks (mid-Jan 2027): hero_impression by Hero Slide, leads by Hero Variant.
-- [ ] Owner to confirm app slide copy (Android + iPhone apps for clients).
+- [x] App slide copy confirmed by the owner (2026-12-25).
 - Keyword Planner saved one more draft plan (Dec 13, 2 PM); harmless.
 
 ## 2026-12-14
@@ -108,8 +108,8 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
       flagged internal (tt=internal), so its hits are filtered out of
       Realtime/reports by design. Reports lag ~24-48h: hero_impression not yet
       in the Events report (data through Dec 13) - check it from Dec 16.
-- [ ] NEXT: request GSC indexing for /hi and the 4 /hi pages;
-      GA4 hero reports will show `hi_*` slide values (no GTM change needed).
+- [x] /hi and the 4 /hi pages are indexed (checked 2026-12-25). GA4 hero
+      reports show `hi_*` slide values (no GTM change needed).
 
 ## Done: contact number unified (Call = WhatsApp)
 
@@ -118,7 +118,7 @@ Pushed e55bcd0 on owner's go-ahead (2026-12-13); GTM version 5 published the sam
       `CALL_NUMBER` was already the new number. The two constants stay
       separate so either can diverge later. Affects every WhatsApp button
       (LeadActions, MobileLeadBar, Footer) and the wa.me links, EN and Hindi.
-      Not deployed yet — awaiting the owner's go-ahead.
+      Committed c2d7cf7 and live (checked 2026-12-25: site emits only 917019472655).
 
 ## In progress: SEO city expansion (2026-12-13)
 
@@ -136,23 +136,25 @@ Plan: `docs/seo-city-expansion-plan.md` (read it first).
 - [x] Remote framing removed from NCR pages (owner works in person in NCR too).
 - [x] Keyword Planner research done (see plan doc); 6 more pages: mobile app
       development + digital marketing for Noida, Delhi, Gurgaon (22 NCR pages).
-- [ ] Owner to confirm: app pages promise cross-platform Android+iOS and
+- [x] Owner confirmed (2026-12-25, "we can deliver what we wrote"): app pages promise cross-platform Android+iOS and
       store submission on the client's accounts; digital marketing pages say we
       don't do social calendars / influencers / bulk SMS (Gurgaon FAQ also says
       no LinkedIn/Instagram).
-- [ ] Owner to confirm capabilities the copy offers but no case study shows:
+- [x] Owner confirmed (2026-12-25) the capabilities the copy offers but no case study shows:
       dealer/wholesale login pricing (Greater Noida + Delhi e-commerce),
       Hindi page versions (Delhi), CRM integrations (Gurgaon), Shopify
       migration (Gurgaon e-commerce), COD (Noida e-commerce).
-- [~] GSC indexing (2026-12-13): sitemap resubmitted (67 URLs). Indexing
-      requested for: homepage, mobile-app-development-{noida,delhi,gurgaon},
-      digital-marketing-{noida,delhi,gurgaon}, software-development-noida,
-      website-design-{noida,delhi} (both were already indexed), seo-services-delhi.
-      Daily quota hit (~10-12/day). STILL TO REQUEST (one batch per day):
-      seo-services-{noida,gurgaon,greater-noida}, software-development-{delhi,gurgaon,greater-noida},
-      website-design-{gurgaon,greater-noida}, ecommerce-website-development-{noida,delhi,gurgaon,greater-noida}.
-      GSC tip: the inspect?id= URL 404s; use the top search bar. Wait for the
-      "Indexing requested" dialog before clicking Dismiss.
+- [x] GSC indexing (checked 2026-12-25): Google re-read the sitemap on Dec 23
+      (89 URLs discovered). Of the 89 sitemap URLs, **86 are on Google**, including
+      all 12 Kanpur pages and the 5 NCR gap-fill pages from Dec 21. The 3 that were
+      "Discovered - currently not indexed" got indexing requested on 2026-12-25:
+      seo-services-noida, ecommerce-website-development-delhi,
+      hire-full-stack-developer-india (all are linked internally; it's crawl priority,
+      not a site bug). Re-check them in about a week. The other "not indexed"
+      entries in the Pages report are fonts, OG images, the apex->www redirect and
+      a junk `/mo` URL: harmless. The Pages report lags several days behind URL
+      inspection, so check single URLs with the top bar.
+      GSC tip: the inspect?id= URL 404s; use the top search bar.
 - Keyword Planner saved a draft plan (Dec 13) in the Ads account; harmless.
 - [ ] Phase 3 (owner): Keyword Planner volumes, GSC check ~late Jan 2027 (Phase 1 risk: homepage vs "website developer in lucknow"). Don't add NCR cities to GBP service areas.
 
@@ -176,59 +178,14 @@ Photos are in `docs/gbp-photos/` (logo.png 720x720 + 10 project JPGs,
 Post queue (12 posts, weekly, owner schedules them in GBP): see
 `docs/gbp-posts.md`, and tick posts off there.
 
-## Next: listings, Tier 1 to Tier 3 (owner does them one by one with us)
+## Listings: DROPPED (owner, 2026-12-25)
 
-Use exactly the same name, phone, address and website everywhere.
-Scope: listings are for **harshitcreates only**, not the client sites (owner, 2026-11-30).
-**No WhatsApp number on listings** (owner, 2026-11-30): only the call number.
-Photo uploads via the Chrome tool only accept files in the session scratchpad,
-not `docs/gbp-photos/` (copy them there first).
-
-NAP to use everywhere: name **Harshit Creates**, phone **070194 72655**
-(+91 70194 72655), website **https://www.harshitcreates.in/**, service-area
-business in Gomti Nagar, Lucknow (no street address shown), hours Mon-Sat
-9am-5pm.
-
-- [x] Bing Places (2026-11-30): imported from GBP, verified instantly,
-      weekly sync with Google on. Publishing ETA 7-12 days.
-- [-] Apple Business Connect: SKIPPED by the owner (2026-11-30). Don't do it.
-- [x] Justdial (2026-11-30, finished after being parked): free listing
-      "Harshit Creates", Lucknow, profile score 28%. Account = owner's
-      7019472655 login in the Claude Chrome (another browser showed a different
-      old profile on the same number: owner said leave it). Address: Omaxe
-      (building, owner's choice), Gomti Nagar, Lucknow 226010; no plot/street.
-      Hours Mon-Sat 9-5, Sunday closed; 6 categories (Internet Website
-      Designers/Developers, Ecommerce Website Development, Digital Marketing,
-      Computer Software Development, SEO); logo + 9 project photos (10/10);
-      website added. Catalogue: 6 services, no prices, no auto-filled specs
-      (Justdial pre-ticks made-up prices/specs in an "Add Missing Information"
-      popup: untick them all). Justdial rejects the word "Google" and flags
-      "nearby", so the SEO service is "Local SEO & Maps Listing Setup".
-      No email, no WhatsApp. Left for the owner: KYC, employees/turnover,
-      reviews. Ignore paid-plan upsells and sales calls.
-- [~] Sulekha (2026-12-01): free listing REGISTERED ("Harshit Creates",
-      Lucknow, Gomti Nagar), login = owner's 7019472655 (captcha + OTP each
-      time, owner does it). Category Web Design and Development; services
-      ticked: web design & dev, digital marketing (SEO/SEM + CMS only),
-      website security + audit, Android apps only; project types: design,
-      development, redesign, maintenance (no mail setup); website types:
-      business, personal, e-commerce, blogging. Sulekha said it will text the
-      profile link. Business profile editing (website, hours, description,
-      photos, Omaxe address) seems to be app-only (Sulekha Business app) -
-      not done yet. No paid plan.
-- [ ] IndiaMART <- NEXT
-- [x] Bing Webmaster Tools (2026-11-30): imported from GSC (harshitcreates.in,
-      airimation.in, qareebsalah.com, shroomly.in). Submitted
-      https://www.harshitcreates.in/sitemap.xml for harshitcreates.in.
-      AI Performance baseline: 0 Copilot citations (Sep-Nov 2026).
-      Next check: sitemap processed, Site Scan, AI Performance trend.
-- Tier 2: Clutch, GoodFirms, DesignRush, TopDevelopers, The Manifest
-  (ask 2-3 clients for a Clutch/GoodFirms review)
-- Tier 3: Grotal, Hotfrog India (dofollow), Cylex India, Yellow Pages India,
-  ClickIndia
-- Later (owner's own work): Tier 4 LinkedIn/Contra/Upwork/Wellfound/Product
-  Hunt (Qareeb, HandyRecorder)/GitHub/Behance; Tier 5 Reddit/Quora answers,
-  local press, CII/IIA Lucknow.
+We are not doing directory listings any more. Don't start IndiaMART, Tier 2/3
+directories or the Sulekha app profile. What already exists stays as is:
+GBP (verified, posts scheduled), Bing Places, Justdial, Sulekha (registered),
+Bing Webmaster Tools (sitemap submitted). NAP if ever needed: Harshit Creates,
+070194 72655, https://www.harshitcreates.in/, Gomti Nagar, Lucknow
+(service area, no street address), Mon-Sat 9am-5pm.
 
 ## Audit 2026-12-20 (technical re-check after the NCR + Hindi additions)
 
@@ -263,7 +220,7 @@ on :3000, not read from source.
   WebP, no raw `<img>` tags.
 - No duplicate `<title>` and no duplicate meta description anywhere on the site.
 
-**Small findings — 1 and 2 fixed 2026-12-20 (uncommitted, awaiting the owner's go-ahead):**
+**Small findings — 1 and 2 fixed 2026-12-20 (committed caf2f0d, live):**
 
 1. **FIXED — 11 pages broke the project's own length rule** (titles <= 60,
    descriptions 110-160, set in the 2026-11-30 pass). Every one was a page added
@@ -301,9 +258,12 @@ breaking `next/image`. Not worth the risk for the size saved.
 #10.8 and #9.4. Those are page-1/page-2 positions producing almost no clicks, and
 the city pages *are* indexed (checked 2026-12-20 for Noida, Greater Noida and
 Gurgaon). So the open work is authority, reviews, CTR and the listings/reviews
-tracks already listed below — not further on-site technical fixes.
+work — not further on-site technical fixes. (Listings were dropped on 2026-12-25.)
 
-## In progress: Kanpur + About rewrite (2026-12-21, uncommitted)
+## Done: Kanpur + About rewrite + NCR gap-fill (2026-12-21), live
+
+Committed a5d0a88 (About), fcb58ee (Kanpur), f5ddaea (NCR gap-fill), pushed;
+live sitemap has 89 URLs (checked 2026-12-25).
 
 Owner decisions this session: **Kanpur is served in person** (like NCR and
 Lucknow — but as with NCR, never claim a Kanpur office or street address), and
@@ -427,13 +387,122 @@ Raksa, Dataman, Onistech, Verelios (software/ERP).
 Lucknow, and the local pack runs on proximity. Organic "<service> in Kanpur"
 pages can rank; the map pack will not follow without a Kanpur presence.
 
-Also planned (approved but not started): **5 Delhi NCR gap-fill pages** — CRM,
-ERP and website-redesign for the strongest NCR city, plus free-website-audit
-and get-business-online. Today CRM/ERP/redesign/audit exist **only** as Lucknow
-pages, so a Noida manufacturer searching "ERP software in Noida" hits nothing.
-Deliberately **not** doing 10 pages per NCR city: `docs/seo-keywords.md`'s own
-rule is one page per search intent, and thin city-swapped pages are the doorway
-pattern Google penalises.
+## Next: free tools for traffic (research done 2026-12-25, awaiting owner)
+
+Owner's idea: free tools people search for, to pull traffic and leads. Research in
+**`docs/free-tools-research.md`** (round 2: Keyword Planner on about 2,500 keywords
+incl. 2,290 autocomplete phrasings, Discover on broad seeds, SERP checks for 31
+queries, one Semrush data point). Key findings: (1) a "business document maker"
+(invoice / GST bill / quotation / PO / challan / salary slip formats, 10K-100K
+each, small sites rank) is the best traffic+lead fit; (2) "resize image to X KB"
+tools are huge (up to 1M-10M) and winnable, but the visitors aren't clients;
+(3) amount in words (KD 16 on the Indian-rupees variant), UPI QR and website cost
+calculator confirmed. Round 3 (Ahrefs free tools, 2026-12-25): document formats,
+amount in words, UPI QR and KB-specific resize terms are Easy; website checker is
+Hard; margin calculator is stock-trading intent (dropped). harshitcreates.in is
+DR 36 with only 11 linking sites; top competitors on our best clusters are DR 2-37.
+Semrush: the owner's free account (logged in, 2026-12-25) allows 10 requests a day
+and paywalls bulk analysis. The 7-day trial is the owner's decision.
+- [x] Owner approved Phase 1 (2026-12-25), except the **website cost calculator,
+      deferred**: it conflicts with the no-prices policy. Ask the owner before building it.
+- [x] **Phase 1 built and tested (2026-12-25)**. Owner reviewed it and asked for
+      amount in words to show all three versions at once (done), then approved
+      merge + push (2026-12-25): merged `tools-phase1` into `main` and pushed.
+- [ ] After deploy: resubmit the sitemap in GSC (101 URLs) and request indexing for
+      /tools and the 4 document pages first.
+- [ ] After deploy: check GA4 Realtime/DebugView for `tool_use` / `tool_download`
+      / `tool_cta_click` on the live site (GTM v6 is published). Check the 5 Tool
+      custom dimensions populate after 24-48h.
+- [ ] Owner: scan a printed UPI QR with a real UPI app and pay yourself once.
+- Keyword Planner saved several draft plans on Dec 25; harmless.
+
+### Free tools Phase 1: what was built
+
+All under the separate **`/tools`** route (owner, 2026-12-25): hub at `/tools`, and
+11 tool pages, all prerendered static. Every tool runs client-side, with no server
+function per view (`docs/compute-sanity.md` holds).
+- Documents (one engine, `components/tools/DocumentMaker.js`):
+  `/tools/invoice-format`, `/tools/gst-bill-format`, `/tools/bill-format`,
+  `/tools/quotation-format`.
+  - Live A4 preview, laid out at true A4 width (794px) and scaled to fit, so the
+    preview is the printed page.
+  - Per-line GST rates; CGST+SGST split per rate, or IGST for other-state supply;
+    round off; amount in words; logo (data URL, 400 KB cap); bank/UPI, notes or terms.
+  - Quotation shows "valid till".
+  - Downloads: PDF (print of the sheet only), Excel (.xls HTML with numeric
+    cells), Word (.doc HTML).
+  - Seller/customer/items are saved in localStorage (`hc-tools-doc-v1`) and
+    shared across the 4 pages, so a quotation becomes an invoice by switching tab.
+- `/tools/amount-in-words`:
+  - Shows **three versions at once**, each with its own Copy button (owner,
+    2026-12-25; the old style toggle and the "without Rupees" option are gone):
+    English with lakh and crore, Hindi, and International (million/billion/
+    trillion, `wholeToWordsIntl`).
+  - VBA `RupeesInWords` macro for Excel in the page copy.
+  - Logic in `lib/tools/numberWords.js`.
+- `/tools/resize-image-to-{20,50,100,200}kb` + `/tools/signature-resize`
+  (`ImageResizer.js`):
+  - Binary search on JPEG quality, then downscale if needed.
+  - Optional exact pixels (centre crop) and a minimum KB (scales up to meet it).
+  - Signature mode cleans the paper background to white.
+  - KB limit = 1,000 bytes, so the file passes 1,000- and 1,024-byte checks.
+- `/tools/upi-qr-code-generator` (`UpiQr.js`, `qrcode-generator` 2.0.4, MIT):
+  - NPCI `upi://pay?pa=…&pn=…&am=…&cu=INR&tn=…`; the VPA is left raw on purpose,
+    because some apps fail on `%40`.
+  - Live standee preview, QR PNG, 1200x1700 standee PNG and print.
+  - UPI ID + name are saved in localStorage.
+- Wiring:
+  - Content for all pages: `lib/tools.js`. Shared page layout:
+    `components/tools/ToolPage.js`; each route imports only its own widget
+    (code-split).
+  - `.tl-*` styles at the end of `app/globals.css`, in the site's design language:
+    lime accent, cards, a console-style `~/tools/<slug>` header strip with a
+    "runs in your browser" badge. Outputs are drawn as real objects (A4 sheet,
+    cheque strip, standee).
+  - Print: `printOnly(el)` in `lib/tools/browser.js` copies the sheet or standee
+    under <body> and the print CSS hides everything else; it forces
+    `color-scheme: light`, or Chrome paints the margins #121212.
+  - Schema: `webApplicationSchema` in `lib/schema.js`, with **no offers/price**
+    (`isAccessibleForFree`), publisher = `#business`. Plus breadcrumb + FAQPage.
+    Hub has an ItemList.
+  - Sitemap, `llms.txt` and the footer nav ("Free tools", `NAV_DEFS` in
+    `lib/site.js`, not in the header) all list the tools.
+  - Analytics: `tool_use` {tool, tool_action, variant}, `tool_download` {tool,
+    format, kb}, `tool_cta_click` {tool} (the bridge card, `ToolCtaLink.js`).
+    GTM **version 6 published** (trigger `CE - tool events`, tag `GA4 - tool
+    events`), GA4 custom dimensions Tool / Tool Action / Tool Format / Tool
+    Variant / Tool KB Limit. No key event (owner's call; `tool_cta_click` is
+    the candidate). Details: docs/analytics-setup.md "Free tools".
+  - Bridge cards on the document and amount pages link to `/contact`.
+- Verified (production build, 2026-12-25):
+  - Lint clean.
+  - 101 sitemap URLs, all 200, all static; titles <= 60, descriptions 110-160;
+    no duplicates; 111 internal links, none broken.
+  - Playwright E2E in headless Chrome:
+    - All doc types compute correctly (CGST/SGST, IGST, no-GST bill, round off).
+    - Excel and Word files open in LibreOffice.
+    - PDF prints one clean A4 page.
+    - Resizer lands under 20/50/100/200 KB from a 4.3 MB photo; exact 200x230
+      works; minimum KB works; impossible-size and wrong-file errors show.
+    - Every UPI QR (live, PNG, standee) decodes to the right link.
+    - No mobile overflow at 390px, no console errors.
+  - UI sweep at 1400px and 390px on every tool page (2026-12-25): fixed the
+    GST % dropdown clipping, the supply switch squeezed into a half column,
+    segment controls wrapping one orphan option (now an even grid on phones),
+    the resize stats overflowing, a pale arc at the standee's corners, and tap
+    targets under 30px (remove ×, link buttons, Copy).
+  - Lighthouse mobile, production build, median of 3 (2026-12-25): every tool
+    page Performance 100, LCP 0.75-0.9s, TBT <=14ms, CLS 0, SEO 100, Best
+    Practices 100, Accessibility 100 (after labelling the logo upload input).
+    Pages weigh 296-334 KB (home 473 KB). All static, edge-cached a year, no
+    function or image optimisation per view.
+  - Not tested: scanning a printed QR with a real UPI app and paying (the owner
+    should do this once with their own UPI ID), and Excel/Word on Windows.
+- Canva was not used: everything is drawn in code so the outputs stay editable
+  and local. Possible later use: poster/standee templates.
+
+GSC baseline 2026-12-25 (last 28 days to Dec 23): 36 clicks, 5.33K impressions,
+CTR 0.7%, avg position 24.4, 265 queries.
 
 ## Open issues / ideas
 

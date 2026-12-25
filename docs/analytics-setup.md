@@ -121,3 +121,37 @@ Slide / Hero Variant dimensions; filter on the `hi_` prefix to compare the
 two heroes. Its CTAs are call/WhatsApp: `hero_cta_click` with cta `call` /
 `whatsapp`, plus `generate_lead` with source `hi_home_hero`. No GTM change
 needed.
+
+## Free tools (added 2026-12-25)
+
+The /tools pages (lib/tools.js) report through `trackTool()` in
+`lib/tools/browser.js` and `components/tools/ToolCtaLink.js`:
+
+- `tool_use` {tool, tool_action, variant?}: tool_action is `convert` (amount in
+  words, first input), `copy` (variant en / hi / intl), `start` (document
+  maker, first edit), `upload` (image resizer), `generate` (UPI QR, variant
+  fixed_amount / open_amount). Each fires once per page view, except copy.
+- `tool_download` {tool, format, kb?}: format pdf / excel / word (documents),
+  jpg (+ kb limit, resizers), qr_png / standee_png / print (UPI).
+- `tool_cta_click` {tool}: the "talk to us" card at the end of a tool page
+  (tool = the slug) or the /tools hub (tool = `hub`). This is the step from
+  free tool to enquiry.
+
+`tool` is the page slug (e.g. `gst-bill-format`, `resize-image-to-50kb`).
+
+GTM (version 6, published 2026-12-25): `DLV - tool / tool_action / format /
+kb / variant`; trigger `CE - tool events` (Custom Event, regex
+`^tool_(use|download|cta_click)$`); tag `GA4 - tool events` (event name
+`{{Event}}`, params tool, tool_action, format, kb, variant), a copy of
+`GA4 - hero events` on the same Google tag.
+
+GA4 custom dimensions (event scope, created 2026-12-25): Tool (`tool`),
+Tool Action (`tool_action`), Tool Format (`format`), Tool Variant
+(`variant`), Tool KB Limit (`kb`). None of the tool events is a key event;
+`tool_cta_click` is the candidate if the owner wants one.
+
+Reading it: Explore > Free form, rows = Tool, columns = Event name, values =
+event count, filter event name matches `tool_`. Which tools bring people
+(page views on /tools/*), which get used (tool_use), which deliver
+(tool_download) and which lead to an enquiry (tool_cta_click, then
+generate_lead in the same session).

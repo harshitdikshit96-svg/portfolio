@@ -3,6 +3,7 @@ import { ALL_LANDINGS } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
 import { HI_PAGES } from "@/lib/hindi";
 import { languageAlternates } from "@/lib/hindiPairs";
+import { TOOLS } from "@/lib/tools";
 
 /**
  * Sitemap. Every entry is derived from the same data the routes render
@@ -67,6 +68,12 @@ const hindiRoutes = [
   })),
 ];
 
+// Free tools (lib/tools.js): the hub and one page per tool.
+const toolRoutes = [
+  { path: "/tools", priority: 0.8, changeFrequency: "monthly" },
+  ...TOOLS.map((t) => ({ path: `/tools/${t.slug}`, priority: 0.7, changeFrequency: "monthly" })),
+];
+
 /**
  * No `lastModified` on anything but posts. Stamping every route with
  * `new Date()` on each build claims the content changed on every deploy;
@@ -74,7 +81,7 @@ const hindiRoutes = [
  * none, because the crawler stops believing the signal.
  */
 export default function sitemap() {
-  return [...CORE_ROUTES, ...landingRoutes, ...caseStudyRoutes, ...postRoutes, ...hindiRoutes].map(
+  return [...CORE_ROUTES, ...landingRoutes, ...caseStudyRoutes, ...postRoutes, ...hindiRoutes, ...toolRoutes].map(
     ({ path, priority, changeFrequency, lastModified }) => {
       // hreflang alternates for pages with a Hindi/English twin, listed on
       // both sides as Google asks (lib/hindiPairs.js). "/" is stored as "".

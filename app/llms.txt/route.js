@@ -2,6 +2,7 @@ import { SITE_URL, SOCIAL, LIVE_PROJECTS, TEMPLATE_PROJECTS } from "@/lib/data";
 import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES, KANPUR_CITIES } from "@/lib/landings";
 import { POSTS } from "@/lib/blog";
 import { HI_HOME, HI_PAGES } from "@/lib/hindi";
+import { TOOLS } from "@/lib/tools";
 
 /**
  * /llms.txt — a plain-Markdown map of the site for AI assistants and answer
@@ -43,6 +44,10 @@ export function GET() {
     "## हिंदी पेज (Hindi pages)",
     line("/hi", "हिंदी होमपेज", HI_HOME.metaDescription),
     ...HI_PAGES.map((p) => line(`/hi/${p.slug}`, p.h1, p.metaDescription)),
+    "",
+    "## Free tools (run in the browser, no sign-up)",
+    line("/tools", "All free tools", "invoice, bill and quotation formats, amount in words, UPI QR codes, image resizers"),
+    ...TOOLS.map((t) => line(`/tools/${t.slug}`, t.h1, t.metaDescription)),
     "",
     "## Case studies",
     ...[...LIVE_PROJECTS, ...TEMPLATE_PROJECTS].map((p) => line(`/work/${p.slug}`, p.name, p.tagline)),
