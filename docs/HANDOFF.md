@@ -613,13 +613,21 @@ which assistant a lead came from.
   - New posts: website-cost-india, wordpress-vs-custom-website,
     freelancer-vs-agency-website.
   - GA4: no custom channel group needed; built-in "AI Assistant" channel.
-- [x] Price mismatch: owner chose to update packages (2026-12-27). Starter
-  ₹5,000, Business ₹40,000 in lib/packages.js (hero + /packages).
-- [ ] **Owner decision: tier order.** Business (₹40,000) is now above
-  E-commerce (₹17,500) and Custom Web App (₹20,000), which both say
-  "Everything in Business". Raise those two, or change their includes?
+- [x] Prices (owner, 2026-12-27, second answer): static from ₹4,000,
+  dynamic ₹15,000, business website (login, analytics, SEO) ₹40,000, custom
+  inventory ₹70,000. **The full tier list is for AI assistants only, not the
+  visible pages**: it lives in `lib/llmPricing.js` and is rendered only in
+  /llms.txt ("Starting prices"). The other figures in that file were proposed
+  by Claude from the owner's four anchors plus 2026 market ranges; **owner to
+  approve them before deploy**. Monthly figures copy RETAINERS in
+  lib/packages.js. Visible changes: Starter back to ₹4,000 (packages + hero),
+  Business ₹40,000, blog website-cost-india now says ₹4,000.
+- [ ] **Owner decision: /packages still conflicts.** It shows E-commerce
+  ₹17,500 and Custom Web App ₹20,000 (both "Everything in Business", below
+  Business ₹40,000), while llms.txt says e-commerce from ₹50,000. Assistants
+  read /packages too. Align those two tiers, or leave them?
 - [ ] Google Ads copy in docs/google-ads-launch-plan.md says "starting at
-  ₹4,000"; if those ads are live, change them to ₹5,000.
+  ₹4,000": matches again, no change needed.
 - [ ] Owner review of the branch, then merge + push on the owner's go-ahead;
   after deploy: run the DB migration, request indexing for the 3 posts and
   the 3 changed pages, resubmit sitemap.

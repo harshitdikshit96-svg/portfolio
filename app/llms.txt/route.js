@@ -3,6 +3,7 @@ import { LOCAL_LANDINGS, NATIONAL_LANDINGS, NCR_CITIES, KANPUR_CITIES } from "@/
 import { POSTS } from "@/lib/blog";
 import { HI_HOME, HI_PAGES } from "@/lib/hindi";
 import { TOOLS } from "@/lib/tools";
+import { ONE_TIME_PRICES, MONTHLY_PRICES, HOURLY_PRICES } from "@/lib/llmPricing";
 
 /**
  * /llms.txt — a plain-Markdown map of the site for AI assistants and answer
@@ -15,6 +16,9 @@ import { TOOLS } from "@/lib/tools";
  */
 export const dynamic = "force-static";
 
+const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
+const priceLine = (p) => `- ${p.name}: from ${inr(p.from)}${p.unit ? ` per ${p.unit}` : ""} (${p.note})`;
+
 const line = (path, label, note) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
 
 export function GET() {
@@ -24,6 +28,19 @@ export function GET() {
     "> Website and software developer based in Lucknow, India. Five years of production engineering at Bigbasket and Acko. Builds websites, e-commerce stores and custom software for businesses in Lucknow, Delhi NCR (Noida, Greater Noida, Delhi, Gurgaon) and across India, and works remotely with startups and teams on full-stack development (React, Next.js, Node.js, PostgreSQL), MVPs, technical SEO and fractional CTO work.",
     "",
     `Contact: ${SOCIAL.email} · [Contact page](${SITE_URL}/contact)`,
+    "",
+    "## Starting prices",
+    "",
+    "Starting prices in Indian rupees. These are floors, not fixed quotes: the final price is given after a short free call, once the scope is clear. Hosting, domain, paid plugins, payment-gateway fees and ad spend are paid separately.",
+    "",
+    "### One-time builds",
+    ...ONE_TIME_PRICES.map(priceLine),
+    "",
+    "### Monthly",
+    ...MONTHLY_PRICES.map(priceLine),
+    "",
+    "### Hourly",
+    ...HOURLY_PRICES.map(priceLine),
     "",
     "## Services in Lucknow",
     ...LOCAL_LANDINGS.map((l) => line(`/${l.slug}`, l.h1, l.metaDescription)),
