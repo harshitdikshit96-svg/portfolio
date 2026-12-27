@@ -6,7 +6,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-27 (free tools Phase 2 built and tested on branch `tools-phase2`, not pushed)
+Last updated: 2026-12-27 (free tools Phase 2 live; sitemap resubmitted; 11 new pages queued for indexing)
 
 ## Accounts and access
 
@@ -506,10 +506,8 @@ function per view (`docs/compute-sanity.md` holds).
 - Canva was not used: everything is drawn in code so the outputs stay editable
   and local. Possible later use: poster/standee templates.
 
-### Free tools Phase 2 (2026-12-27): built and tested, branch `tools-phase2`, NOT pushed
+### Free tools Phase 2 (2026-12-27): LIVE (main cbd0717, pushed on owner's go-ahead)
 
-Owner asked to start Phase 2 (2026-12-27). Committed on local branch `tools-phase2`;
-**not merged or pushed**. Push only when the owner asks (ground rule).
 18 new static pages, 29 tools in all; sitemap 101 -> 119 URLs.
 - Document engine (`DocumentMaker.js`, now 10 types with per-type labels,
   extra fields, column names and footers): `cash-memo-format`,
@@ -560,10 +558,26 @@ Owner asked to start Phase 2 (2026-12-27). Committed on local branch `tools-phas
   pass; UI sweep at 1400/390px: no overflow, no console errors; sitecheck: 119
   URLs, titles/descriptions in range, no duplicates, 129 internal links none
   broken; Lighthouse mobile median of 3 on 5 new pages: 100/100/100/100.
-- [ ] Owner reviews locally (`tools-phase2`), then merge + push on their go-ahead.
-- [ ] After deploy: resubmit sitemap (119), request indexing (rent receipt,
-      salary slip, GST calculator, purchase order, delivery challan first),
-      plus the 5 Phase 1 resize pages still waiting for a request.
+- [x] Merged + pushed 2026-12-27; live, sitemap serves 119 URLs.
+- [x] GSC 2026-12-27: sitemap resubmitted. The 5 Phase 1 pages that were
+      waiting (resize 20/50/100/200 KB, signature-resize) were already
+      indexed, so no request needed. Indexing requested for 11 new pages:
+      rent receipt, salary slip, GST calculator, purchase order, delivery
+      challan, passport photo, Google review QR, payment receipt, letterhead,
+      cash memo, fee receipt. Quota hit after that.
+- [ ] Request indexing for the remaining 7 (hotel, taxi, transport bills,
+      money and donation receipts, SSC and RRB signature) on 2026-12-28 or
+      later, or let the sitemap pick them up.
+- Analytics check 2026-12-27: `tool_use` verified on the live site reaching
+  GA4 (`ep.tool`, `ep.tool_action` set; the owner's browser is tagged
+  `tt=internal` so it's filtered from reports). No tool events in GA4
+  reports yet: GTM v6 went live 2026-12-25 and reports lag 24-48 h.
+  Re-check Events > tool_use around 2026-12-29.
+- GA4 last 28 days (Nov 29-Dec 26): 119 users, 301 page views, 3 key events
+  (generate_lead); /tools hub 9 views. Last 7 days 43 users (+23%).
+- GSC last 28 days to Dec 25: 36 clicks, 5.19K impressions, CTR 0.7%, avg
+  position 23.6. Tool pages, last 7 days: 18 impressions, 0 clicks
+  (gst-bill-format 12, upi-qr 3, invoice 2, resize-20kb 1).
 - Not tested: Excel/Word in Microsoft Office on Windows; printing on a real
   printer (PDF output checked).
 
