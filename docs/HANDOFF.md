@@ -613,9 +613,13 @@ which assistant a lead came from.
   - New posts: website-cost-india, wordpress-vs-custom-website,
     freelancer-vs-agency-website.
   - GA4: no custom channel group needed; built-in "AI Assistant" channel.
-- [ ] **Owner decision: price mismatch.** Cost guide says from ₹5,000 /
-  ₹40,000; lib/packages.js (hero + /packages) still says Starter ₹4,000,
-  Business ₹9,000. Update packages, or reword the guide?
+- [x] Price mismatch: owner chose to update packages (2026-12-27). Starter
+  ₹5,000, Business ₹40,000 in lib/packages.js (hero + /packages).
+- [ ] **Owner decision: tier order.** Business (₹40,000) is now above
+  E-commerce (₹17,500) and Custom Web App (₹20,000), which both say
+  "Everything in Business". Raise those two, or change their includes?
+- [ ] Google Ads copy in docs/google-ads-launch-plan.md says "starting at
+  ₹4,000"; if those ads are live, change them to ₹5,000.
 - [ ] Owner review of the branch, then merge + push on the owner's go-ahead;
   after deploy: run the DB migration, request indexing for the 3 posts and
   the 3 changed pages, resubmit sitemap.

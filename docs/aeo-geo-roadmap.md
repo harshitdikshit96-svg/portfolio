@@ -153,8 +153,8 @@ and every firm it named has 100+ Google reviews.
       add a steps list and a table.
 - [x] Done 2026-12-27: /blog/website-cost-india with the owner's figures
       (static from ₹5,000; business website with login, analytics, SEO from
-      ₹40,000). **Mismatch to resolve:** lib/packages.js still says Starter
-      ₹4,000 and Business ₹9,000 (shown on /packages and in the hero).
+      ₹40,000). lib/packages.js updated to match (Starter ₹5,000, Business
+      ₹40,000).
 - [ ] ~~**Cost pages.**~~ ChatGPT invents its own Lucknow price ranges. A
       "How much does a website cost in Lucknow / India in 2027" guide with
       our published starting prices and what changes the price would give
