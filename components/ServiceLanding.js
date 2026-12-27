@@ -140,6 +140,22 @@ export default function ServiceLanding({ landing }) {
       <p style={{ fontSize: 17.5, lineHeight: 1.75, color: colors.textDim, maxWidth: 660, margin: "0 0 28px" }}>
         {landing.lede}
       </p>
+      {/* Visible "updated" date, only on pages whose content really changed
+          (set `updated` by hand when you edit the copy, never on deploy).
+          Answer engines favour pages that show they are current. */}
+      {landing.updated && (
+        <p style={{ fontSize: 13.5, color: colors.textFaintest, margin: "-14px 0 24px" }}>
+          Updated{" "}
+          <time dateTime={landing.updated}>
+            {new Date(`${landing.updated}T00:00:00Z`).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>
+        </p>
+      )}
 
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 20 }}>
         {/* Call and WhatsApp lead the row on purpose. A visitor arriving
@@ -210,14 +226,58 @@ export default function ServiceLanding({ landing }) {
               {para}
             </p>
           ))}
-          {section.bullets && (
-            <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
-              {section.bullets.map((b) => (
-                <li key={b} style={{ fontSize: 15.5, lineHeight: 1.7, color: colors.textDimmer }}>
-                  {b}
-                </li>
-              ))}
-            </ul>
+          {section.bullets &&
+            (() => {
+              // `ordered: true` for real step-by-step sequences: a numbered
+              // list is what answer engines lift as "steps".
+              const List = section.ordered ? "ol" : "ul";
+              return (
+                <List style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 8 }}>
+                  {section.bullets.map((b) => (
+                    <li key={b} style={{ fontSize: 15.5, lineHeight: 1.7, color: colors.textDimmer }}>
+                      {b}
+                    </li>
+                  ))}
+                </List>
+              );
+            })()}
+          {/* Optional comparison table ({ caption, columns, rows }). Plain
+              HTML table so crawlers and AI answers can read it as data. */}
+          {section.table && (
+            <div className="lp-table-wrap">
+              <table className="lp-table">
+                {section.table.caption && <caption>{section.table.caption}</caption>}
+                <thead>
+                  <tr>
+                    {section.table.columns.map((c) => (
+                      <th key={c} scope="col">
+                        {c}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row) => (
+                    <tr key={row[0]}>
+                      {row.map((cell, i) =>
+                        i === 0 ? (
+                          <th key={i} scope="row">
+                            {cell}
+                          </th>
+                        ) : (
+                          <td key={i}>{cell}</td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          {section.footnote && (
+            <p style={{ fontSize: 13.5, lineHeight: 1.7, color: colors.textFaintest, margin: "12px 0 0" }}>
+              {section.footnote}
+            </p>
           )}
         </div>
       ))}

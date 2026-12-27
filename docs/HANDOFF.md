@@ -6,7 +6,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-27 (free tools Phase 2 live; sitemap resubmitted; 11 new pages queued for indexing)
+Last updated: 2026-12-27 (AEO/GEO Step 0 + Step 2 built on branch `aeo-geo`, not pushed; owner kit in docs/aeo-geo-kit.md)
 
 ## Accounts and access
 
@@ -580,6 +580,49 @@ function per view (`docs/compute-sanity.md` holds).
   (gst-bill-format 12, upi-qr 3, invoice 2, resize-20kb 1).
 - Not tested: Excel/Word in Microsoft Office on Windows; printing on a real
   printer (PDF output checked).
+
+## Next: AEO / GEO (AI assistant visibility), 2026-12-27
+
+Owner: most leads now come from ChatGPT, Claude and other assistants. Research,
+live tests, scorecard (46/100) and roadmap: **`docs/aeo-geo-roadmap.md`**
+(committed on branch `aeo-geo`).
+Short version: crawlers, schema and branded answers are fine (ChatGPT
+describes us accurately by name); unbranded questions ("website developer in
+Lucknow", domain recovery, freelance Next.js MVP) name us 0 of 3 times. The
+gaps are Google reviews (6 vs 100-220 for every firm named), off-site
+mentions, and plain "freelance developer for MVPs" wording. Nothing yet records
+which assistant a lead came from.
+- Owner answered 2026-12-27: (1) yes, build Step 0; (2) review drive yes;
+  (3) Clutch: unsure, asked for a SWOT (in the kit, §8); (4) cost guide OK
+  with figures: static site from ₹5,000, business website with login,
+  analytics, SEO from ₹40,000; (5) "work on all, one by one".
+- [x] **Built on branch `aeo-geo` (2026-12-27), committed locally, NOT pushed**
+  (owner rule). Lint clean, production build OK, sitecheck 122 URLs in range,
+  no duplicates, 132 internal links none broken; Playwright: attribution
+  captured (ChatGPT referrer + utm kept, email param dropped, first touch not
+  overwritten), form posts foundVia/referrer/landingPage, no overflow at
+  1400/390, no console errors.
+  - Lead attribution: "How did you find us?" + first referrer/landing on
+    contact leads, shown in /admin. **Owner must run the migration** in
+    docs/admin-panel-setup.md (3 ALTER TABLE lines) after deploy; until then
+    details fold into `source`.
+  - Pages: hire/MVP ledes say "freelance … developer" first + tables;
+    recovery page answer-first with expiry-timeline and situation tables and
+    a 24-hour list; /about facts line; `updated` dates; section `table`,
+    `ordered`, `footnote` support in ServiceLanding.
+  - New posts: website-cost-india, wordpress-vs-custom-website,
+    freelancer-vs-agency-website.
+  - GA4: no custom channel group needed; built-in "AI Assistant" channel.
+- [ ] **Owner decision: price mismatch.** Cost guide says from ₹5,000 /
+  ₹40,000; lib/packages.js (hero + /packages) still says Starter ₹4,000,
+  Business ₹9,000. Update packages, or reword the guide?
+- [ ] Owner review of the branch, then merge + push on the owner's go-ahead;
+  after deploy: run the DB migration, request indexing for the 3 posts and
+  the 3 changed pages, resubmit sitemap.
+- [ ] Owner-led items, drafts in **docs/aeo-geo-kit.md**: review drive
+  (EN/HI messages), GBP service one-liners, LinkedIn posts, YouTube scripts,
+  footer-credit ask, Clutch decision.
+- [ ] Monthly prompt panel; first re-score March 2027.
 
 GSC baseline 2026-12-25 (last 28 days to Dec 23): 36 clicks, 5.33K impressions,
 CTR 0.7%, avg position 24.4, 265 queries.

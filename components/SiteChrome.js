@@ -1,6 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { captureFirstTouch } from "@/lib/attribution";
 import { usePathname } from "next/navigation";
 import { colors } from "@/lib/colors";
 import Nav from "@/components/Nav";
@@ -24,6 +25,11 @@ export default function SiteChrome({ children, footer }) {
   useLayoutEffect(() => {
     if (pathname !== firstPath.current) document.documentElement.dataset.navigated = "1";
   }, [pathname]);
+  // Remember where this visitor first came from (AI assistant, search,
+  // referral) so a later contact-form lead carries it. Once per load.
+  useEffect(() => {
+    captureFirstTouch();
+  }, []);
   // <html lang> follows the page: "hi" under /hi (set before first paint by
   // app/hi/layout.js on a direct visit), "en" everywhere else.
   useLayoutEffect(() => {

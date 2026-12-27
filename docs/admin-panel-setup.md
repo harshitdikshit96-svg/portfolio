@@ -85,6 +85,22 @@ Neon is the direct successor and what these instructions assume.
    address at all. `source` records the page path the form was submitted
    from, so paid-landing enquiries can be separated from organic ones.
 
+   **Migration 2026-12-27 (lead attribution).** Run once on an existing
+   database (safe to re-run):
+
+   ```sql
+   ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS found_via TEXT;
+   ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS referrer TEXT;
+   ALTER TABLE contact_requests ADD COLUMN IF NOT EXISTS landing_page TEXT;
+   ```
+
+   `found_via` is the visitor's answer to "How did you find us?" (ChatGPT,
+   Claude, Google search…, see `lib/attribution.js`); `referrer` and
+   `landing_page` are the first external referrer and first page of the
+   visit, kept in the browser for 30 days. Until this runs, the site still
+   saves every lead and folds the same details into `source`
+   ("/contact | via ChatGPT | ref https://chatgpt.com | landed /?utm_source=chatgpt.com").
+
 ### 2. Set the two auth env vars
 
 Project → **Settings** → **Environment Variables**:

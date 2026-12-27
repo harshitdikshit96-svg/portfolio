@@ -6,9 +6,10 @@ import { colors } from "@/lib/colors";
 import { SERVICES } from "@/lib/services";
 import { WHATSAPP_URL, CALENDLY_URL } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
+import { FOUND_VIA_OPTIONS, readFirstTouch } from "@/lib/attribution";
 import { validateName, validatePhone, validateEmailOptional, validateMessage } from "@/lib/validation";
 
-const initialForm = { name: "", phone: "", email: "", service: SERVICES[0].title, message: "" };
+const initialForm = { name: "", phone: "", email: "", service: SERVICES[0].title, message: "", foundVia: "" };
 
 // Phone is required and email is optional — the reverse of what this form
 // used to ask for. The Lucknow business census behind our market research
@@ -45,7 +46,10 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: pathname }),
+        body: (() => {
+          const touch = readFirstTouch();
+          return JSON.stringify({ ...form, source: pathname, referrer: touch.referrer, landingPage: touch.landing });
+        })(),
       });
       const data = await res.json().catch(() => ({}));
 
@@ -136,6 +140,22 @@ export default function ContactForm() {
           </option>
         ))}
         <option value="Something else">Something else</option>
+      </select>
+      {/* Optional, and last before the message, so it never stands between
+          a visitor and the send button. Tells us which AI assistant (or
+          anything else) sent the lead: see lib/attribution.js. */}
+      <select
+        className="contact-field"
+        aria-label="How did you find us? (optional)"
+        value={form.foundVia}
+        onChange={update("foundVia")}
+      >
+        <option value="">How did you find us? (optional)</option>
+        {FOUND_VIA_OPTIONS.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
       </select>
       <textarea
         required
