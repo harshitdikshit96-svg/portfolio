@@ -6,7 +6,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-25 (free tools Phase 1 live under /tools; GTM v6 + GA4 dimensions for tool events)
+Last updated: 2026-12-27 (free tools Phase 2 built and tested on branch `tools-phase2`, not pushed)
 
 ## Accounts and access
 
@@ -505,6 +505,67 @@ function per view (`docs/compute-sanity.md` holds).
   - Not tested: Excel/Word downloads in Microsoft Office on Windows.
 - Canva was not used: everything is drawn in code so the outputs stay editable
   and local. Possible later use: poster/standee templates.
+
+### Free tools Phase 2 (2026-12-27): built and tested, branch `tools-phase2`, NOT pushed
+
+Owner asked to start Phase 2 (2026-12-27). Committed on local branch `tools-phase2`;
+**not merged or pushed**. Push only when the owner asks (ground rule).
+18 new static pages, 29 tools in all; sitemap 101 -> 119 URLs.
+- Document engine (`DocumentMaker.js`, now 10 types with per-type labels,
+  extra fields, column names and footers): `cash-memo-format`,
+  `purchase-order-format`, `delivery-challan-format` (rates optional: leave
+  them blank and the money columns go; receiver's signature),
+  `hotel-bill-format`, `taxi-bill-format`, `transport-bill-format`. The
+  "Make this a" switcher is now a row of chip links to all 10.
+  `bill-format` no longer claims "cash memo" (it has its own page now).
+- Receipts (`ReceiptMaker.js`, new): `payment-`, `money-`, `rent-`, `fee-`,
+  `donation-receipt-format`. Rent makes one receipt per month (FY default,
+  up to 24, two per printed page, Feb clamps to its last day), landlord PAN
+  and a revenue stamp box. Fee has fee heads. Donation has 80G reg. no. and
+  donor PAN. Hints from the figures: rent over ₹1 lakh a year without PAN,
+  cash over ₹5,000 (stamp), cash donation over ₹2,000 (no 80G).
+- `salary-slip-format` (`SalarySlip.js`): earnings and deductions side by
+  side, optional pro-rating for unpaid days. Computes **no** PF/ESI/PT/TDS on
+  purpose (depends on wage, state, registrations).
+- `letterhead-format` (`Letterhead.js`): 3 layouts, 6 ink colours, optional
+  letter; full-A4 sheet so the footer prints at the foot.
+- `gst-calculator` (`GstCalculator.js`): add or remove GST, CGST/SGST or
+  IGST, formula shown. Copy states the 22 Sep 2025 slabs (5/18/40, 3% gold).
+- `google-review-qr-code` (`ReviewQr.js`): Business Profile review link or a
+  Place ID (-> writereview link) as a standee; no Google logo on purpose.
+- `passport-size-photo-maker` (`PassportPhoto.js`): drag/zoom crop to 35x45 mm,
+  2x2 in or 20x25 mm at 300 dpi; 6x4 lab sheet (8) and A4 sheet (30); the A4
+  print uses a margin-0 named page (`@page tl-photos`) so photos print at true
+  size (verified: image is 300 ppi in the PDF). No background removal (owner
+  can ask; it needs an ML model).
+- `ssc-signature-resize` (10-20 KB) and `rrb-signature-resize` (30-49 KB,
+  min 140x60 px): presets on `ImageResizer` (new `minKb` prop). Specs come from
+  coaching-site summaries of the 2026 notices (official PDFs not readable);
+  both pages say "at the time of writing" and tell people to check the notice.
+  SSC/RRB photos are now captured live, so no photo pages. **PAN photo/signature
+  page dropped**: the upload spec couldn't be confirmed (NSDL site unreachable,
+  one source says PDF only).
+- Shared code moved out of DocumentMaker: `components/tools/paper.js`
+  (ScaledPaper, Field, dates, `wordBlob`), `lib/tools/qr.js` (QR drawing).
+- Hub groups: Bills/quotations/GST, Receipts/payslips/letters, Hotel/taxi/
+  transport bills, For your shop, Forms & uploads.
+- Analytics: same three events, no GTM/GA4 change needed. New values are
+  listed in docs/analytics-setup.md "Free tools".
+- Verified (production build, 2026-12-27): lint clean; all 30 tool routes
+  static; Playwright E2E for every new tool (totals, words, extras on sheet and
+  in Excel, rent run of 12 with numbering and dates, hints, salary pro-rating,
+  GST maths incl. reverse and IGST, review QR decodes for link and Place ID,
+  passport sheet sizes 413x531 / 1800x1200 / 2480x3508, SSC 19.9 KB, RRB
+  37.4 KB, PDFs print on the expected page counts); Phase 1 suites re-run, all
+  pass; UI sweep at 1400/390px: no overflow, no console errors; sitecheck: 119
+  URLs, titles/descriptions in range, no duplicates, 129 internal links none
+  broken; Lighthouse mobile median of 3 on 5 new pages: 100/100/100/100.
+- [ ] Owner reviews locally (`tools-phase2`), then merge + push on their go-ahead.
+- [ ] After deploy: resubmit sitemap (119), request indexing (rent receipt,
+      salary slip, GST calculator, purchase order, delivery challan first),
+      plus the 5 Phase 1 resize pages still waiting for a request.
+- Not tested: Excel/Word in Microsoft Office on Windows; printing on a real
+  printer (PDF output checked).
 
 GSC baseline 2026-12-25 (last 28 days to Dec 23): 36 clicks, 5.33K impressions,
 CTR 0.7%, avg position 24.4, 265 queries.

@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import qrcode from "qrcode-generator";
 import { downloadBlob, printOnly, trackTool } from "@/lib/tools/browser";
 import { formatINR } from "@/lib/tools/numberWords";
+import { cssFont, drawQr, makeQr, wrap } from "@/lib/tools/qr";
 
 // A UPI QR is just the standard NPCI deep link drawn as a QR:
 //   upi://pay?pa=<vpa>&pn=<name>&am=<amount>&cu=INR&tn=<note>
@@ -20,48 +20,6 @@ export function upiUri({ vpa, name, amount, note }) {
   p.push("cu=INR");
   if (note.trim()) p.push(`tn=${encodeURIComponent(note.trim().slice(0, 50))}`);
   return `upi://pay?${p.join("&")}`;
-}
-
-function makeQr(text) {
-  const qr = qrcode(0, "M");
-  qr.addData(text, "Byte");
-  qr.make();
-  return qr;
-}
-
-function drawQr(canvas, qr, scale = 8, quiet = 4) {
-  const n = qr.getModuleCount();
-  const size = (n + quiet * 2) * scale;
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fff";
-  ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = "#0B0F06";
-  for (let r = 0; r < n; r++)
-    for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
-}
-
-function cssFont(varName, fallback) {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  return v || fallback;
-}
-
-// Wraps text onto at most `maxLines` lines that fit `maxWidth`.
-function wrap(ctx, text, maxWidth, maxLines) {
-  const words = text.split(/\s+/);
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w;
-    if (ctx.measureText(test).width <= maxWidth || !line) line = test;
-    else {
-      lines.push(line);
-      line = w;
-    }
-  }
-  if (line) lines.push(line);
-  return lines.slice(0, maxLines);
 }
 
 export default function UpiQr() {

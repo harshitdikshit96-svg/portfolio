@@ -183,11 +183,13 @@ async function fitUnder(img, { maxBytes, minBytes, width, height, clean }) {
   throw new Error("This image couldn't be brought under the limit. Try a higher limit.");
 }
 
-export default function ImageResizer({ targetKb = 50, signature = false, toolSlug }) {
+// minKb: some forms set a floor as well as a ceiling (RRB: 30-49 KB for the
+// signature), so an exam page can start with both filled in.
+export default function ImageResizer({ targetKb = 50, minKb: minKbDefault = "", signature = false, toolSlug }) {
   const [file, setFile] = useState(null);
   const [source, setSource] = useState(null); // { img, url }
   const [limit, setLimit] = useState(String(targetKb));
-  const [minKb, setMinKb] = useState("");
+  const [minKb, setMinKb] = useState(String(minKbDefault));
   const [width, setWidth] = useState("");
   const [height, setHeight] = useState("");
   const [clean, setClean] = useState(signature);

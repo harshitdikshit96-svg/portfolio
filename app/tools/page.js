@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/data";
 export const metadata = pageMetadata({
   title: "Free Tools for Indian Businesses",
   description:
-    "Free invoice, GST bill and quotation formats, amount in words, UPI QR codes and image resizers for online forms. No sign-up, and nothing leaves your device.",
+    "Free invoice, GST bill, receipt and salary slip formats, a GST calculator, UPI and Google review QR codes, and photo tools for forms. Nothing is uploaded.",
   path: "/tools",
 });
 
@@ -48,8 +48,8 @@ export default function ToolsHub() {
         Free tools for the paperwork every business does
       </h1>
       <p style={{ fontSize: 17.5, lineHeight: 1.75, color: colors.textDim, maxWidth: 680, margin: "0 0 36px" }}>
-        Bills, quotations, amounts in words, a QR for your counter, a photo that finally fits the form. Small jobs that eat
-        an hour, done in a minute. We build software for businesses; these are the pieces we could give away.
+        Bills, receipts, payslips, the GST on a price, a QR for your counter, a photo that finally fits the form. Small jobs
+        that eat an hour, done in a minute. We build software for businesses; these are the pieces we could give away.
       </p>
 
       <ul

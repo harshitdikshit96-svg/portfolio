@@ -155,3 +155,15 @@ event count, filter event name matches `tool_`. Which tools bring people
 (page views on /tools/*), which get used (tool_use), which deliver
 (tool_download) and which lead to an enquiry (tool_cta_click, then
 generate_lead in the same session).
+
+Phase 2 (2026-12-27) uses the same three events; new values only:
+- tool_action `calculate` (GST calculator, first change), `copy` with variant
+  `add` / `remove` (GST breakup), `upload` (passport photo), `generate` with
+  variant `link` / `place_id` (Google review QR), `start` (receipts, salary
+  slip, letterhead, new document types).
+- tool_download format `sheet_6x4` / `sheet_a4` / `single` / `print` with
+  variant = photo size (`in` / `us` / `stamp`) for the passport maker;
+  `pdf` / `word` with variant `letter` / `blank` for the letterhead;
+  `qr_png` / `standee_png` / `print` for the review QR.
+No GTM or GA4 change was needed: the trigger matches by event name and the
+dimensions already exist.

@@ -4,16 +4,31 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { amountToWords, formatINR } from "@/lib/tools/numberWords";
 import { downloadBlob, printOnly, trackTool } from "@/lib/tools/browser";
+import { Field, ScaledPaper, WORD_CSS, addDays, esc, num, prettyDate, todayISO } from "@/components/tools/paper";
 
-// One engine, four pages. The draft (your business, the customer, the items)
-// is shared across them through localStorage, so a quotation can become an
-// invoice by switching page. The title and number follow the page.
+// One engine, many pages. The draft (your business, the other party, the
+// items) is shared across them through localStorage, so a quotation can
+// become an invoice, or a purchase order a challan, by switching page. The
+// title, number and labels follow the page.
+//
+// Per-type options:
+//   gst           show GST columns from the start (otherwise only once a line has GST)
+//   numberLabel   label for the document number
+//   partyLabel    heading for the other party (customer, vendor, consignee…)
+//   validity      quotation-style "valid for N days"
+//   rateOptional  a challan can list goods without prices; money columns hide
+//   receiverSign  adds a receiver's signature box (challan, transport)
+//   extra         extra detail fields shown under the party on the page
+//   cols          column labels
+//   firstItem     the starter line for a fresh draft
+//   notesLabel / notesPlaceholder / footer
 const TYPES = {
   invoice: {
     slug: "invoice-format",
     label: "Invoice",
     title: "Tax Invoice",
     prefix: "INV-",
+    numberLabel: "Invoice no.",
     partyLabel: "Bill to",
     gst: true,
   },
@@ -22,6 +37,7 @@ const TYPES = {
     label: "GST bill",
     title: "Tax Invoice",
     prefix: "GST-",
+    numberLabel: "Invoice no.",
     partyLabel: "Bill to",
     gst: true,
   },
@@ -30,18 +46,143 @@ const TYPES = {
     label: "Simple bill",
     title: "Bill",
     prefix: "",
+    numberLabel: "Bill no.",
     partyLabel: "Customer",
     gst: false,
+  },
+  "cash-memo": {
+    slug: "cash-memo-format",
+    label: "Cash memo",
+    title: "Cash Memo",
+    prefix: "CM-",
+    numberLabel: "Memo no.",
+    partyLabel: "Customer (M/s)",
+    gst: false,
+    footer: "Goods once sold will not be taken back.",
   },
   quotation: {
     slug: "quotation-format",
     label: "Quotation",
     title: "Quotation",
     prefix: "QT-",
+    numberLabel: "Quotation no.",
     partyLabel: "Quotation for",
     gst: true,
+    validity: true,
+    notesLabel: "Terms",
+    notesPlaceholder: "50% advance, balance on delivery. Delivery in 7 days.",
+    footer: "This is a quotation, not a tax invoice.",
+  },
+  "purchase-order": {
+    slug: "purchase-order-format",
+    label: "Purchase order",
+    title: "Purchase Order",
+    prefix: "PO-",
+    numberLabel: "PO no.",
+    partyLabel: "Vendor",
+    partyName: "Vendor name",
+    gst: true,
+    extra: [
+      { k: "deliveryBy", label: "Deliver by", type: "date" },
+      { k: "deliverTo", label: "Deliver to", placeholder: "Godown or site address, if not yours" },
+      { k: "paymentTerms", label: "Payment terms", placeholder: "30 days from invoice" },
+    ],
+    notesLabel: "Terms",
+    notesPlaceholder: "Please quote this PO number on your invoice. Goods must match the approved sample.",
+    footer: "Please supply the items above on these terms and quote the PO number on your invoice.",
+  },
+  "delivery-challan": {
+    slug: "delivery-challan-format",
+    label: "Delivery challan",
+    title: "Delivery Challan",
+    prefix: "DC-",
+    numberLabel: "Challan no.",
+    partyLabel: "Consignee",
+    partyName: "Consignee name",
+    gst: false,
+    rateOptional: true,
+    receiverSign: true,
+    extra: [
+      { k: "reason", label: "Reason for sending", placeholder: "Supply on approval / job work / sale" },
+      { k: "vehicle", label: "Vehicle no.", placeholder: "UP32 AB 1234" },
+      { k: "ewayBill", label: "E-way bill no. (if any)", placeholder: "Optional" },
+    ],
+    footer: "Received the above goods in good condition.",
+  },
+  "hotel-bill": {
+    slug: "hotel-bill-format",
+    label: "Hotel bill",
+    title: "Hotel Bill",
+    prefix: "HB-",
+    numberLabel: "Bill no.",
+    partyLabel: "Guest",
+    partyName: "Guest name",
+    gst: true,
+    extra: [
+      { k: "room", label: "Room no.", placeholder: "204" },
+      { k: "checkIn", label: "Check-in", type: "date" },
+      { k: "checkOut", label: "Check-out", type: "date" },
+      { k: "guests", label: "Guests", placeholder: "2 adults" },
+    ],
+    cols: { desc: "Particulars", qty: "Nights / qty" },
+    firstItem: { desc: "Room charges", qty: "1", gst: "0" },
+    footer: "Thank you for staying with us.",
+  },
+  "taxi-bill": {
+    slug: "taxi-bill-format",
+    label: "Taxi bill",
+    title: "Taxi Bill",
+    prefix: "TX-",
+    numberLabel: "Bill no.",
+    partyLabel: "Passenger / company",
+    partyName: "Passenger or company",
+    gst: true,
+    extra: [
+      { k: "vehicle", label: "Vehicle no.", placeholder: "UP32 AB 1234" },
+      { k: "driver", label: "Driver", placeholder: "Driver's name" },
+      { k: "pickup", label: "Pickup", placeholder: "Lucknow Airport" },
+      { k: "drop", label: "Drop", placeholder: "Hazratganj" },
+      { k: "tripDate", label: "Trip date", type: "date" },
+    ],
+    cols: { desc: "Particulars", qty: "Km / qty" },
+    firstItem: { desc: "Fare", qty: "1", gst: "0" },
+    footer: "Tolls and parking are as paid on the trip.",
+  },
+  "transport-bill": {
+    slug: "transport-bill-format",
+    label: "Transport bill",
+    title: "Transport Bill",
+    prefix: "TR-",
+    numberLabel: "Bill no.",
+    partyLabel: "Billed to (consignor)",
+    partyName: "Consignor or company",
+    gst: false,
+    receiverSign: false,
+    extra: [
+      { k: "lr", label: "LR / GR no.", placeholder: "Consignment note no." },
+      { k: "vehicle", label: "Vehicle no.", placeholder: "UP32 AB 1234" },
+      { k: "from", label: "From", placeholder: "Kanpur" },
+      { k: "to", label: "To", placeholder: "Delhi" },
+      { k: "consignee", label: "Consignee", placeholder: "Who received the goods" },
+    ],
+    cols: { desc: "Particulars", qty: "Qty / trips" },
+    firstItem: { desc: "Freight charges", qty: "1", gst: "0" },
   },
 };
+
+// The order shown in the "Make this a" switcher.
+const SWITCH_ORDER = [
+  "invoice",
+  "gst-bill",
+  "bill",
+  "cash-memo",
+  "quotation",
+  "purchase-order",
+  "delivery-challan",
+  "hotel-bill",
+  "taxi-bill",
+  "transport-bill",
+];
 
 const GST_RATES = [0, 0.25, 3, 5, 12, 18, 28, 40];
 const STORE_KEY = "hc-tools-doc-v1";
@@ -59,46 +200,17 @@ const DEFAULT_DRAFT = (type) => ({
   buyer: { name: "", address: "", gstin: "" },
   interstate: false,
   placeOfSupply: "",
+  extra: {},
   items: [
     {
-      desc: "",
-      hsn: "",
-      qty: "1",
-      rate: "",
-      gst: TYPES[type].gst ? "18" : "0",
+      ...emptyItem(TYPES[type].gst ? 18 : 0),
+      ...(TYPES[type].firstItem || {}),
     },
   ],
   notes: "",
   bank: "",
   roundOff: true,
 });
-
-const num = (v) => {
-  const n = Number(String(v).replace(/,/g, ""));
-  return Number.isFinite(n) ? n : 0;
-};
-const esc = (s) =>
-  String(s ?? "").replace(
-    /[&<>"']/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
-  );
-
-function todayISO() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
-function prettyDate(iso) {
-  if (!iso) return "";
-  const [y, m, d] = iso.split("-");
-  return `${d}/${m}/${y}`;
-}
-function addDays(iso, days) {
-  if (!iso) return "";
-  const d = new Date(`${iso}T00:00:00`);
-  d.setDate(d.getDate() + days);
-  return d.toISOString().slice(0, 10);
-}
 
 function compute(draft) {
   const lines = draft.items
@@ -133,6 +245,24 @@ function compute(draft) {
   };
 }
 
+// Labels and switches that depend on the type and on what has been typed.
+function viewOf(type, c, showGst) {
+  return {
+    // A challan may list goods with no prices: then the money columns go.
+    hideMoney: !!type.rateOptional && c.taxable === 0,
+    notesLabel: type.notesLabel || "Notes",
+    cols: { desc: "Description", unit: showGst ? "HSN/SAC" : "Unit", qty: "Qty", rate: "Rate", ...(type.cols || {}) },
+  };
+}
+function extraRows(type, draft) {
+  return (type.extra || [])
+    .map((f) => {
+      const v = draft.extra?.[f.k] || "";
+      return { label: f.label.replace(/ \(.*\)$/, ""), value: f.type === "date" ? prettyDate(v) : v.trim() };
+    })
+    .filter((r) => r.value);
+}
+
 export default function DocumentMaker({ docType = "invoice" }) {
   const type = TYPES[docType];
   const [draft, setDraft] = useState(() => DEFAULT_DRAFT(docType));
@@ -157,6 +287,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
           ...saved,
           seller: { ...d.seller, ...saved.seller },
           buyer: { ...d.buyer, ...saved.buyer },
+          extra: { ...d.extra, ...(saved.extra || {}) },
         }));
       }
     } catch {}
@@ -186,6 +317,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
   const setSeller = (k, v) => (touch(), setDraft((d) => ({ ...d, seller: { ...d.seller, [k]: v } })));
   const setBuyer = (k, v) => (touch(), setDraft((d) => ({ ...d, buyer: { ...d.buyer, [k]: v } })));
   const setField = (k, v) => (touch(), setDraft((d) => ({ ...d, [k]: v })));
+  const setExtra = (k, v) => (touch(), setDraft((d) => ({ ...d, extra: { ...d.extra, [k]: v } })));
   const setItem = (i, k, v) => (
     touch(),
     setDraft((d) => ({
@@ -224,6 +356,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
 
   const c = useMemo(() => compute(draft), [draft]);
   const showGst = type.gst || c.hasGst;
+  const view = viewOf(type, c, showGst);
   const words =
     c.grand > 0
       ? amountToWords({
@@ -260,6 +393,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
             showGst,
             words,
             type,
+            view,
           }),
         ],
         {
@@ -284,19 +418,19 @@ export default function DocumentMaker({ docType = "invoice" }) {
           }}
         >
           <span className="tl-hint">Make this a:</span>
-          <div className="tl-seg tl-seg-2">
-            {Object.entries(TYPES).map(([id, t]) =>
+          <nav className="tl-chips tl-doc-switch" aria-label="Other document formats">
+            {SWITCH_ORDER.map((id) =>
               id === docType ? (
-                <button key={id} type="button" aria-pressed="true">
-                  {t.label}
-                </button>
+                <span key={id} className="tl-chip is-on" aria-current="page">
+                  {TYPES[id].label}
+                </span>
               ) : (
-                <Link key={id} href={`/tools/${t.slug}`} className="tl-seg-link">
-                  {t.label}
+                <Link key={id} href={`/tools/${TYPES[id].slug}`} className="tl-chip">
+                  {TYPES[id].label}
                 </Link>
               ),
             )}
-          </div>
+          </nav>
         </div>
 
         <p className="tl-pane-title">Your business</p>
@@ -364,14 +498,14 @@ export default function DocumentMaker({ docType = "invoice" }) {
         </p>
         <div className="tl-row">
           <Field
-            label="Customer name"
+            label={type.partyName || "Customer name"}
             value={draft.buyer.name}
             onChange={(v) => setBuyer("name", v)}
             placeholder="Customer or company"
           />
           {showGst && (
             <Field
-              label="Customer GSTIN (if any)"
+              label="GSTIN (if any)"
               value={draft.buyer.gstin}
               onChange={(v) => setBuyer("gstin", v.toUpperCase())}
               placeholder="Optional"
@@ -379,7 +513,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
           )}
         </div>
         <Field
-          label="Customer address"
+          label={`${(type.partyName || "Customer name").replace(/ name$| or .*$/, "")} address`}
           value={draft.buyer.address}
           onChange={(v) => setBuyer("address", v)}
           placeholder="Optional"
@@ -391,12 +525,26 @@ export default function DocumentMaker({ docType = "invoice" }) {
         </p>
         <div className="tl-row">
           <Field label="Title on the page" value={title} onChange={setTitle} />
-          <Field label={docType === "quotation" ? "Quotation no." : "Number"} value={number} onChange={setNumber} />
+          <Field label={type.numberLabel} value={number} onChange={setNumber} />
           <Field label="Date" type="date" value={date} onChange={setDate} />
-          {docType === "quotation" && (
+          {type.validity && (
             <Field label="Valid for (days)" value={validDays} onChange={setValidDays} inputMode="numeric" />
           )}
         </div>
+        {type.extra && (
+          <div className="tl-row">
+            {type.extra.map((f) => (
+              <Field
+                key={f.k}
+                label={f.label}
+                type={f.type || "text"}
+                value={draft.extra?.[f.k] || ""}
+                onChange={(v) => setExtra(f.k, v)}
+                placeholder={f.placeholder}
+              />
+            ))}
+          </div>
+        )}
         {showGst && (
           <div>
             <div className="tl-field">
@@ -427,10 +575,10 @@ export default function DocumentMaker({ docType = "invoice" }) {
         </p>
         <div className="tl-items">
           <div className="tl-item tl-item-head" aria-hidden="true">
-            <span>Description</span>
-            <span>{showGst ? "HSN/SAC" : "Unit"}</span>
-            <span>Qty</span>
-            <span>Rate ₹</span>
+            <span>{view.cols.desc}</span>
+            <span>{view.cols.unit}</span>
+            <span>{view.cols.qty}</span>
+            <span>{view.cols.rate} ₹</span>
             <span>GST %</span>
             <span />
           </div>
@@ -463,7 +611,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
                 value={it.rate}
                 onChange={(e) => setItem(i, "rate", e.target.value)}
                 inputMode="decimal"
-                placeholder="0"
+                placeholder={type.rateOptional ? "optional" : "0"}
               />
               <select
                 className="tl-input"
@@ -516,14 +664,10 @@ export default function DocumentMaker({ docType = "invoice" }) {
             textarea
           />
           <Field
-            label={docType === "quotation" ? "Terms" : "Notes"}
+            label={view.notesLabel}
             value={draft.notes}
             onChange={(v) => setField("notes", v)}
-            placeholder={
-              docType === "quotation"
-                ? "50% advance, balance on delivery. Delivery in 7 days."
-                : "Thank you for your business."
-            }
+            placeholder={type.notesPlaceholder || "Thank you for your business."}
             textarea
           />
         </details>
@@ -552,6 +696,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
                 showGst,
                 words,
                 type,
+                view,
               }}
             />
           </ScaledPaper>
@@ -568,7 +713,7 @@ export default function DocumentMaker({ docType = "invoice" }) {
           </div>
           {!ready && (
             <p className="tl-hint" style={{ marginTop: 10 }}>
-              Add at least one item with a rate to download.
+              {type.rateOptional ? "Add at least one item to download." : "Add at least one item with a rate to download."}
             </p>
           )}
         </div>
@@ -577,56 +722,9 @@ export default function DocumentMaker({ docType = "invoice" }) {
   );
 }
 
-// The sheet is laid out at true A4 width (794 CSS px = 210 mm at 96 dpi) and
-// scaled down to fit the pane, so the preview is the exact page that prints:
-// same line breaks, same proportions, at any screen size.
-const A4_W = 794;
-function ScaledPaper({ paperRef, children }) {
-  const wrapRef = useRef(null);
-  const [scale, setScale] = useState(0.6);
-  const [height, setHeight] = useState(1123);
-  useEffect(() => {
-    const wrap = wrapRef.current;
-    const paper = paperRef.current;
-    if (!wrap || !paper) return;
-    const measure = () => {
-      const avail = wrap.clientWidth - 36; // wrap padding
-      setScale(Math.min(1, avail / A4_W));
-      setHeight(paper.offsetHeight);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(wrap);
-    ro.observe(paper);
-    return () => ro.disconnect();
-  }, [paperRef]);
-  return (
-    <div className="tl-paper-wrap" ref={wrapRef}>
-      <div style={{ height: height * scale, position: "relative" }}>
-        <div className="tl-paper" ref={paperRef} style={{ transform: `scale(${scale})` }}>
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Field({ label, value, onChange, textarea, type = "text", ...rest }) {
-  return (
-    <label className="tl-field">
-      <span className="tl-label">{label}</span>
-      {textarea ? (
-        <textarea className="tl-input" rows={2} value={value} onChange={(e) => onChange(e.target.value)} {...rest} />
-      ) : (
-        <input className="tl-input" type={type} value={value} onChange={(e) => onChange(e.target.value)} {...rest} />
-      )}
-    </label>
-  );
-}
-
 /* The document itself. Tables, not flex/grid, so the same markup survives
    Word's HTML import and prints identically. */
-function Paper({ title, number, date, validDays, docType, draft, c, showGst, words, type }) {
+function Paper({ title, number, date, validDays, draft, c, showGst, words, type, view }) {
   const { seller, buyer } = draft;
   const split = !draft.interstate;
   const muted = { color: "#5C6068" };
@@ -666,10 +764,10 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
             >
               <h2>{(title || type.title).toUpperCase()}</h2>
               <div style={{ marginTop: 6 }}>
-                {docType === "quotation" ? "Quotation no." : "No."} <b>{number || "—"}</b>
+                {type.numberLabel} <b>{number || "—"}</b>
               </div>
               <div>Date: {prettyDate(date)}</div>
-              {docType === "quotation" && num(validDays) > 0 && (
+              {type.validity && num(validDays) > 0 && (
                 <div style={muted}>Valid till: {prettyDate(addDays(date, num(validDays)))}</div>
               )}
             </td>
@@ -691,7 +789,7 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
               >
                 {type.partyLabel}
               </div>
-              <div style={{ fontWeight: 700, marginTop: 2 }}>{buyer.name || "Customer name"}</div>
+              <div style={{ fontWeight: 700, marginTop: 2 }}>{buyer.name || type.partyName || "Customer name"}</div>
               {buyer.address && <div style={{ ...muted, whiteSpace: "pre-line" }}>{buyer.address}</div>}
               {showGst && buyer.gstin && <div>GSTIN: {buyer.gstin}</div>}
             </td>
@@ -721,18 +819,37 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
         </tbody>
       </table>
 
+      {extraRows(type, draft).length > 0 && (
+        <table width="100%" className="tl-paper-meta">
+          <tbody>
+            <tr>
+              {extraRows(type, draft).map((r) => (
+                <td key={r.label} style={{ border: 0, padding: "0 14px 0 0", verticalAlign: "top" }}>
+                  <div style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", ...muted }}>
+                    {r.label}
+                  </div>
+                  <div style={{ marginTop: 2 }}>{r.value}</div>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      )}
+
       <table width="100%">
         <thead>
           <tr>
             <th style={{ width: 22 }}>#</th>
-            <th>Description</th>
-            <th>{showGst ? "HSN/SAC" : "Unit"}</th>
+            <th>{view.cols.desc}</th>
+            <th>{view.cols.unit}</th>
             <th className="num" align="right">
-              Qty
+              {view.cols.qty}
             </th>
-            <th className="num" align="right">
-              Rate
-            </th>
+            {!view.hideMoney && (
+              <th className="num" align="right">
+                {view.cols.rate}
+              </th>
+            )}
             {showGst && (
               <th className="num" align="right">
                 Taxable
@@ -743,15 +860,17 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                 GST
               </th>
             )}
-            <th className="num" align="right">
-              Amount
-            </th>
+            {!view.hideMoney && (
+              <th className="num" align="right">
+                Amount
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
           {c.lines.length === 0 && (
             <tr>
-              <td colSpan={showGst ? 8 : 6} style={{ ...muted, textAlign: "center", padding: "22px 6px" }}>
+              <td colSpan={view.hideMoney ? 4 : showGst ? 8 : 6} style={{ ...muted, textAlign: "center", padding: "22px 6px" }}>
                 Your items appear here.
               </td>
             </tr>
@@ -764,9 +883,11 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
               <td className="num" align="right">
                 {l.qty}
               </td>
-              <td className="num" align="right">
-                {formatINR(l.rate)}
-              </td>
+              {!view.hideMoney && (
+                <td className="num" align="right">
+                  {formatINR(l.rate)}
+                </td>
+              )}
               {showGst && (
                 <td className="num" align="right">
                   {formatINR(l.taxable)}
@@ -778,9 +899,11 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                   <div style={{ fontSize: 11, ...muted }}>{l.gst}%</div>
                 </td>
               )}
-              <td className="num" align="right">
-                {formatINR(showGst ? l.total : l.taxable)}
-              </td>
+              {!view.hideMoney && (
+                <td className="num" align="right">
+                  {formatINR(showGst ? l.total : l.taxable)}
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
@@ -797,7 +920,7 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                 width: "55%",
               }}
             >
-              {words && (
+              {words && !view.hideMoney && (
                 <>
                   <div
                     style={{
@@ -839,7 +962,7 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                       ...muted,
                     }}
                   >
-                    {docType === "quotation" ? "Terms" : "Notes"}
+                    {view.notesLabel}
                   </div>
                   <div style={{ whiteSpace: "pre-line" }}>{draft.notes}</div>
                 </>
@@ -848,8 +971,17 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
             <td style={{ border: 0, padding: 0, verticalAlign: "top" }}>
               <table width="100%" style={{ marginTop: 0 }}>
                 <tbody>
-                  {showGst && <SumRow label="Taxable value" value={c.taxable} />}
-                  {showGst &&
+                  {view.hideMoney && (
+                    <tr className="tl-paper-total">
+                      <td style={{ borderTop: "1.5px solid #1C1E22", fontWeight: 700 }}>Total quantity</td>
+                      <td className="num" align="right" style={{ borderTop: "1.5px solid #1C1E22", fontWeight: 700 }}>
+                        {c.lines.reduce((t, l) => t + l.qty, 0)}
+                      </td>
+                    </tr>
+                  )}
+                  {!view.hideMoney && showGst && <SumRow label="Taxable value" value={c.taxable} />}
+                  {!view.hideMoney &&
+                    showGst &&
                     Object.entries(c.byRate).map(([rate, v]) =>
                       split ? (
                         <SumRows key={rate} rate={Number(rate)} tax={v.tax} />
@@ -857,8 +989,9 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                         <SumRow key={rate} label={`IGST @ ${rate}%`} value={v.tax} />
                       ),
                     )}
-                  {!showGst && <SumRow label="Subtotal" value={c.taxable} />}
-                  {Math.abs(c.roundOff) >= 0.005 && <SumRow label="Round off" value={c.roundOff} />}
+                  {!view.hideMoney && !showGst && <SumRow label="Subtotal" value={c.taxable} />}
+                  {!view.hideMoney && Math.abs(c.roundOff) >= 0.005 && <SumRow label="Round off" value={c.roundOff} />}
+                  {!view.hideMoney && (
                   <tr className="tl-paper-total">
                     <td
                       style={{
@@ -881,6 +1014,7 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                       ₹ {formatINR(c.grand)}
                     </td>
                   </tr>
+                  )}
                 </tbody>
               </table>
             </td>
@@ -900,9 +1034,23 @@ function Paper({ title, number, date, validDays, docType, draft, c, showGst, wor
                 verticalAlign: "bottom",
               }}
             >
-              {docType === "quotation"
-                ? "This is a quotation, not a tax invoice."
-                : "This is a computer-generated document."}
+              {type.receiverSign && (
+                <div style={{ marginBottom: 18, color: "#1C1E22", fontSize: 13 }}>
+                  <div style={{ height: 34 }} />
+                  <div
+                    style={{
+                      borderTop: "1px solid #9AA0A6",
+                      display: "inline-block",
+                      paddingTop: 4,
+                      minWidth: 150,
+                      color: "#5C6068",
+                    }}
+                  >
+                    {"Receiver's signature"}
+                  </div>
+                </div>
+              )}
+              {type.footer || "This is a computer-generated document."}
             </td>
             <td style={{ border: 0, padding: 0, textAlign: "right" }}>
               <div>For {seller.name || "your business"}</div>
@@ -946,51 +1094,52 @@ function SumRows({ rate, tax }) {
   );
 }
 
-// Word reads a subset of CSS; this mirrors .tl-paper closely enough.
-const WORD_CSS = `body{font-family:Arial,sans-serif;font-size:10.5pt;color:#1C1E22}
-h2{font-size:17pt;margin:0}table{width:100%;border-collapse:collapse;margin-top:10pt}
-th{text-align:left;font-size:8pt;text-transform:uppercase;color:#4A4E55;background:#F2F4EC;border-bottom:1.5pt solid #88AF2A;padding:5pt}
-td{padding:5pt;border-bottom:.5pt solid #E6E8EB;vertical-align:top}.num{text-align:right}`;
-
-function excelHtml({ title, number, date, validDays, docType, draft, c, showGst, words, type }) {
+function excelHtml({ title, number, date, validDays, draft, c, showGst, words, type, view }) {
   const { seller, buyer } = draft;
-  const cols = showGst ? 8 : 6;
+  const money = !view.hideMoney;
+  const cols = !money ? 4 : showGst ? 8 : 6;
   const row = (cells, style = "") => `<tr>${cells.map((x) => `<td style="${style}">${x}</td>`).join("")}</tr>`;
   const span = (text, style = "") => `<tr><td colspan="${cols}" style="${style}">${text}</td></tr>`;
   const n = (v) => `<td style="mso-number-format:'#,##0.00';text-align:right">${Number(v).toFixed(2)}</td>`;
   const head = [
     "#",
-    "Description",
-    showGst ? "HSN/SAC" : "Unit",
-    "Qty",
-    "Rate",
-    ...(showGst ? ["Taxable", "GST"] : []),
-    "Amount",
+    view.cols.desc,
+    view.cols.unit,
+    view.cols.qty,
+    ...(money ? [view.cols.rate] : []),
+    ...(money && showGst ? ["Taxable", "GST"] : []),
+    ...(money ? ["Amount"] : []),
   ];
   const lines = c.lines
     .map(
       (l, i) =>
-        `<tr><td>${i + 1}</td><td>${esc(l.desc)}</td><td>${esc(l.hsn)}</td><td>${l.qty}</td>${n(l.rate)}${
-          showGst ? `${n(l.taxable)}${n(l.tax)}` : ""
-        }${n(showGst ? l.total : l.taxable)}</tr>`,
+        `<tr><td>${i + 1}</td><td>${esc(l.desc)}</td><td>${esc(l.hsn)}</td><td>${l.qty}</td>${
+          money ? n(l.rate) : ""
+        }${money && showGst ? `${n(l.taxable)}${n(l.tax)}` : ""}${money ? n(showGst ? l.total : l.taxable) : ""}</tr>`,
     )
     .join("");
   const sums = [];
   const sum = (label, v) =>
     sums.push(`<tr><td colspan="${cols - 1}" style="text-align:right">${label}</td>${n(v)}</tr>`);
-  if (showGst) {
-    sum("Taxable value", c.taxable);
-    for (const [rate, v] of Object.entries(c.byRate)) {
-      if (draft.interstate) sum(`IGST @ ${rate}%`, v.tax);
-      else {
-        const half = Math.round((v.tax / 2) * 100) / 100;
-        sum(`CGST @ ${rate / 2}%`, half);
-        sum(`SGST @ ${rate / 2}%`, v.tax - half);
+  if (money) {
+    if (showGst) {
+      sum("Taxable value", c.taxable);
+      for (const [rate, v] of Object.entries(c.byRate)) {
+        if (draft.interstate) sum(`IGST @ ${rate}%`, v.tax);
+        else {
+          const half = Math.round((v.tax / 2) * 100) / 100;
+          sum(`CGST @ ${rate / 2}%`, half);
+          sum(`SGST @ ${rate / 2}%`, v.tax - half);
+        }
       }
-    }
-  } else sum("Subtotal", c.taxable);
-  if (Math.abs(c.roundOff) >= 0.005) sum("Round off", c.roundOff);
+    } else sum("Subtotal", c.taxable);
+    if (Math.abs(c.roundOff) >= 0.005) sum("Round off", c.roundOff);
+  }
   const b = "font-weight:bold";
+  const total = money
+    ? `<tr><td colspan="${cols - 1}" style="text-align:right;${b}">Total</td><td style="mso-number-format:'#,##0.00';text-align:right;${b}">${c.grand.toFixed(2)}</td></tr>`
+    : `<tr><td colspan="${cols - 1}" style="text-align:right;${b}">Total quantity</td><td style="${b}">${c.lines.reduce((t, l) => t + l.qty, 0)}</td></tr>`;
+  const extras = extraRows(type, draft);
   return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>${esc(
     type.label,
   )}</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]--></head><body><table width="100%">
@@ -998,19 +1147,21 @@ ${span(esc((title || type.title).toUpperCase()), "font-size:16pt;font-weight:bol
 ${span(`${esc(seller.name)}${seller.address ? ", " + esc(seller.address) : ""}`)}
 ${showGst && seller.gstin ? span(`GSTIN: ${esc(seller.gstin)}`) : ""}
 ${span(
-  `${docType === "quotation" ? "Quotation no." : "No."} ${esc(number)} · Date ${prettyDate(date)}${
-    docType === "quotation" && num(validDays) > 0 ? ` · Valid till ${prettyDate(addDays(date, num(validDays)))}` : ""
+  `${esc(type.numberLabel)} ${esc(number)} · Date ${prettyDate(date)}${
+    type.validity && num(validDays) > 0 ? ` · Valid till ${prettyDate(addDays(date, num(validDays)))}` : ""
   }`,
 )}
 ${span(`${esc(type.partyLabel)}: ${esc(buyer.name)}${buyer.address ? ", " + esc(buyer.address) : ""}${showGst && buyer.gstin ? " · GSTIN " + esc(buyer.gstin) : ""}`)}
 ${showGst && draft.placeOfSupply ? span(`Place of supply: ${esc(draft.placeOfSupply)}`) : ""}
+${extras.length ? span(extras.map((r) => `${esc(r.label)}: ${esc(r.value)}`).join(" · ")) : ""}
 <tr><td colspan="${cols}"></td></tr>
 ${row(head.map(esc), b + ";background:#F2F4EC;border-bottom:1.5pt solid #88AF2A")}
 ${lines}
 ${sums.join("")}
-<tr><td colspan="${cols - 1}" style="text-align:right;${b}">Total</td><td style="mso-number-format:'#,##0.00';text-align:right;${b}">${c.grand.toFixed(2)}</td></tr>
-${words ? span(`Amount in words: ${esc(words)}`) : ""}
+${total}
+${words && money ? span(`Amount in words: ${esc(words)}`) : ""}
 ${draft.bank ? span(`Bank / UPI: ${esc(draft.bank)}`) : ""}
-${draft.notes ? span(`${docType === "quotation" ? "Terms" : "Notes"}: ${esc(draft.notes)}`) : ""}
+${draft.notes ? span(`${esc(view.notesLabel)}: ${esc(draft.notes)}`) : ""}
+${type.footer ? span(esc(type.footer)) : ""}
 </table></body></html>`;
 }

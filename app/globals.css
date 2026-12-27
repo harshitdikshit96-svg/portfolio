@@ -3469,3 +3469,146 @@ a.client-strip-name:focus-visible {
   cursor: not-allowed;
   transform: none;
 }
+
+/* ---- Phase 2: document switcher as chips (10 formats don't fit a segment) */
+.tl-doc-switch .tl-chip { display: inline-flex; align-items: center; min-height: 34px; text-decoration: none; }
+.tl-chip.is-on {
+  border-color: var(--c-accent);
+  background: rgba(168, 216, 50, 0.12);
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+/* ---- Phase 2: receipts (ReceiptMaker). Each receipt stays whole on a
+   printed page; two fit on an A4. */
+.tl-receipt { padding: 4px 0 26px; border-bottom: 1.5px dashed #C9CDD2; margin-bottom: 26px; break-inside: avoid; page-break-inside: avoid; }
+.tl-receipt:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.tl-receipt-amount {
+  display: inline-block;
+  font-size: 19px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border: 1.5px solid #1C1E22;
+  border-radius: 6px;
+}
+.tl-stamp-box {
+  width: 76px;
+  height: 88px;
+  margin: 0 auto;
+  border: 1px dashed #9AA0A6;
+  color: #9AA0A6;
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.tl-head-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px 36px; gap: 8px; margin-bottom: 8px; }
+.tl-note {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #E7D9A8;
+  background: rgba(231, 196, 80, 0.08);
+  border: 1px solid rgba(231, 196, 80, 0.25);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0 0;
+}
+
+/* ---- Phase 2: letterhead. The sheet is a full A4 tall (1123px less the
+   paper's padding) so the footer sits at the foot of the printed page. */
+.tl-lh { display: flex; flex-direction: column; min-height: 1011px; }
+.tl-lh-body { flex: 1; padding-top: 34px; }
+.tl-lh-foot { padding-top: 20px; }
+.tl-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.tl-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+.tl-swatch[aria-pressed="true"] { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+@media print {
+  .tl-print-root .tl-lh { min-height: 276mm; }
+}
+
+/* ---- Phase 2: GST calculator */
+.tl-chips .tl-chip { min-height: 36px; }
+.tl-chip-input { display: inline-flex; align-items: center; gap: 6px; padding-right: 6px; cursor: text; }
+.tl-chip-input input {
+  width: 52px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--c-ink);
+  font: inherit;
+  padding: 2px 0;
+  outline: none;
+}
+.tl-chip-input input:focus { border-bottom-color: var(--c-accent); }
+.tl-gst-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tl-gst-table th { text-align: left; font-weight: 400; color: #BABEC4; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.tl-gst-table td { text-align: right; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-gst-table .is-total th,
+.tl-gst-table .is-total td { color: var(--c-ink); font-weight: 700; font-size: 19px; border-bottom: 0; padding-top: 14px; }
+.tl-gst-table .is-total td { color: var(--c-accent); }
+.tl-formula { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+.tl-formula code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: #CFD3D8;
+  background: var(--c-bg);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Phase 2: Google review standee */
+.tl-stars { display: block; color: #F5B400; font-size: 20px; letter-spacing: 4px; margin-top: 6px; }
+
+/* ---- Phase 2: passport photo maker */
+.tl-crop-wrap { display: flex; justify-content: center; padding: 18px; background: #16181D; border-radius: 10px; }
+.tl-crop {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  touch-action: none; /* the photo is dragged, not the page */
+  user-select: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.tl-crop-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #8A8F96; font-size: 13px; padding: 16px; text-align: center; }
+/* Face guide: an oval for the head, kept above the image and click-through. */
+.tl-crop-guide {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 12%;
+  bottom: 22%;
+  border: 2px dashed rgba(168, 216, 50, 0.9);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 999px rgba(6, 7, 10, 0.18);
+}
+.tl-nudge { display: flex; gap: 8px; margin: 4px 0 10px; }
+.tl-nudge button {
+  width: 44px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-size: 16px;
+  cursor: pointer;
+}
+.tl-nudge button:hover { border-color: var(--c-accent-line); }
+.tl-sheet-preview { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); margin-bottom: 4px; }
+.tl-print-sheet { display: none; }
+.tl-print-root .tl-print-sheet { display: block; }
+/* Passport sheet prints full-bleed so 35 mm prints as 35 mm (see PassportPhoto.js). */
+@page tl-photos { size: A4; margin: 0; }
+@media print {
+  .tl-print-root .tl-print-sheet { page: tl-photos; }
+}
+.tl-pane input[type="range"] { width: 100%; height: 32px; accent-color: var(--c-accent); cursor: pointer; }
