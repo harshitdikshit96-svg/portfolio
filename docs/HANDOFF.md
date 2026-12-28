@@ -6,7 +6,7 @@ source of truth for what is being worked on, what is done and what is next.
 **Keep it updated:** tick items off as they finish, add new tasks as they come
 up, and note anything the next session must know. Update it before stopping.
 
-Last updated: 2026-12-27 (AEO/GEO Step 0 + Step 2 built on branch `aeo-geo`, not pushed; owner kit in docs/aeo-geo-kit.md)
+Last updated: 2026-12-28 (AEO/GEO work live; prices hidden from visitors, in llms.txt only; owner to run the DB migration)
 
 ## Accounts and access
 
@@ -565,9 +565,8 @@ function per view (`docs/compute-sanity.md` holds).
       rent receipt, salary slip, GST calculator, purchase order, delivery
       challan, passport photo, Google review QR, payment receipt, letterhead,
       cash memo, fee receipt. Quota hit after that.
-- [ ] Request indexing for the remaining 7 (hotel, taxi, transport bills,
-      money and donation receipts, SSC and RRB signature) on 2026-12-28 or
-      later, or let the sitemap pick them up.
+- [x] The remaining 7 (hotel, taxi, transport bills, money and donation
+      receipts, SSC and RRB signature) were already indexed on 2026-12-28.
 - Analytics check 2026-12-27: `tool_use` verified on the live site reaching
   GA4 (`ep.tool`, `ep.tool_action` set; the owner's browser is tagged
   `tt=internal` so it's filtered from reports). No tool events in GA4
@@ -630,9 +629,18 @@ which assistant a lead came from.
     prices" link texts. Scan of all 122 built pages: only ₹ figures left are
     other vendors' ₹80,000–1,00,000 quotes in the Mushroom Society story.
   - `.hero-price-note` CSS is now unused (harmless).
-- [ ] Owner review of the branch, then merge + push on the owner's go-ahead;
-  after deploy: run the DB migration, request indexing for the 3 posts and
-  the 3 changed pages, resubmit sitemap.
+- [x] Merged + pushed 2026-12-28 on the owner's go-ahead (2532d98); live:
+  llms.txt shows 21 prices, sitemap 122 URLs, hero shows no price.
+- [x] GSC 2026-12-28: sitemap resubmitted (Success). Indexing requested for
+  the 3 new posts, website-recovery-services, mvp-development-startups-india,
+  hire-full-stack-developer-india (still "unknown to Google", 2nd request)
+  and the homepage. The 7 Phase 2 tool pages still waiting from 12-27 were
+  already indexed (one request spent on hotel-bill by mistake).
+- [ ] **Owner: run the DB migration** (3 ALTER TABLE lines in
+  docs/admin-panel-setup.md, Neon SQL editor). Until then "found via" and
+  referrer fold into `source`.
+- [ ] Re-check indexing of the 3 posts and hire-full-stack-developer-india
+  around 2027-01-04.
 - [ ] Owner-led items, drafts in **docs/aeo-geo-kit.md**: review drive
   (EN/HI messages), GBP service one-liners, LinkedIn posts, YouTube scripts,
   footer-credit ask, Clutch decision.
