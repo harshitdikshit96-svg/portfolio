@@ -110,6 +110,8 @@ export default async function AdminPage() {
                 <th>Email</th>
                 <th>Interested in</th>
                 <th>Message</th>
+                <th>Found via</th>
+                <th>Came from</th>
                 <th>Page</th>
                 <th>Received</th>
               </tr>
@@ -124,6 +126,17 @@ export default async function AdminPage() {
                   <td>{r.email ? <a href={`mailto:${r.email}`}>{r.email}</a> : "—"}</td>
                   <td>{r.service}</td>
                   <td style={{ maxWidth: 380, whiteSpace: "pre-wrap" }}>{r.message?.trim() ? r.message : "—"}</td>
+                  <td>{r.found_via || "—"}</td>
+                  <td style={{ maxWidth: 260, wordBreak: "break-all" }}>
+                    {r.referrer || r.landing_page ? (
+                      <>
+                        {r.referrer || "no referrer"}
+                        {r.landing_page && <div style={{ opacity: 0.7 }}>landed {r.landing_page}</div>}
+                      </>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
                   <td>{r.source || "—"}</td>
                   <td>{formatWhen(r.created_at)}</td>
                 </tr>

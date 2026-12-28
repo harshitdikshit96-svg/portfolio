@@ -55,7 +55,7 @@ export default function Services() {
           color: colors.accent,
         }}
       >
-        see packages, add-ons &amp; starting prices →
+        see packages &amp; add-ons →
       </Link>
     </div>
   );

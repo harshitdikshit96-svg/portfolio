@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { saveContactRequest } from "@/lib/db";
 import { validateName, validatePhone, validateEmailOptional, validateMessageOptional } from "@/lib/validation";
 import { SERVICES } from "@/lib/data";
+import { cleanFoundVia, cleanAttribution } from "@/lib/attribution";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,12 @@ export async function POST(request) {
       // Where on the site the form was submitted from, so enquiries from a
       // paid landing page can be told apart from organic ones later.
       source: typeof body.source === "string" ? body.source.slice(0, 120) : null,
+      // Lead attribution (lib/attribution.js): the visitor's own answer,
+      // checked against the fixed list, and the browser's first external
+      // referrer and landing page, as short plain strings.
+      foundVia: cleanFoundVia(body.foundVia),
+      referrer: cleanAttribution(body.referrer),
+      landingPage: cleanAttribution(body.landingPage),
     });
   } catch (err) {
     console.error("Failed to save contact request:", err);

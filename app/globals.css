@@ -3612,3 +3612,14 @@ a.client-strip-name:focus-visible {
   .tl-print-root .tl-print-sheet { page: tl-photos; }
 }
 .tl-pane input[type="range"] { width: 100%; height: 32px; accent-color: var(--c-accent); cursor: pointer; }
+
+/* ---------- Landing page tables (ServiceLanding section.table) ---------- */
+.lp-table-wrap { overflow-x: auto; margin: 8px 0 0; -webkit-overflow-scrolling: touch; }
+.lp-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; min-width: 520px; }
+.lp-table caption { text-align: left; font-size: 13.5px; color: color-mix(in srgb, var(--c-ink) 55%, transparent); padding-bottom: 8px; }
+.lp-table th, .lp-table td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid color-mix(in srgb, var(--c-line) 18%, transparent); }
+.lp-table thead th { font-weight: 700; font-size: 13px; letter-spacing: .02em; color: var(--c-ink); background: var(--c-card); }
+.lp-table tbody th { font-weight: 600; color: var(--c-ink); }
+.lp-table td { color: color-mix(in srgb, var(--c-ink) 72%, transparent); }
+/* In posts the wrapper scrolls, so the table itself stays a real table. */
+.post-body .lp-table { display: table; font-size: 14.5px; }

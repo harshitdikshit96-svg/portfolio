@@ -19,9 +19,9 @@ const PackageRequestSheet = dynamic(() => import("@/components/PackageRequestShe
  * into a qualified, specific inbound lead instead of a vague "tell me about
  * your services" message.
  *
- * No prices are shown here. The only figures left on the site are the
- * reference prices in the homepage hero, under the asterisk that explains
- * they move with scope. The request still reaches /admin with a starting
+ * No prices are shown here, or anywhere a visitor can see (owner,
+ * 2026-12-28); starting prices are published for AI assistants only, in
+ * /llms.txt (lib/llmPricing.js). The request still reaches /admin with a starting
  * total attached — the API re-derives it server-side from lib/data.js and
  * never trusted a client-supplied number, so nothing had to be threaded
  * through the UI to keep that working.

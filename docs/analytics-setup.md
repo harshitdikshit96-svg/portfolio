@@ -167,3 +167,16 @@ Phase 2 (2026-12-27) uses the same three events; new values only:
   `qr_png` / `standee_png` / `print` for the review QR.
 No GTM or GA4 change was needed: the trigger matches by event name and the
 dimensions already exist.
+
+
+## AI assistant traffic and lead attribution (2026-12-27)
+
+- GA4's Default Channel Group has a built-in **AI Assistant** channel
+  (Google-maintained). ChatGPT visits arrive as `chatgpt.com / ai-assistant`.
+  No custom channel group was created. Claude's apps usually send no
+  referrer, so those visits are Direct.
+- Contact-form leads carry `found_via` (visitor's answer), `referrer` and
+  `landing_page` (first external touch, 30 days, `lib/attribution.js`). This
+  is stored in the DB only; it is **not** sent to GA4 (no PII risk, no GTM
+  change). Adding `found_via` to `generate_lead` would need a GTM tag param,
+  a GA4 custom dimension and a GTM publish (owner approval).

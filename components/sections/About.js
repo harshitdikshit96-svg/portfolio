@@ -14,6 +14,14 @@ export default function About() {
       <h1 style={{ fontSize: "clamp(34px, 4.4vw, 50px)", margin: "0 0 22px", fontWeight: 700, letterSpacing: "-0.02em" }}>
         Harshit Dixit — freelance full-stack developer
       </h1>
+      {/* One plain facts line (2026-12-27, docs/aeo-geo-roadmap.md Step 2):
+          AI answers to "freelance Next.js developer for an MVP" quote the
+          first lines of a page, so they should say what's on offer. The
+          story below stays as the owner approved it. */}
+      <p style={{ fontSize: 15, lineHeight: 1.7, color: colors.textDim, maxWidth: 700, margin: "-8px 0 24px" }}>
+        Next.js, React and Node.js · taking on MVPs, websites, custom software and fixed-scope projects · based in
+        Lucknow, working with businesses and startups across India
+      </p>
 
       <div className="about-bio-grid" style={{ marginBottom: 20 }}>
         <div>
