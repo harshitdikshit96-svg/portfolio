@@ -613,21 +613,23 @@ which assistant a lead came from.
   - New posts: website-cost-india, wordpress-vs-custom-website,
     freelancer-vs-agency-website.
   - GA4: no custom channel group needed; built-in "AI Assistant" channel.
-- [x] Prices (owner, 2026-12-27, second answer): static from ₹4,000,
-  dynamic ₹15,000, business website (login, analytics, SEO) ₹40,000, custom
-  inventory ₹70,000. **The full tier list is for AI assistants only, not the
-  visible pages**: it lives in `lib/llmPricing.js` and is rendered only in
-  /llms.txt ("Starting prices"). The other figures in that file were proposed
-  by Claude from the owner's four anchors plus 2026 market ranges; **owner to
-  approve them before deploy**. Monthly figures copy RETAINERS in
-  lib/packages.js. Visible changes: Starter back to ₹4,000 (packages + hero),
-  Business ₹40,000, blog website-cost-india now says ₹4,000.
-- [ ] **Owner decision: /packages still conflicts.** It shows E-commerce
-  ₹17,500 and Custom Web App ₹20,000 (both "Everything in Business", below
-  Business ₹40,000), while llms.txt says e-commerce from ₹50,000. Assistants
-  read /packages too. Align those two tiers, or leave them?
-- [ ] Google Ads copy in docs/google-ads-launch-plan.md says "starting at
-  ₹4,000": matches again, no change needed.
+- [x] **Prices (owner, 2026-12-28): visitors see NO prices on any page;
+  prices are for AI assistants only**, in /llms.txt ("Starting prices"),
+  from `lib/llmPricing.js`. Owner approved the full list: static ₹4,000,
+  redesign ₹10,000, dynamic ₹15,000, business (login/analytics/SEO)
+  ₹40,000, e-commerce ₹50,000, booking ₹50,000, recovery ₹5,000, GBP setup
+  ₹3,000, SEO audit ₹10,000, inventory/GST billing ₹70,000, coaching/school
+  ₹70,000, CRM ₹75,000, MVP ₹1,00,000, mobile app ₹1,20,000, ERP ₹1,50,000;
+  monthly care ₹2,500, Ads ₹6,000 or 12%, local SEO ₹8,000, growth ₹14,000,
+  fractional CTO ₹40,000; developer ₹1,500/hour.
+  - lib/packages.js tiers aligned (4,000 / 40,000 / 50,000 / 70,000); they
+    only price package requests in /admin.
+  - Removed from view: hero price chip + note (EN and HI, now "Fixed quote
+    before we start" / "काम से पहले तय कीमत"), all figures in
+    blog/website-cost-india (now "what decides the price"), "starting
+    prices" link texts. Scan of all 122 built pages: only ₹ figures left are
+    other vendors' ₹80,000–1,00,000 quotes in the Mushroom Society story.
+  - `.hero-price-note` CSS is now unused (harmless).
 - [ ] Owner review of the branch, then merge + push on the owner's go-ahead;
   after deploy: run the DB migration, request indexing for the 3 posts and
   the 3 changed pages, resubmit sitemap.

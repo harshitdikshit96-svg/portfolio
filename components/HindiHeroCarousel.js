@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { PACKAGE_TIERS } from "@/lib/packages";
 import { WHATSAPP_URL_HI } from "@/lib/site";
 import HeroSlider from "@/components/HeroSlider";
 import LeadActions from "@/components/LeadActions";
 import { ShieldCheckIcon, WebsiteGraphic, RecoveryGraphic, AppGraphic, SoftwareGraphic } from "@/components/HeroGraphics";
 
-const price = (tier) => `₹${PACKAGE_TIERS[tier].basePriceFrom.toLocaleString("en-IN")}`;
+// No prices on visible pages (owner, 2026-12-28): they are in /llms.txt only.
 
 const LABELS = {
   slide: "{total} में से {n}",
@@ -66,12 +65,8 @@ export default function HindiHeroCarousel() {
               <span className="tag tag-outline">करीब 3 घंटे में मुफ़्त ड्राफ़्ट</span>
               <span className="tag tag-outline">24 घंटे में लाइव</span>
               <span className="tag tag-outline">लोकल SEO शामिल</span>
-              <span className="tag tag-outline">स्टैटिक साइट {price(0)} से*</span>
+              <span className="tag tag-outline">काम से पहले तय कीमत</span>
             </div>
-            <p className="hero-price-note">
-              * अंदाज़न कीमत। असली कीमत आपके काम पर निर्भर है, और काम शुरू होने से पहले मुफ़्त कॉल पर साथ बैठकर तय
-              होती है।
-            </p>
             <MoreLink href="/hi/website-banwana-lucknow">वेबसाइट बनवाने की पूरी जानकारी</MoreLink>
           </div>
           <WebsiteGraphic lang="hi" />

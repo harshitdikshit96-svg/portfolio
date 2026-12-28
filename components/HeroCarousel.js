@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { PACKAGE_TIERS } from "@/lib/packages";
 import CalendlyLink from "@/components/CalendlyLink";
 import HeroSlider from "@/components/HeroSlider";
 import { ArrowRightIcon, ShieldCheckIcon, WebsiteGraphic, RecoveryGraphic, AppGraphic, SoftwareGraphic } from "@/components/HeroGraphics";
 
 // The mock graphics and icons live in HeroGraphics.js, shared with the
 // Hindi hero (HindiHeroCarousel.js).
-const price = (tier) => `₹${PACKAGE_TIERS[tier].basePriceFrom.toLocaleString("en-IN")}`;
+// No prices on visible pages (owner, 2026-12-28): they are in /llms.txt only.
 
 /**
  * The homepage hero. A SERVER component: all four slides are rendered here
@@ -60,12 +59,8 @@ export default function HeroCarousel() {
               <span className="tag tag-outline">Free first draft in ~3 hrs</span>
               <span className="tag tag-outline">Live in 24 hrs</span>
               <span className="tag tag-outline">Local SEO included</span>
-              <span className="tag tag-outline">Static site from {price(0)}*</span>
+              <span className="tag tag-outline">Fixed quote before we start</span>
             </div>
-            <p className="hero-price-note">
-              * Reference price. The final number depends on the scope of your project and is agreed
-              together on a free call before anything starts.
-            </p>
           </div>
 
           <WebsiteGraphic />
